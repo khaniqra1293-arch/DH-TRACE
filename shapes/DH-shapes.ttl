@@ -1,0 +1,111 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <https://schema.org/> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix fabio:  <http://purl.org/spar/fabio/> .
+@prefix obo:    <http://purl.obolibrary.org/obo/> .
+@prefix dhcto:  <http://www.semanticweb.org/Clinical-Trial-ontology#> .
+@prefix dhpto:  <http://www.semanticweb.org/patent-ontology#> .
+@prefix dhrpo:  <http://www.semanticweb.org/rpo#> .
+@prefix dhkfo:  <http://www.semanticweb.org/digital-health-knowledge-flow#> .
+@prefix dhsh:   <http://www.semanticweb.org/digital-health-shapes#> .
+
+# ---------------------------------------------------------------------------
+# DH-TRACE SHACL shapes, release 1.1.
+# Usage constraints for reused properties, link records and core structures:
+# they validate data without generating inferences.
+# ---------------------------------------------------------------------------
+
+# --- S1-S2: reused Schema.org properties (constraints moved out of OWL) ---
+dhsh:SponsorUsageShape a sh:NodeShape ;
+    rdfs:label "S1 schema:sponsor is asserted of clinical studies only" ;
+    sh:targetSubjectsOf schema:sponsor ;
+    sh:class obo:SEPIO_0000067 .
+
+dhsh:HealthConditionUsageShape a sh:NodeShape ;
+    rdfs:label "S2 schema:healthCondition is asserted of clinical studies and points to an IRI" ;
+    sh:targetSubjectsOf schema:healthCondition ;
+    sh:class obo:SEPIO_0000067 ;
+    sh:property [ sh:path schema:healthCondition ; sh:nodeKind sh:IRI ] .
+
+dhsh:AuthorUsageShape a sh:NodeShape ;
+    rdfs:label "S3 schema:author is asserted of scholarly articles only" ;
+    sh:targetSubjectsOf schema:author ;
+    sh:class schema:ScholarlyArticle .
+
+# --- S4-S6: DH-CTO ---
+dhsh:InterventionalStudyShape a sh:NodeShape ;
+    rdfs:label "S4 an interventional study has one identifier, a sponsor, a condition and at least one arm" ;
+    sh:targetClass obo:SEPIO_0000069 ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:sponsor ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:healthCondition ; sh:minCount 1 ] ;
+    sh:property [ sh:path dhcto:hasStudyArm ; sh:minCount 1 ; sh:class obo:NCIT_C174447 ] .
+
+dhsh:StudyArmShape a sh:NodeShape ;
+    rdfs:label "S5 a study arm is assigned at least one intervention" ;
+    sh:targetClass obo:NCIT_C174447 ;
+    sh:property [ sh:path dhcto:hasIntervention ; sh:minCount 1 ] .
+
+dhsh:OutcomeResultShape a sh:NodeShape ;
+    rdfs:label "S6 an outcome measure result belongs to exactly one arm and has a value" ;
+    sh:targetClass obo:CTO_0000039 ;
+    sh:property [ sh:path dhcto:resultForArm ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dhcto:hasResultValue ; sh:minCount 1 ] .
+
+# --- S7-S9: DH-PTO ---
+dhsh:ClaimShape a sh:NodeShape ;
+    rdfs:label "S7 a claim belongs to exactly one claim set and has its text" ;
+    sh:targetClass dhpto:Claim ;
+    sh:property [ sh:path dhpto:claimSetOf ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dhpto:claimText ; sh:minCount 1 ] .
+
+dhsh:DependentClaimShape a sh:NodeShape ;
+    rdfs:label "S8 a dependent claim depends on exactly one claim" ;
+    sh:targetClass dhpto:DependentClaim ;
+    sh:property [ sh:path dhpto:dependsOnClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dhpto:Claim ] .
+
+dhsh:RoleAssignmentShape a sh:NodeShape ;
+    rdfs:label "S9 a role assignment links exactly one patent and one agent" ;
+    sh:targetClass dhpto:PatentRoleAssignment ;
+    sh:property [ sh:path dhpto:roleIn ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dhpto:roleHeldBy ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+# --- S10-S11: DH-RPO ---
+dhsh:FindingShape a sh:NodeShape ;
+    rdfs:label "S10 a finding records its text" ;
+    sh:targetClass dhrpo:Finding ;
+    sh:property [ sh:path dhrpo:hasFindingText ; sh:minCount 1 ] .
+
+dhsh:EvidenceStatementShape a sh:NodeShape ;
+    rdfs:label "S11 an evidence statement supports a finding or a claim" ;
+    sh:targetClass dhrpo:EvidenceStatement ;
+    sh:or ( [ sh:path dhrpo:evidenceForFinding ; sh:minCount 1 ]
+            [ sh:path dhrpo:supportsClaim ; sh:minCount 1 ] ) .
+
+# --- S12-S13: DH-KFO link records ---
+dhsh:LinkRecordShape a sh:NodeShape ;
+    rdfs:label "S12 a link record names one source, one target, its basis, its verification method and its source documents" ;
+    sh:targetClass dhkfo:CrossDocumentLink ;
+    sh:property [ sh:path dhkfo:sourceEntity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dhkfo:targetEntity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dhkfo:linkBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dhkfo:verificationMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ] .
+
+dhsh:IdentityLinkShape a sh:NodeShape ;
+    rdfs:label "S13 the two entities of an identity link are asserted owl:sameAs" ;
+    sh:targetClass dhkfo:IdentityLink ;
+    sh:sparql [
+        sh:message "Identity link without a matching owl:sameAs assertion" ;
+        sh:select """
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX dhkfo: <http://www.semanticweb.org/digital-health-knowledge-flow#>
+            SELECT $this WHERE {
+              $this dhkfo:sourceEntity ?s ; dhkfo:targetEntity ?t .
+              FILTER NOT EXISTS { ?s owl:sameAs ?t }
+              FILTER NOT EXISTS { ?t owl:sameAs ?s }
+            }""" ] .

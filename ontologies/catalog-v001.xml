@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="http://www.semanticweb.org/patent-ontology" uri="DH-PTO.rdf"/>
+    <uri name="http://www.semanticweb.org/Clinical-Trial-ontology" uri="DH-CTO.rdf"/>
+    <uri name="http://www.semanticweb.org/rpo" uri="DH-RPO.rdf"/>
+</catalog>

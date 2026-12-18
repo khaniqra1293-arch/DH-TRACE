@@ -1,0 +1,1947 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/Clinical-Trial-ontology#"
+     xml:base="http://www.semanticweb.org/Clinical-Trial-ontology"
+     xmlns:dhcto="http://www.semanticweb.org/Clinical-Trial-ontology#"
+     xmlns:obo="http://purl.obolibrary.org/obo/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:vann="http://purl.org/vocab/vann/"
+     xmlns:schema="https://schema.org/"
+     xmlns:snomed="http://purl.bioontology.org/ontology/SNOMEDCT/"
+     xmlns:dcterms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology">
+        <owl:versionIRI rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology/1.1"/>
+        <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <vann:preferredNamespacePrefix>dhcto</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://www.semanticweb.org/Clinical-Trial-ontology#</vann:preferredNamespaceUri>
+        <rdfs:comment xml:lang="en">Represents clinical-study registry and protocol semantics, including study type, design, arms, interventions, eligibility, populations, outcomes, results, recruitment, sponsors, investigators, registry identifiers, ordered epochs, adverse events, and provenance. It reuses SEPIO, NCIT, OAE, MeSH, Schema.org, CiTO, and Dublin Core terms without reproducing their full hierarchies.</rdfs:comment>
+        <rdfs:label xml:lang="en">Digital Health Clinical Trial Ontology (DH-CTO)</rdfs:label>
+        <owl:versionInfo>1.1</owl:versionInfo>
+        <dcterms:title xml:lang="en">Digital Health Clinical Trial Ontology (DH-CTO)</dcterms:title>
+        <dcterms:creator>Iqra Khan</dcterms:creator>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-18T00:00:00</dcterms:modified>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/modified -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespacePrefix -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespaceUri -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#exactMatch -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#exactMatch"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#dateTime -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.bioontology.org/ontology/SNOMEDCT/has_target_population -->
+
+    <owl:ObjectProperty rdf:about="http://purl.bioontology.org/ontology/SNOMEDCT/has_target_population">
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CTO_0000126 -->
+
+    <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CTO_0000126">
+        <rdfs:label>hasInvestigator</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CTO_0000127 -->
+
+    <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CTO_0000127">
+        <rdfs:label>has collaborator</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CTO_0000131 -->
+
+    <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/CTO_0000131">
+        <rdfs:label>has funding agency</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/references -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/references">
+        <rdfs:isDefinedBy rdf:resource="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/spar/cito/cites -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/spar/cito/cites">
+        <rdfs:comment>The citing entity cites the cited entity as a source, authority, or point of reference. Domain and range are intentionally unrestricted (per CiTO&apos;s own design) so the same property works across studies, publications, and patents alike.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://sparontologies.github.io/cito/current/cito.html"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#comparedWithArm -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#comparedWithArm">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/CTO_0000039"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCIT_C174447"/>
+        <rdfs:comment xml:lang="en">Links Outcome Measure Result to StudyArm through the &apos;compared with arm&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>compared with arm</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasAdverseEvent -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasAdverseEvent">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AdverseEvent"/>
+        <rdfs:comment>Links a clinical study to an adverse event associated with it.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has adverse event</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasEligibilityCriteria -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasEligibilityCriteria">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/OBI_0500026"/>
+        <rdfs:comment>Links a clinical study to an inclusion or exclusion criterion governing participant eligibility.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has eligibility criteria</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasIntervention -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasIntervention">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C174447"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25218"/>
+        <rdfs:comment>Links a study arm to the intervention, comparator, or control condition assigned to participants in that arm.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has intervention</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasMedicalMonitor -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasMedicalMonitor">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="https://schema.org/Person"/>
+        <rdfs:comment xml:lang="en">Links ClinicalStudy to Person through the &apos;has medical monitor&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has medical monitor</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasOutcomeMeasure -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasOutcomeMeasure">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#OutcomeMeasure"/>
+        <rdfs:comment>Links a clinical study to an outcome measure it assesses.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has outcome measure</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasOutcomeResult -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasOutcomeResult">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#OutcomeMeasure"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/CTO_0000039"/>
+        <rdfs:comment xml:lang="en">Links Outcome Measure to Outcome Measure Result through the &apos;has outcome result&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has outcome result</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasPrimaryOutcome -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasPrimaryOutcome">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#hasOutcomeMeasure"/>
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98772"/>
+        <rdfs:comment xml:lang="en">Links ClinicalStudy to Primary Outcome Measure through the &apos;has primary outcome&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has primary outcome</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasProtocol -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasProtocol">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCIT_C70817"/>
+        <rdfs:comment>Links a clinical study to the protocol document governing its conduct.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has protocol</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasRegistryRecord -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasRegistryRecord">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#ClinicalTrialRecord"/>
+        <rdfs:comment>Links a clinical study to its registry entry (e.g. the ClinicalTrials.gov record) documenting it.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has registry record</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasSecondaryOutcome -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasSecondaryOutcome">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#hasOutcomeMeasure"/>
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98781"/>
+        <rdfs:comment xml:lang="en">Links ClinicalStudy to Secondary Outcome Measure through the &apos;has secondary outcome&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has secondary outcome</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasStudyArm -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasStudyArm">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCIT_C174447"/>
+        <rdfs:comment xml:lang="en">Links ClinicalStudy to StudyArm through the &apos;has Study Arm&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has study arm</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasStudyDesign -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasStudyDesign">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCIT_C15320"/>
+        <rdfs:comment>Links a clinical study to its methodological design (allocation, masking, intervention model, primary purpose).</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has study design</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasStudyEpoch -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasStudyEpoch">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCIT_C71738"/>
+        <rdfs:comment xml:lang="en">Links ClinicalStudy to Study epoch through the &apos;has study epoch&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has study epoch</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasTrialPhase -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasTrialPhase">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/CTO_0000201"/>
+        <rdfs:comment xml:lang="en">Links an interventional study to its regulatory trial phase, including Not Applicable.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has trial phase</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasTrialResult -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasTrialResult">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#TrialResult"/>
+        <rdfs:comment xml:lang="en">Links a clinical study to a trial-level summary of its results.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has trial result</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#resultForArm -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#resultForArm">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/CTO_0000039"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCIT_C174447"/>
+        <rdfs:comment xml:lang="en">Links Outcome Measure Result to StudyArm through the &apos;result for arm&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>result for arm</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#usesPlatform -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#usesPlatform">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25218"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#DigitalPlatform"/>
+        <rdfs:comment xml:lang="en">Links Intervention to Digital platform through the &apos;uses platform&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>uses platform</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://schema.org/healthCondition -->
+
+    <owl:ObjectProperty rdf:about="https://schema.org/healthCondition">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/healthCondition"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://schema.org/sponsor -->
+
+    <owl:ObjectProperty rdf:about="https://schema.org/sponsor">
+        <rdfs:comment>https://schema.org/sponsor</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/sponsor"/>
+        <rdfs:label>hasSponsor</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/identifier -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/identifier">
+        <rdfs:comment>In DH-CTO, the registry identifier of a clinical study, such as its ClinicalTrials.gov NCT number.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://purl.org/dc/terms/"/>
+        <rdfs:label>Identifier</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/issued -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/issued">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/title">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasActualParticipantCount -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasActualParticipantCount">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C174447"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+        <rdfs:comment xml:lang="en">The number of participants actually assigned to a study arm.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has actual participant count</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasAllocation -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasAllocation">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C15320"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The method by which participants are allocated to study arms, for example randomized or non-randomized.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has allocation</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasCompletionDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasCompletionDate">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">The date on which a clinical study was completed, as given in its registry record.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has completion date</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasConfidenceInterval -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasConfidenceInterval">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/CTO_0000039"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The confidence interval reported for an outcome measure result.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has confidence interval</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasDeliveryMode -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasDeliveryMode">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25218"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The way in which an intervention is delivered to participants.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has delivery mode</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasEnrollmentCount -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasEnrollmentCount">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+        <rdfs:comment xml:lang="en">The number of participants actually enrolled in a clinical study.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has enrollment count</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasEpochOrder -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasEpochOrder">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C71738"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+        <rdfs:comment xml:lang="en">Ordinal position of a study epoch within the trial timeline.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has epoch order</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasInterventionModel -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasInterventionModel">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C15320"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The intervention model of a study design, for example parallel assignment or crossover assignment.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has intervention model</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasMasking -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasMasking">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C15320"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The masking (blinding) applied in a study design, for example open label or double blind.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has masking</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasMaximumPlannedEnrollment -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasMaximumPlannedEnrollment">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+        <rdfs:comment xml:lang="en">The maximum number of participants that a clinical study plans to enroll.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has maximum planned enrollment</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasMeasureInstrument -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasMeasureInstrument">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#OutcomeMeasure"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The instrument or scale with which an outcome measure is assessed.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has measure instrument</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasMinimumPlannedEnrollment -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasMinimumPlannedEnrollment">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#nonNegativeInteger"/>
+        <rdfs:comment xml:lang="en">The minimum number of participants that a clinical study plans to enroll.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has minimum planned enrollment</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasNumberOfSites -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasNumberOfSites">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The number of sites at which a clinical study is conducted.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has number of sites</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasOutcomeDescription -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasOutcomeDescription">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#OutcomeMeasure"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The description of an outcome measure, as given in the registry record.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has outcome description</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasOutcomeTimeFrame -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasOutcomeTimeFrame">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#OutcomeMeasure"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The time frame over which an outcome measure is assessed.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has outcome time frame</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasPValue -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasPValue">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/CTO_0000039"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment xml:lang="en">The p-value reported for an outcome measure result.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has p-value</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasPlannedParticipantsPerArm -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasPlannedParticipantsPerArm">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C174447"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The number of participants planned for a study arm.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has planned participants per arm</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasPrimaryCompletionDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasPrimaryCompletionDate">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">The date on which the last participant was examined for the primary outcome, as given in the registry record.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has primary completion date</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasPrimaryPurpose -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasPrimaryPurpose">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C15320"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The primary purpose of a study design, for example treatment, prevention or diagnosis.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has primary purpose</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasRandomizationRatio -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasRandomizationRatio">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The ratio in which participants are randomized to the study arms, for example 1:1.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has randomization ratio</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasResultUnit -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasResultUnit">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/CTO_0000039"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The unit or type of the value reported for an outcome measure result.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has result unit</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasResultValue -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasResultValue">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/CTO_0000039"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:comment xml:lang="en">The numerical value reported for an outcome measure result.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has result value</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasStartDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasStartDate">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+        <rdfs:comment xml:lang="en">Start date as reported by the source; use xsd:date, xsd:gYearMonth, or xsd:dateTime without inventing missing precision.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has start date</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasStartDatePrecision -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasStartDatePrecision">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Records the precision of the reported study start date, such as day, month, or year.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has start-date precision</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasStudyRole -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasStudyRole">
+        <rdfs:domain rdf:resource="https://schema.org/Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Human-readable role held by a person in a clinical study.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">has study role</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasTreatmentRegimen -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasTreatmentRegimen">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The treatment regimen followed in a clinical study.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has treatment regimen</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#hasTreatmentSchedule -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#hasTreatmentSchedule">
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25218"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The schedule on which an intervention is administered, such as session length, frequency and duration.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>has treatment schedule</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/address -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/address">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/alternateName -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/alternateName">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/alternateName"/>
+        <rdfs:label>Alternate name</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/description -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/description">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/description"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/duration -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/duration">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/name -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/name">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/name"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/requiredMaxAge -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/requiredMaxAge">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/requiredMinAge -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/requiredMinAge">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/status -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/status">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/status"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/url -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/url">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/url"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/version -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/version">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://www.w3.org/2006/vcard/ns-2006.html#country-name -->
+
+    <owl:DatatypeProperty rdf:about="https://www.w3.org/2006/vcard/ns-2006.html#country-name">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CTO_0000039 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/CTO_0000039">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EvidenceEntity"/>
+        <rdfs:label>Outcome Measure Result</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/CTO_0000201 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/CTO_0000201">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#ConceptualEntity"/>
+        <rdfs:label>Trial Phase</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C142458 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C142458">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25218"/>
+        <rdfs:label>Comparator Intervention</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C15320 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C15320">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#ConceptualEntity"/>
+        <rdfs:label>Study Design</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C174447 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C174447">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#StudyComponent"/>
+        <rdfs:comment>A planned pathway assigned to the subject as they progress through the study, usually referred to by a name that reflects one or more treatments, exposures, and/or controls included in the path.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/ncit.owl"/>
+        <rdfs:label>StudyArm</rdfs:label>
+        <rdfs:seeAlso>http://purl.bioontology.org/ontology/SNOMEDCT/876783001</rdfs:seeAlso>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C25198 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C25198">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#InformationComponent"/>
+        <rdfs:label>Record</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C25218 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C25218">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#StudyComponent"/>
+        <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/ncit.owl"/>
+        <rdfs:label>Intervention</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C70793 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C70793">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Agent"/>
+        <rdfs:comment xml:lang="en">A person or organization that initiates and supports a clinical study and is responsible for its conduct.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/ncit.owl"/>
+        <rdfs:label xml:lang="en">Clinical study sponsor</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C70817 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C70817">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#InformationComponent"/>
+        <rdfs:comment>The formal plan of an experiment or research activity, including the objective, rationale, design, materials and methods for the conduct of the study; intervention description, and method of data analysis.</rdfs:comment>
+        <rdfs:label>Clinical Study Protocol</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C70833 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C70833">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#StudyComponent"/>
+        <rdfs:comment>A target study population with characteristics, including inclusion and exclusion criteria, precisely defined in the study protocol. This is a population to which the study results could be reasonably generalized.</rdfs:comment>
+        <rdfs:label>Study Population</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C71738 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C71738">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#StudyComponent"/>
+        <rdfs:comment>Definition: A portion of a study containing one or more study segments with a consistent objective such as screening subjects or treating disease.</rdfs:comment>
+        <rdfs:label>Study epoch</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C98772 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C98772">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#OutcomeMeasure"/>
+        <rdfs:label>Primary Outcome Measure</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C98781 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C98781">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#OutcomeMeasure"/>
+        <rdfs:label>Secondary Outcome Measure</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/OAE_0000001 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OAE_0000001">
+        <owl:equivalentClass rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AdverseEvent"/>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EvidenceEntity"/>
+        <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/oae.owl"/>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/OBI_0500026 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OBI_0500026">
+        <rdfs:label>Eligibility Criteria</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/OBI_0500027 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OBI_0500027">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OBI_0500026"/>
+        <rdfs:comment>an inclusion criterion (rule) is_a *eligibility criterion* which defines and states a condition which, if met, makes an entity suitable for a given task or participation in a given process. For instance, in a study protocol, inclusion criteria indicate the conditions that prospective subjects MUST meet to be eligible for participation in a study.</rdfs:comment>
+        <rdfs:label>Inclusion Criteria</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/OBI_0500028 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OBI_0500028">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OBI_0500026"/>
+        <rdfs:label>Exclusion Criteria</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/SEPIO_0000067 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/SEPIO_0000067">
+        <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/sepio.owl"/>
+        <rdfs:label>ClinicalStudy</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/SEPIO_0000069 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/SEPIO_0000069">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/sepio.owl"/>
+        <rdfs:label>InterventionalStudy</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/SEPIO_0000070 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/SEPIO_0000070">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000067"/>
+        <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/sepio.owl"/>
+        <rdfs:label>ObservationalStudy</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#AdverseEvent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#AdverseEvent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EvidenceEntity"/>
+        <rdfs:comment xml:lang="en">An unfavorable medical occurrence associated with participation in a clinical study; the event itself is distinct from the report that documents it.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label>AdverseEvent</rdfs:label>
+        <skos:exactMatch rdf:resource="http://purl.obolibrary.org/obo/OAE_0000001"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#ClinicalTrialRecord -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#ClinicalTrialRecord">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25198"/>
+        <rdfs:comment xml:lang="en">A structured registry record describing a clinical study and its registry metadata.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">Clinical Trial Record</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#ConceptualEntity -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#ConceptualEntity">
+        <rdfs:comment xml:lang="en">An abstract concept, classification, or specification used to characterize a clinical study.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">Conceptual Entity</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#DigitalHealthIntervention -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#DigitalHealthIntervention">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25218"/>
+        <rdfs:comment xml:lang="en">A clinically evaluated intervention delivered or enabled through digital technology.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">Digital Health Intervention</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#DigitalPlatform -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#DigitalPlatform">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#StudyComponent"/>
+        <rdfs:comment xml:lang="en">A hardware or software platform used to deliver a digital-health intervention.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">Digital platform</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#EvidenceEntity -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EvidenceEntity">
+        <rdfs:comment xml:lang="en">An evidence-bearing entity derived from or reported by a clinical-study source.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">Trial evidence entity</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#InformationComponent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#InformationComponent">
+        <rdfs:comment xml:lang="en">An information-bearing component of a clinical-study record or protocol.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">Trial information component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#OutcomeMeasure -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#OutcomeMeasure">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#StudyComponent"/>
+        <rdfs:comment xml:lang="en">A prespecified variable or instrument used to evaluate an effect or result of a clinical study.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">Outcome Measure</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#StudyComponent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#StudyComponent">
+        <rdfs:comment xml:lang="en">A constituent element of a clinical study, such as an arm, population, outcome, or epoch.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">Study Component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#TrialResult -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#TrialResult">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EvidenceEntity"/>
+        <rdfs:comment xml:lang="en">A result reported for a clinical study and supported by registry or protocol evidence.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology"/>
+        <rdfs:label xml:lang="en">Trial Result</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#Agent -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/prov#Agent">
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/prov-o/#Agent"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/MedicalCondition -->
+
+    <owl:Class rdf:about="https://schema.org/MedicalCondition">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/MedicalCondition"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/Organization -->
+
+    <owl:Class rdf:about="https://schema.org/Organization">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Agent"/>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/Organization"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/Person -->
+
+    <owl:Class rdf:about="https://schema.org/Person">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Agent"/>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/Person"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://id.nlm.nih.gov/mesh/D001289 -->
+
+    <owl:NamedIndividual rdf:about="http://id.nlm.nih.gov/mesh/D001289">
+        <rdf:type rdf:resource="https://schema.org/MedicalCondition"/>
+        <schema:alternateName xml:lang="en">ADHD</schema:alternateName>
+        <schema:name xml:lang="en">Attention-deficit/hyperactivity disorder</schema:name>
+        <rdfs:comment xml:lang="en">The shared MeSH condition entity used to connect papers, clinical trials, patents, and future digital-health use cases concerning ADHD.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://id.nlm.nih.gov/mesh/D001289.html"/>
+        <rdfs:label xml:lang="en">Attention-deficit/hyperactivity disorder</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Hyperactivity_Change -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Hyperactivity_Change">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98781"/>
+        <hasMeasureInstrument>ADHD-RS hyperactivity subscale</hasMeasureInstrument>
+        <hasOutcomeDescription>Change in ADHD-RS hyperactivity subscale.</hasOutcomeDescription>
+        <hasOutcomeTimeFrame>Day 0 to Day 28</hasOutcomeTimeFrame>
+        <schema:name>ADHD-RS hyperactivity subscale change</schema:name>
+        <rdfs:label>ADHD-RS hyperactivity subscale change</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Inattentive_Change -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Inattentive_Change">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98781"/>
+        <hasMeasureInstrument>ADHD-RS inattentive subscale</hasMeasureInstrument>
+        <hasOutcomeDescription>Change in ADHD-RS inattentive subscale.</hasOutcomeDescription>
+        <hasOutcomeTimeFrame>Day 0 to Day 28</hasOutcomeTimeFrame>
+        <schema:name>ADHD-RS inattentive subscale change</schema:name>
+        <rdfs:label>ADHD-RS inattentive subscale change</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Total_Change -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Total_Change">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98781"/>
+        <hasMeasureInstrument>ADHD-RS</hasMeasureInstrument>
+        <hasOutcomeDescription>Change in ADHD symptoms as reported on ADHD-RS total score.</hasOutcomeDescription>
+        <hasOutcomeTimeFrame>Day 0 to Day 28</hasOutcomeTimeFrame>
+        <schema:name>ADHD-RS total score change</schema:name>
+        <rdfs:label>ADHD-RS total score change</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#AE_Dizziness -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#AE_Dizziness">
+        <rdf:type rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AdverseEvent"/>
+        <schema:description>Potential or monitored adverse/device-related experience: Dizziness.</schema:description>
+        <schema:name>Dizziness</schema:name>
+        <rdfs:comment>Anticipated adverse device effect per protocol Section 7.3.</rdfs:comment>
+        <rdfs:label>Dizziness</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#AE_Fatigue -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#AE_Fatigue">
+        <rdf:type rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AdverseEvent"/>
+        <schema:description>Potential or monitored adverse/device-related experience: Fatigue.</schema:description>
+        <schema:name>Fatigue</schema:name>
+        <rdfs:label>Fatigue</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#AE_Frustration -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#AE_Frustration">
+        <rdf:type rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AdverseEvent"/>
+        <schema:alternateName>Increased and unusual levels of frustration during game play</schema:alternateName>
+        <schema:description>Potential or monitored adverse/device-related experience: Frustration.</schema:description>
+        <schema:name>Frustration</schema:name>
+        <rdfs:comment>Anticipated adverse device effect per protocol Section 7.3. 5 of 180 (3%) participants in the AKL-T01 arm reported this per the published trial results.</rdfs:comment>
+        <rdfs:label>Frustration</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#AE_Headache -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#AE_Headache">
+        <rdf:type rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AdverseEvent"/>
+        <schema:description>Potential or monitored adverse/device-related experience: Headache.</schema:description>
+        <schema:name>Headache</schema:name>
+        <rdfs:comment>Anticipated adverse device effect per protocol Section 7.3. 3 of 180 (2%) participants in the AKL-T01 arm reported this per the published trial results.</rdfs:comment>
+        <rdfs:label>Headache</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#AE_Nausea -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#AE_Nausea">
+        <rdf:type rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AdverseEvent"/>
+        <schema:description>Potential or monitored adverse/device-related experience: Nausea.</schema:description>
+        <schema:name>Nausea</schema:name>
+        <rdfs:comment>Anticipated adverse device effect per protocol Section 7.3.</rdfs:comment>
+        <rdfs:label>Nausea</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T01 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T01">
+        <rdf:type rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#DigitalHealthIntervention"/>
+        <usesPlatform rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#iPad_Mini_II"/>
+        <hasDeliveryMode>At-home iPad-based game play</hasDeliveryMode>
+        <hasTreatmentSchedule>Typically 25 minutes/day, 5 days/week, for 4 weeks; 25 minutes/day achieved by 5 sessions of 4-5 minutes each.</hasTreatmentSchedule>
+        <schema:alternateName>EVO Multi</schema:alternateName>
+        <schema:alternateName>EVO Multitask / EVO Multi</schema:alternateName>
+        <schema:description>Project: EVO mobile game-based digital therapy intervention with adaptive simultaneous cognitive tasks, deployed on an iPad/mobile platform.</schema:description>
+        <schema:name>AKL-T01</schema:name>
+        <rdfs:comment>AKL-T01, or EVO Multi, is a digital intervention that requires the subject to navigate a character through a game-like space, while collecting objects, in a fixed period of time.</rdfs:comment>
+        <rdfs:label>AKL-T01</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T01_Arm -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T01_Arm">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C174447"/>
+        <hasIntervention rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T01"/>
+        <hasActualParticipantCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">180</hasActualParticipantCount>
+        <hasPlannedParticipantsPerArm>150-450 participants planned/evaluable per arm in protocol.</hasPlannedParticipantsPerArm>
+        <schema:description>Arm receiving EVO Multitask / AKL-T01 game-based digital therapy.</schema:description>
+        <schema:name>AKL-T01 / EVO Multitask arm</schema:name>
+        <rdfs:label>AKL-T01 / EVO Multitask arm</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T09 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T09">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C142458"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#DigitalHealthIntervention"/>
+        <usesPlatform rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#iPad_Mini_II"/>
+        <hasDeliveryMode>At-home iPad-based game play</hasDeliveryMode>
+        <hasTreatmentSchedule>Typically 25 minutes/day, 5 days/week, for 4 weeks; 25 minutes/day via displayed minute timer.</hasTreatmentSchedule>
+        <schema:alternateName>EVO Words</schema:alternateName>
+        <schema:description>EVO Words mobile game-based digital therapy/control intervention in which the player spells words by connecting letters on a grid.</schema:description>
+        <schema:name>AKL-T09</schema:name>
+        <rdfs:comment>AKL-T09, or EVO Words, is a digital intervention that requires the subject to spell as many words as possible, by connecting letters in a game-like grid, in a fixed period of time.</rdfs:comment>
+        <rdfs:label>AKL-T09</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T09_Arm -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T09_Arm">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C174447"/>
+        <hasIntervention rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T09"/>
+        <hasActualParticipantCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">168</hasActualParticipantCount>
+        <hasPlannedParticipantsPerArm>150-450 participants planned/evaluable per arm in protocol.</hasPlannedParticipantsPerArm>
+        <schema:description>Arm receiving EVO Words / AKL-T09 educational digital control intervention.</schema:description>
+        <schema:name>AKL-T09 / EVO Words arm</schema:name>
+        <rdfs:label>AKL-T09 / EVO Words arm</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#AkiliInteractiveLabs -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#AkiliInteractiveLabs">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C70793"/>
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <schema:address>125 Broad St., 4th Floor, Boston, MA 02110</schema:address>
+        <schema:description>Sponsor of the STARS-ADHD clinical trial.</schema:description>
+        <schema:name>Akili Interactive Labs, Inc.</schema:name>
+        <rdfs:label>Akili Interactive Labs, Inc.</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#Akili_001R_Protocol -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#Akili_001R_Protocol">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C70817"/>
+        <dcterms:identifier>Akili-001R</dcterms:identifier>
+        <dcterms:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2016-08-04T00:00:00</dcterms:issued>
+        <schema:description>Protocol for a randomized, controlled parallel-group, at-home game-based digital therapy study in children aged 8 to 12 years with ADHD.</schema:description>
+        <schema:name>Akili-001R Protocol Version 1.02</schema:name>
+        <schema:version>1.02</schema:version>
+        <rdfs:comment>Protocol title: A randomized, controlled parallel-group, intervention study to assess at-home, game-based digital therapy for treating pediatric participants ages 8 to 12 years old with Attention Deficit Hyperactivity Disorder (ADHD). Sponsor: Akili Interactive Labs, Inc. Version 1.02, issued August 4, 2016.</rdfs:comment>
+        <rdfs:label>Akili-001R Protocol Version 1.02</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#Andrew_Krystal -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#Andrew_Krystal">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:alternateName>Andrew Krystal, M.D.</schema:alternateName>
+        <schema:name>Andrew Krystal</schema:name>
+        <rdfs:comment>Medical Monitor in the Akili-001R protocol.</rdfs:comment>
+        <rdfs:label>Andrew Krystal</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#BRIEF_Inhibit_Change -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#BRIEF_Inhibit_Change">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98781"/>
+        <hasMeasureInstrument>BRIEF</hasMeasureInstrument>
+        <hasOutcomeDescription>Change in BRIEF inhibit percentile.</hasOutcomeDescription>
+        <hasOutcomeTimeFrame>Day 0 to Day 28</hasOutcomeTimeFrame>
+        <schema:name>BRIEF inhibit percentile change</schema:name>
+        <rdfs:label>BRIEF inhibit percentile change</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#BRIEF_WorkingMemory_Change -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#BRIEF_WorkingMemory_Change">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98781"/>
+        <hasMeasureInstrument>BRIEF</hasMeasureInstrument>
+        <hasOutcomeDescription>Change in BRIEF working memory percentile.</hasOutcomeDescription>
+        <hasOutcomeTimeFrame>Day 0 to Day 28</hasOutcomeTimeFrame>
+        <schema:name>BRIEF working memory percentile change</schema:name>
+        <rdfs:label>BRIEF working memory percentile change</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#CANTAB_SWM_Change -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#CANTAB_SWM_Change">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98781"/>
+        <hasMeasureInstrument>CANTAB Spatial Working Memory</hasMeasureInstrument>
+        <hasOutcomeDescription>Change in objective working memory as measured by CANTAB SWM.</hasOutcomeDescription>
+        <hasOutcomeTimeFrame>Day 0 to Day 28</hasOutcomeTimeFrame>
+        <schema:name>CANTAB spatial working memory change</schema:name>
+        <rdfs:label>CANTAB spatial working memory change</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#CGI_Change -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#CGI_Change">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98781"/>
+        <hasMeasureInstrument>CGI</hasMeasureInstrument>
+        <hasOutcomeDescription>Change in Clinical Global Impression scale.</hasOutcomeDescription>
+        <hasOutcomeTimeFrame>Day 0 to Day 28</hasOutcomeTimeFrame>
+        <schema:name>Clinical Global Impression change</schema:name>
+        <rdfs:label>Clinical Global Impression change</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#Children_8_12_With_ADHD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#Children_8_12_With_ADHD">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C70833"/>
+        <schema:description>Male or female pediatric participants aged 8 to 12 years, with confirmed ADHD diagnosis and baseline impairment criteria.</schema:description>
+        <schema:name>Children aged 8 to 12 years with ADHD</schema:name>
+        <schema:requiredMaxAge rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">12</schema:requiredMaxAge>
+        <schema:requiredMinAge rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">8</schema:requiredMinAge>
+        <rdfs:label>Children aged 8 to 12 years with ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#DukeClinicalResearchInstitute -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#DukeClinicalResearchInstitute">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <schema:name>Duke Clinical Research Institute</schema:name>
+        <rdfs:comment>DCRI statistics group generated the randomization schedule and DCRI supported coordinating/statistical functions in the protocol.</rdfs:comment>
+        <rdfs:label>Duke Clinical Research Institute</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#EC_BehaviorTherapyChange -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EC_BehaviorTherapyChange">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500028"/>
+        <schema:description>Exclusion criterion: initiation of behavioral therapy within the last 4 weeks or planned change/initiation during the study.</schema:description>
+        <schema:name>EC BehaviorTherapyChange</schema:name>
+        <rdfs:label>EC BehaviorTherapyChange</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#EC_ColorBlindness -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EC_ColorBlindness">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500028"/>
+        <schema:description>Exclusion criterion: color blindness or uncorrected visual acuity interfering with game play.</schema:description>
+        <schema:name>EC ColorBlindness</schema:name>
+        <rdfs:label>EC ColorBlindness</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#EC_ComorbidPsychiatricDiagnosis -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EC_ComorbidPsychiatricDiagnosis">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500028"/>
+        <schema:description>Exclusion criterion: current controlled or uncontrolled comorbid psychiatric diagnosis with significant symptoms that may confound assessments.</schema:description>
+        <schema:name>EC ComorbidPsychiatricDiagnosis</schema:name>
+        <rdfs:label>EC ComorbidPsychiatricDiagnosis</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#EC_MotorCondition -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EC_MotorCondition">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500028"/>
+        <schema:description>Exclusion criterion: motor condition preventing game playing.</schema:description>
+        <schema:name>EC MotorCondition</schema:name>
+        <rdfs:label>EC MotorCondition</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#EC_NonStimulantMedication -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EC_NonStimulantMedication">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500028"/>
+        <schema:description>Participants who are currently treated with a non-stimulant medication for ADHD (i.e., atomoxetine, clonidine, guanfacine).</schema:description>
+        <schema:name>EC NonStimulantMedication</schema:name>
+        <rdfs:label>EC NonStimulantMedication</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#EC_PriorClinicalTrial -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EC_PriorClinicalTrial">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500028"/>
+        <schema:description>Exclusion criterion: participation in a clinical trial within 90 days before screening.</schema:description>
+        <schema:name>EC PriorClinicalTrial</schema:name>
+        <rdfs:label>EC PriorClinicalTrial</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#EC_PriorDigitalTherapy -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EC_PriorDigitalTherapy">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500028"/>
+        <schema:description>Has previously participated in a study of Akili&apos;s videogame-like digital therapy.</schema:description>
+        <schema:name>EC PriorDigitalTherapy</schema:name>
+        <rdfs:label>EC PriorDigitalTherapy</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#EC_SeizureOrTics -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EC_SeizureOrTics">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500028"/>
+        <schema:description>Exclusion criterion: history of seizures or significant motor or vocal tics.</schema:description>
+        <schema:name>EC SeizureOrTics</schema:name>
+        <rdfs:label>EC SeizureOrTics</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#EC_SiblingEnrolled -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EC_SiblingEnrolled">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500028"/>
+        <schema:description>Has a sibling also enrolled/currently participating in the same study.</schema:description>
+        <schema:name>EC SiblingEnrolled</schema:name>
+        <rdfs:label>EC SiblingEnrolled</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#EC_SuicideRisk -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EC_SuicideRisk">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500028"/>
+        <schema:description>Participant is currently considered a suicide risk in the opinion of the Investigator, has previously made a suicide attempt, or has a prior history of, or is currently demonstrating, active suicidal ideation or self-injurious behavior as measured by C-SSRS at screening.</schema:description>
+        <schema:name>EC SuicideRisk</schema:name>
+        <rdfs:label>EC SuicideRisk</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#IC_ADHDRS_Score -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#IC_ADHDRS_Score">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500027"/>
+        <schema:description>Screening/Baseline score on the clinician-rated ADHD-RS-IV of 28 or greater.</schema:description>
+        <schema:name>IC ADHDRS Score</schema:name>
+        <rdfs:label>IC ADHDRS Score</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#IC_Age -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#IC_Age">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500027"/>
+        <schema:description>Age 8 years to 12 years, inclusive, at the time of parental informed consent.</schema:description>
+        <schema:name>IC Age</schema:name>
+        <rdfs:label>IC Age</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#IC_ConfirmedADHD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#IC_ConfirmedADHD">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500027"/>
+        <schema:description>Confirmed ADHD diagnosis, any presentation, at Screening based on DSM-V criteria and established via the MINI-KID administered by a trained clinician.</schema:description>
+        <schema:name>IC ConfirmedADHD</schema:name>
+        <rdfs:label>IC ConfirmedADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#IC_EnglishInstructions -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#IC_EnglishInstructions">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500027"/>
+        <schema:description>Inclusion criterion: ability to follow written and verbal instructions in English.</schema:description>
+        <schema:name>IC EnglishInstructions</schema:name>
+        <rdfs:label>IC EnglishInstructions</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#IC_IQ -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#IC_IQ">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500027"/>
+        <schema:description>Inclusion criterion: estimated IQ score of 80 or greater assessed by KBIT-II.</schema:description>
+        <schema:name>IC IQ</schema:name>
+        <rdfs:label>IC IQ</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#IC_Sex -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#IC_Sex">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500027"/>
+        <schema:description>Inclusion criterion: male or female.</schema:description>
+        <schema:name>IC Sex</schema:name>
+        <rdfs:label>IC Sex</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#IC_TOVA_Score -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#IC_TOVA_Score">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/OBI_0500027"/>
+        <schema:description>Screening/Baseline score on the TOVA 8 API of -1.8 or lower.</schema:description>
+        <schema:name>IC TOVA Score</schema:name>
+        <rdfs:label>IC TOVA Score</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#IRS_Change -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#IRS_Change">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98781"/>
+        <hasMeasureInstrument>IRS</hasMeasureInstrument>
+        <hasOutcomeDescription>Change in Impairment Rating Scale.</hasOutcomeDescription>
+        <hasOutcomeTimeFrame>Day 0 to Day 28</hasOutcomeTimeFrame>
+        <schema:name>Impairment Rating Scale change</schema:name>
+        <rdfs:label>Impairment Rating Scale change</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#NCT02674633 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#NCT02674633">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/SEPIO_0000069"/>
+        <snomed:has_target_population rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#Children_8_12_With_ADHD"/>
+        <obo:CTO_0000126 rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#Scott_Kollins"/>
+        <obo:CTO_0000127 rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#DukeClinicalResearchInstitute"/>
+        <hasAdverseEvent rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AE_Dizziness"/>
+        <hasAdverseEvent rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AE_Fatigue"/>
+        <hasAdverseEvent rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AE_Frustration"/>
+        <hasAdverseEvent rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AE_Headache"/>
+        <hasAdverseEvent rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AE_Nausea"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EC_BehaviorTherapyChange"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EC_ColorBlindness"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EC_ComorbidPsychiatricDiagnosis"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EC_MotorCondition"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EC_NonStimulantMedication"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EC_PriorClinicalTrial"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EC_PriorDigitalTherapy"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EC_SeizureOrTics"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EC_SiblingEnrolled"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#EC_SuicideRisk"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#IC_ADHDRS_Score"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#IC_Age"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#IC_ConfirmedADHD"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#IC_EnglishInstructions"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#IC_IQ"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#IC_Sex"/>
+        <hasEligibilityCriteria rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#IC_TOVA_Score"/>
+        <hasMedicalMonitor rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#Andrew_Krystal"/>
+        <hasOutcomeMeasure rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Hyperactivity_Change"/>
+        <hasOutcomeMeasure rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Inattentive_Change"/>
+        <hasOutcomeMeasure rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Total_Change"/>
+        <hasOutcomeMeasure rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#BRIEF_Inhibit_Change"/>
+        <hasOutcomeMeasure rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#BRIEF_WorkingMemory_Change"/>
+        <hasOutcomeMeasure rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#CANTAB_SWM_Change"/>
+        <hasOutcomeMeasure rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#CGI_Change"/>
+        <hasOutcomeMeasure rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#IRS_Change"/>
+        <hasOutcomeMeasure rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_Change"/>
+        <hasOutcomeMeasure rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_CommissionError_Change"/>
+        <hasPrimaryOutcome rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_Change"/>
+        <hasProtocol rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#Akili_001R_Protocol"/>
+        <hasRegistryRecord rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#Record_NCT02674633"/>
+        <hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Hyperactivity_Change"/>
+        <hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Inattentive_Change"/>
+        <hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#ADHD_RS_Total_Change"/>
+        <hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#BRIEF_Inhibit_Change"/>
+        <hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#BRIEF_WorkingMemory_Change"/>
+        <hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#CANTAB_SWM_Change"/>
+        <hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#CGI_Change"/>
+        <hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#IRS_Change"/>
+        <hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_CommissionError_Change"/>
+        <hasStudyArm rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T01_Arm"/>
+        <hasStudyArm rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T09_Arm"/>
+        <hasStudyDesign rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#STARS_ADHD_Design"/>
+        <hasStudyEpoch rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#ScreeningPhase"/>
+        <hasStudyEpoch rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#TreatmentPhase"/>
+        <hasStudyEpoch rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#WashoutBaselinePhase"/>
+        <hasTrialPhase rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#Phase_NotApplicable"/>
+        <hasTrialResult rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#STARS_ADHD_TrialResult"/>
+        <schema:healthCondition rdf:resource="http://id.nlm.nih.gov/mesh/D001289"/>
+        <schema:sponsor rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AkiliInteractiveLabs"/>
+        <dcterms:identifier>NCT02674633</dcterms:identifier>
+        <dcterms:title>A Randomized, Controlled, Parallel-group, Intervention Study to Assess At-home, Game-based Digital Therapy for Treating Pediatric Participants Ages 8 to 12 Years Old With Attention Deficit Hyperactivity Disorder (ADHD)</dcterms:title>
+        <hasCompletionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2017-08-31T00:00:00</hasCompletionDate>
+        <hasEnrollmentCount rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">348</hasEnrollmentCount>
+        <hasMaximumPlannedEnrollment rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1000</hasMaximumPlannedEnrollment>
+        <hasMinimumPlannedEnrollment rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">300</hasMinimumPlannedEnrollment>
+        <hasNumberOfSites>6-9 in protocol</hasNumberOfSites>
+        <hasPrimaryCompletionDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2017-07-31T00:00:00</hasPrimaryCompletionDate>
+        <hasRandomizationRatio>1:1</hasRandomizationRatio>
+        <hasStartDate rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2016-05</hasStartDate>
+        <hasStartDatePrecision>month</hasStartDatePrecision>
+        <hasTreatmentRegimen>25 minutes/day, 5 days/week for 4 weeks (28-day treatment period); follow-up/end-of-study assessment on Day 28 (+3 days).</hasTreatmentRegimen>
+        <schema:alternateName>STARS-ADHD</schema:alternateName>
+        <schema:description>This interventional study evaluated videogame-like iPad-based digital therapies on attentional functioning and symptoms in children diagnosed with ADHD.</schema:description>
+        <schema:duration rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P36D</schema:duration>
+        <schema:name>Software Treatment for Actively Reducing Severity of ADHD</schema:name>
+        <schema:status>Completed</schema:status>
+        <rdfs:label>NCT02674633 / STARS-ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#Phase_NotApplicable -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#Phase_NotApplicable">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/CTO_0000201"/>
+        <schema:name>Not Applicable</schema:name>
+        <rdfs:label>Not Applicable</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#Record_NCT02674633 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#Record_NCT02674633">
+        <rdf:type rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#ClinicalTrialRecord"/>
+        <schema:name>ClinicalTrials.gov record for NCT02674633</schema:name>
+        <schema:url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://clinicaltrials.gov/study/NCT02674633</schema:url>
+        <rdfs:label>ClinicalTrials.gov record for NCT02674633</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#STARS_ADHD_Design -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#STARS_ADHD_Design">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C15320"/>
+        <hasAllocation>Randomized</hasAllocation>
+        <hasInterventionModel>Parallel-group</hasInterventionModel>
+        <hasMasking>Double (investigator and outcome assessor blinded)</hasMasking>
+        <hasPrimaryPurpose>Treatment</hasPrimaryPurpose>
+        <schema:description>Randomized, controlled, parallel-group, blinded investigator/outcome assessor interventional study.</schema:description>
+        <schema:name>STARS-ADHD study design</schema:name>
+        <rdfs:label>STARS-ADHD study design</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#STARS_ADHD_TrialResult -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#STARS_ADHD_TrialResult">
+        <rdf:type rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#TrialResult"/>
+        <schema:description>The primary endpoint was achieved: AKL-T01 improved TOVA API compared with the educational digital control.</schema:description>
+        <schema:name>STARS-ADHD trial result summary</schema:name>
+        <rdfs:label>STARS-ADHD trial result summary</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#Scott_Kollins -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#Scott_Kollins">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <hasStudyRole>Principal Investigator / DCRI Coordinating PI</hasStudyRole>
+        <schema:alternateName>Scott Kollins</schema:alternateName>
+        <schema:name>Scott H. Kollins</schema:name>
+        <rdfs:comment>Principal Investigator for the protocol; also appears as DCRI Coordinating PI in unblinding procedures.</rdfs:comment>
+        <rdfs:label>Scott H. Kollins</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#ScreeningPhase -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#ScreeningPhase">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C71738"/>
+        <hasEpochOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">1</hasEpochOrder>
+        <schema:description>Day -28 to Day -7 screening to evaluate eligibility.</schema:description>
+        <schema:name>Screening phase</schema:name>
+        <rdfs:label>Screening phase</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_BetweenGroup_Result -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_BetweenGroup_Result">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/CTO_0000039"/>
+        <comparedWithArm rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T09_Arm"/>
+        <resultForArm rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T01_Arm"/>
+        <hasConfidenceInterval>95% CI 0.24 to 1.49</hasConfidenceInterval>
+        <hasPValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0060</hasPValue>
+        <hasResultUnit>non-parametric estimate of population median change from baseline</hasResultUnit>
+        <hasResultValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.88</hasResultValue>
+        <schema:description>Between-group primary endpoint favoured AKL-T01 over control.</schema:description>
+        <schema:name>Between-group TOVA API result</schema:name>
+        <rdfs:label>Between-group TOVA API result</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_Change -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_Change">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98772"/>
+        <hasOutcomeResult rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_BetweenGroup_Result"/>
+        <hasOutcomeResult rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_Result_AKL_T01"/>
+        <hasOutcomeResult rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_Result_AKL_T09"/>
+        <hasMeasureInstrument>TOVA 8 Attention Performance Index</hasMeasureInstrument>
+        <hasOutcomeDescription>Change from Study Day 0 to Study Day 28 on the Attention Performance Index (API) composite score from TOVA 8.</hasOutcomeDescription>
+        <hasOutcomeTimeFrame>Day 0 to Day 28</hasOutcomeTimeFrame>
+        <schema:name>TOVA API change</schema:name>
+        <rdfs:label>TOVA API change</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_Result_AKL_T01 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_Result_AKL_T01">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/CTO_0000039"/>
+        <resultForArm rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T01_Arm"/>
+        <hasResultUnit>mean change from baseline</hasResultUnit>
+        <hasResultValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.93</hasResultValue>
+        <schema:description>Mean (SD) change from baseline on TOVA API in the AKL-T01 group: 0.93 (3.15).</schema:description>
+        <schema:name>TOVA API result for AKL-T01</schema:name>
+        <rdfs:label>TOVA API result for AKL-T01</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_Result_AKL_T09 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_API_Result_AKL_T09">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/CTO_0000039"/>
+        <resultForArm rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#AKL_T09_Arm"/>
+        <hasResultUnit>mean change from baseline</hasResultUnit>
+        <hasResultValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.03</hasResultValue>
+        <schema:description>Mean (SD) change from baseline on TOVA API in the control/EVO Words group: 0.03 (3.16).</schema:description>
+        <schema:name>TOVA API result for AKL-T09/control</schema:name>
+        <rdfs:label>TOVA API result for AKL-T09/control</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_CommissionError_Change -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#TOVA_CommissionError_Change">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C98781"/>
+        <hasMeasureInstrument>TOVA commission error standard score</hasMeasureInstrument>
+        <hasOutcomeDescription>Change in objective inhibition measured by TOVA commission error standard score in half-2.</hasOutcomeDescription>
+        <hasOutcomeTimeFrame>Day 0 to Day 28</hasOutcomeTimeFrame>
+        <schema:name>TOVA commission error standard score change</schema:name>
+        <rdfs:label>TOVA commission error standard score change</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#TreatmentPhase -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#TreatmentPhase">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C71738"/>
+        <hasEpochOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">3</hasEpochOrder>
+        <schema:description>Day 1 to Day 27 at-home digital therapy followed by in-clinic Day 28 assessment.</schema:description>
+        <schema:name>Treatment phase</schema:name>
+        <rdfs:label>Treatment phase</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#WashoutBaselinePhase -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#WashoutBaselinePhase">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C71738"/>
+        <hasEpochOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">2</hasEpochOrder>
+        <schema:description>Medication washout when required, followed by baseline visit on Day 0.</schema:description>
+        <schema:name>Washout/Baseline phase</schema:name>
+        <rdfs:label>Washout/Baseline phase</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/Clinical-Trial-ontology#iPad_Mini_II -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#iPad_Mini_II">
+        <rdf:type rdf:resource="http://www.semanticweb.org/Clinical-Trial-ontology#DigitalPlatform"/>
+        <schema:description>Tablet platform used to deliver the AKL-T01 and AKL-T09 interventions in NCT02674633.</schema:description>
+        <schema:name>iPad Mini II tablet</schema:name>
+        <rdfs:label xml:lang="en">iPad Mini II tablet</rdfs:label>
+    </owl:NamedIndividual>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#ConceptualEntity"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#EvidenceEntity"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#InformationComponent"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/Clinical-Trial-ontology#StudyComponent"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

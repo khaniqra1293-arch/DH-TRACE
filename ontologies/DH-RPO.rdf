@@ -1,0 +1,3377 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/rpo#"
+     xml:base="http://www.semanticweb.org/rpo"
+     xmlns:deo="http://purl.org/spar/deo/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:dhrpo="http://www.semanticweb.org/rpo#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:bibo="http://purl.org/ontology/bibo/"
+     xmlns:cito="http://purl.org/spar/cito/"
+     xmlns:doco="http://purl.org/spar/doco/"
+     xmlns:prov="http://www.w3.org/ns/prov#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:vann="http://purl.org/vocab/vann/"
+     xmlns:fabio="http://purl.org/spar/fabio/"
+     xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/"
+     xmlns:schema="https://schema.org/"
+     xmlns:dcterms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/rpo">
+        <owl:versionIRI rdf:resource="http://www.semanticweb.org/rpo/1.1"/>
+        <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <vann:preferredNamespacePrefix>dhrpo</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://www.semanticweb.org/rpo#</vann:preferredNamespaceUri>
+        <rdfs:comment xml:lang="en">Represents scholarly articles, authorship, venues, paper-specific methods and datasets, populations, interventions, technologies, outcomes, findings, citations, evidence, source chunks, limitations, future work, and provenance. Cross-source assertions are defined in the integration ontology (DH-KFO).</rdfs:comment>
+        <rdfs:label xml:lang="en">Digital Health Research Paper Ontology (DH-RPO)</rdfs:label>
+        <owl:versionInfo>1.1</owl:versionInfo>
+        <dcterms:title xml:lang="en">Digital Health Research Paper Ontology (DH-RPO)</dcterms:title>
+        <dcterms:creator>Iqra Khan</dcterms:creator>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-18T00:00:00</dcterms:modified>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/modified -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespacePrefix -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespaceUri -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#scopeNote -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#scopeNote"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#dateTime -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/hasPart -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/hasPart"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/isPartOf -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/isPartOf"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/publisher -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/publisher">
+        <rdfs:isDefinedBy rdf:resource="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/spar/cito/cites -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/spar/cito/cites">
+        <rdfs:isDefinedBy rdf:resource="https://sparontologies.github.io/cito/current/cito.html"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#addressesCondition -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#addressesCondition">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="https://schema.org/MedicalCondition"/>
+        <rdfs:comment>Links a scholarly article to the shared medical condition it addresses.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>addresses condition</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#addressesDomain -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#addressesDomain">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#ResearchDomain"/>
+        <rdfs:comment>Connects a paper to a broad research domain.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>addresses domain</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#citationContextFor -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#citationContextFor">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <rdfs:range rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:comment xml:lang="en">Connects a citation-context record to the scholarly work discussed by that context.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>citation context for</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#evidenceForFinding -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#evidenceForFinding">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <rdfs:comment>Connects an evidence statement to the finding it supports.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>evidence for finding</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasAuthorship -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasAuthorship">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <rdfs:comment xml:lang="en">Links a scholarly article to a reified authorship assignment.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">has authorship</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasCitationContext -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasCitationContext">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <rdfs:comment>Connects a paper to contextual information about a citation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has citation context</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasCorrespondingAuthor -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasCorrespondingAuthor">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="https://schema.org/Person"/>
+        <rdfs:comment>Connects a paper to its corresponding author.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has corresponding author</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasEvidenceStatement -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasEvidenceStatement">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <rdfs:comment>Connects a paper to an evidence statement.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has evidence statement</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasFutureWork -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasFutureWork">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://purl.org/spar/deo/FutureWork"/>
+        <rdfs:comment>Connects a paper to a future work statement.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has future work</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasLimitation -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasLimitation">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#Limitation"/>
+        <rdfs:comment>Connects a paper to a limitation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has limitation</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasPrimaryOutcome -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasPrimaryOutcome">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/rpo#reportsOutcome"/>
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#Outcome"/>
+        <rdfs:comment xml:lang="en">Links a scholarly article to an outcome treated as primary in that paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">has primary outcome</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasProvenanceRecord -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasProvenanceRecord">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#ProvenanceRecord"/>
+        <rdfs:comment xml:lang="en">Links a scholarly article to a provenance record describing source, extraction, disclosure, or processing information.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">has provenance record</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasResearchObjective -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasResearchObjective">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#ResearchObjective"/>
+        <rdfs:comment>Connects a paper to its research objective.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has research objective</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasResearchQuestion -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasResearchQuestion">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#ResearchQuestion"/>
+        <rdfs:comment>Connects a paper to a research question.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has research question</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasResearchTopic -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasResearchTopic">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#ResearchTopic"/>
+        <rdfs:comment>Connects a paper to a research topic.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has research topic</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasSecondaryOutcome -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#hasSecondaryOutcome">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/rpo#reportsOutcome"/>
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#Outcome"/>
+        <rdfs:comment xml:lang="en">Links a scholarly article to an outcome treated as secondary in that paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">has secondary outcome</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#makesClaim -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#makesClaim">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#ResearchClaim"/>
+        <rdfs:comment>Connects a paper to a research claim.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>makes claim</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#reportsFinding -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#reportsFinding">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <rdfs:comment>Connects a paper to a reported finding.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>reports finding</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#reportsOutcome -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#reportsOutcome">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#Outcome"/>
+        <rdfs:comment>Connects a paper to an outcome reported.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>reports outcome</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#studiesIntervention -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#studiesIntervention">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25218"/>
+        <rdfs:comment>Connects a paper to an intervention studied or evaluated.</rdfs:comment>
+        <rdfs:comment>Links a paper to the intervention, technology, treatment, device, or software it studies.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>studies intervention</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#studiesPopulation -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#studiesPopulation">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#Population"/>
+        <rdfs:comment xml:lang="en">Links a scholarly article to the population or participant group it describes or analyzes.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">studies population</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#supportedByChunk -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#supportedByChunk">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#ScholarlyStatement"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <rdfs:comment>Connects an evidence entity to the source chunk grounding it. Not the inverse of supportsStatement, which connects an evidence entity to what it supports - a different relationship.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>supported by chunk</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#supportsClaim -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#supportsClaim">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#ResearchClaim"/>
+        <rdfs:comment>Connects an evidence statement to a claim it supports.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>supports claim</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#supportsStatement -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#supportsStatement">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#ScholarlyStatement"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#ScholarlyStatement"/>
+        <rdfs:comment xml:lang="en">Links an evidence entity to another evidence statement that it supports.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">supports statement</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#usesMethod -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#usesMethod">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#Method"/>
+        <rdfs:comment>Connects a paper to a method.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>uses method</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#usesTechnology -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/rpo#usesTechnology">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/rpo#Technology"/>
+        <rdfs:comment>Connects a paper to a technology.</rdfs:comment>
+        <rdfs:comment>Links a paper to a technology or digital tool discussed, evaluated, or used.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>uses technology</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#agent -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#agent">
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/prov-o/#agent"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#wasDerivedFrom -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#wasDerivedFrom">
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/prov-o/#wasDerivedFrom"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://schema.org/affiliation -->
+
+    <owl:ObjectProperty rdf:about="https://schema.org/affiliation">
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://schema.org/author -->
+
+    <owl:ObjectProperty rdf:about="https://schema.org/author">
+        <rdfs:comment>Corrected to schema.org&apos;s real direction (CreativeWork has an author who is a Person) - was previously declared backwards.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/author"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://schema.org/funder -->
+
+    <owl:ObjectProperty rdf:about="https://schema.org/funder">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/funder"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://schema.org/isPartOf -->
+
+    <owl:ObjectProperty rdf:about="https://schema.org/isPartOf">
+        <rdfs:comment>Indicates an item or CreativeWork that this item, or CreativeWork (in some sense), is part of.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/isPartOf"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://schema.org/license -->
+
+    <owl:ObjectProperty rdf:about="https://schema.org/license">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/license"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://prismstandard.org/namespaces/basic/2.0/number -->
+
+    <owl:DatatypeProperty rdf:about="http://prismstandard.org/namespaces/basic/2.0/number">
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/submissions/prism/"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://prismstandard.org/namespaces/basic/2.0/pageRange -->
+
+    <owl:DatatypeProperty rdf:about="http://prismstandard.org/namespaces/basic/2.0/pageRange">
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/submissions/prism/"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://prismstandard.org/namespaces/basic/2.0/volume -->
+
+    <owl:DatatypeProperty rdf:about="http://prismstandard.org/namespaces/basic/2.0/volume">
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/submissions/prism/"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/abstract -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/abstract">
+        <rdfs:isDefinedBy rdf:resource="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/title">
+        <rdfs:isDefinedBy rdf:resource="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/ontology/bibo/doi -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/ontology/bibo/doi">
+        <rdfs:isDefinedBy rdf:resource="http://purl.org/ontology/bibo/"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/spar/fabio/hasElectronicArticleIdentifier -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/spar/fabio/hasElectronicArticleIdentifier">
+        <rdfs:isDefinedBy rdf:resource="https://sparontologies.github.io/fabio/current/fabio.html"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#authorPosition -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#authorPosition">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+        <rdfs:comment xml:lang="en">Records the ordinal author position represented by an authorship assignment.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">author position</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasChunkIndex -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasChunkIndex">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Integer order/index of a source chunk.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has chunk index</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasCitationText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasCitationText">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Text around a citation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has citation text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasClaimText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasClaimText">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#ResearchClaim"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Text of a research claim.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has claim text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasConfidenceInterval -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasConfidenceInterval">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Reported confidence interval as text.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has confidence interval</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasCountry -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasCountry">
+        <rdfs:domain rdf:resource="https://schema.org/Organization"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Country associated with an organization or venue.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has country</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasEffectEstimate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasEffectEstimate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Reported effect estimate as text.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has effect estimate</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasEvidenceText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasEvidenceText">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Text of an evidence statement.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has evidence text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasFindingText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasFindingText">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Text of a reported finding.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has finding text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasFutureWorkText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasFutureWorkText">
+        <rdfs:domain rdf:resource="http://purl.org/spar/deo/FutureWork"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Records the textual description of a future-work statement.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has future work text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasLimitationText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasLimitationText">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#Limitation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Records the textual description of a research limitation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has limitation text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasPValue -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasPValue">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Reported p-value as text.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has p value</rdfs:label>
+        <rdfs:label>has p-value</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasSampleSize -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasSampleSize">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Sample size information reported by the paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has sample size</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasSectionName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasSectionName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">Records the source-section name associated with a text chunk.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">has section name</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasTextContent -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasTextContent">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#InformationComponent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Text content of a section, chunk, citation context, evidence statement, or related component.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has text content</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#hasTrialIdentifier -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#hasTrialIdentifier">
+        <rdfs:domain rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Trial identifier mentioned by the paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>has clinical trial identifier</rdfs:label>
+        <rdfs:label>has trial identifier</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#isCorrespondingAuthor -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/rpo#isCorrespondingAuthor">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment xml:lang="en">Indicates whether an authorship assignment is the corresponding-author assignment.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">is corresponding author</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/alternateName -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/alternateName">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/datePublished -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/datePublished">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/datePublished"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/description -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/description">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/description"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/email -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/email">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/email"/>
+        <rdfs:label xml:lang="en">email</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/familyName -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/familyName">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/familyName"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/givenName -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/givenName">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/givenName"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/identifier -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/identifier">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/identifier"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/inLanguage -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/inLanguage">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/inLanguage"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/issn -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/issn">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/issn"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/location -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/location">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/location"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/name -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/name">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/name"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/NCIT_C25218 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C25218">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+        <rdfs:isDefinedBy rdf:resource="http://purl.obolibrary.org/obo/ncit.owl"/>
+        <rdfs:label>Intervention</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/ontology/bibo/Conference -->
+
+    <owl:Class rdf:about="http://purl.org/ontology/bibo/Conference">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#PublicationVenue"/>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/ontology/bibo/Journal -->
+
+    <owl:Class rdf:about="http://purl.org/ontology/bibo/Journal">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#PublicationVenue"/>
+        <rdfs:comment>A periodical scholarly publication venue.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://purl.org/ontology/bibo/"/>
+        <rdfs:label>Journal</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/spar/deo/FutureWork -->
+
+    <owl:Class rdf:about="http://purl.org/spar/deo/FutureWork">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ScholarlyStatement"/>
+        <rdfs:comment>A future research direction reported by a paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>FutureWork</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/spar/doco/Section -->
+
+    <owl:Class rdf:about="http://purl.org/spar/doco/Section">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#InformationComponent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/spar/fabio/ConferencePaper -->
+
+    <owl:Class rdf:about="http://purl.org/spar/fabio/ConferencePaper">
+        <rdfs:subClassOf rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:comment>A paper presented at a conference and subsequently published in the conference proceedings.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://sparontologies.github.io/fabio/current/fabio.html"/>
+        <rdfs:label>ConferencePaper</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/spar/fabio/DocumentRepository -->
+
+    <owl:Class rdf:about="http://purl.org/spar/fabio/DocumentRepository">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#PublicationVenue"/>
+        <rdfs:comment>A repository where scholarly content or data may be stored.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://sparontologies.github.io/fabio/current/fabio.html"/>
+        <rdfs:label>Repository</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/spar/fabio/JournalArticle -->
+
+    <owl:Class rdf:about="http://purl.org/spar/fabio/JournalArticle">
+        <rdfs:subClassOf rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:comment>A research paper published in a journal.</rdfs:comment>
+        <rdfs:comment>Journal articles are aligned with BIBO AcademicArticle for bibliographic interoperability.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://sparontologies.github.io/fabio/current/fabio.html"/>
+        <rdfs:label>JournalArticle</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/spar/fabio/Preprint -->
+
+    <owl:Class rdf:about="http://purl.org/spar/fabio/Preprint">
+        <rdfs:subClassOf rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:comment>A research paper made available before formal peer-reviewed publication.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://sparontologies.github.io/fabio/current/fabio.html"/>
+        <rdfs:label>Preprint</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/spar/fabio/ReviewPaper -->
+
+    <owl:Class rdf:about="http://purl.org/spar/fabio/ReviewPaper">
+        <rdfs:subClassOf rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <rdfs:comment>A review or systematic review paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://sparontologies.github.io/fabio/current/fabio.html"/>
+        <rdfs:label>ReviewPaper</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ArtificialIntelligenceMethod -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#ArtificialIntelligenceMethod">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#Method"/>
+        <rdfs:comment>An artificial intelligence method used in a study.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>ArtificialIntelligenceMethod</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#Authorship">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+        <rdfs:comment xml:lang="en">A paper-specific contribution relation that records an author and their ordered position.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">Authorship</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#CitationContext">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ScholarlyStatement"/>
+        <rdfs:comment>A textual/contextual record describing why or how another work is cited.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>CitationContext</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ConceptualEntity -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#ConceptualEntity">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:comment xml:lang="en">An abstract grouping class for concepts explicitly extracted or curated from a scholarly paper, including methods, populations, interventions, outcomes, topics, objectives, and questions.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">Scholarly conceptual entity</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#DeepLearningMethod -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#DeepLearningMethod">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#MachineLearningMethod"/>
+        <rdfs:comment>A deep learning method used in a study.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>DeepLearningMethod</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#EvaluationMetric -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#EvaluationMetric">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+        <rdfs:comment>A metric or measure used to evaluate a method, intervention, system, model, or outcome reported in a research paper.</rdfs:comment>
+        <rdfs:comment>A metric used to evaluate a method, intervention, or outcome.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>Evaluation metric</rdfs:label>
+        <rdfs:label>EvaluationMetric</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#EvidenceStatement -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#EvidenceStatement">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ScholarlyStatement"/>
+        <rdfs:comment>A statement that provides evidence for a claim or finding.</rdfs:comment>
+        <rdfs:comment>Evidence statements are aligned with SEPIO evidence-related concepts without forcing strict equivalence.</rdfs:comment>
+        <rdfs:comment>textual or structured statement extracted from a scholarly work that provides support for a claim, finding, or conclusion.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>EvidenceStatement</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Finding -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#Finding">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ScholarlyStatement"/>
+        <rdfs:comment>A reported result or finding of a research paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>Finding</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#InformationComponent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#InformationComponent">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:comment>A structural or semantic component of a research paper that conveys a specific piece of informational content, such as a title, abstract, section, claim, finding, or conclusion.</rdfs:comment>
+        <rdfs:comment>A structural or textual component of a scholarly work.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">Scholarly information component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#KeywordConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#KeywordConcept">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+        <rdfs:comment>A keyword concept is a normalized conceptual representation of a keyword used to describe the subject or theme of a scholarly work.</rdfs:comment>
+        <rdfs:comment>A meaningful keyword or controlled concept extracted from a paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>KeywordConcept</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Limitation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#Limitation">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ScholarlyStatement"/>
+        <rdfs:comment>A limitation reported by a research paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>Limitation</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#MachineLearningMethod -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#MachineLearningMethod">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ArtificialIntelligenceMethod"/>
+        <rdfs:comment>A machine learning method used in a study.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>MachineLearningMethod</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Method -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#Method">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+        <rdfs:comment>A research or analytical method.</rdfs:comment>
+        <rdfs:comment>approach or procedure used in paper</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>Method</rdfs:label>
+        <skos:scopeNote xml:lang="en">Method remains an RPO-local scholarly concept; trial design and patent methods retain their source-specific semantics.</skos:scopeNote>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Outcome -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#Outcome">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+        <rdfs:comment>An outcome or endpoint reported in a study.</rdfs:comment>
+        <rdfs:comment>measured or observed result, effect, or impact reported in a scholarly work.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>Outcome</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Population -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#Population">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+        <rdfs:comment xml:lang="en">A population or participant group described, recruited, analyzed, or targeted by a scholarly study.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">Population</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ProvenanceRecord -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#ProvenanceRecord">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:comment>An information record describing source, extraction, processing, disclosure, or other provenance relevant to a scholarly assertion or document.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>ProvenanceRecord</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#PublicationVenue -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#PublicationVenue">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+        <rdfs:comment>A venue in which scholarly work is published.</rdfs:comment>
+        <rdfs:comment>Publication venues may include journals, conferences, and proceedings.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>PublicationVenue</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ResearchClaim -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#ResearchClaim">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ScholarlyStatement"/>
+        <rdfs:comment>A claim made by a research paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>ResearchClaim</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ResearchDomain -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#ResearchDomain">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+        <rdfs:comment>A broad research area or domain.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>ResearchDomain</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ResearchObjective -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#ResearchObjective">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+        <rdfs:comment>The objective or aim of a paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>ResearchObjective</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ResearchQuestion -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#ResearchQuestion">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+        <rdfs:comment>A research question addressed by a paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>ResearchQuestion</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ResearchTopic -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#ResearchTopic">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+        <rdfs:comment>A narrower research topic.</rdfs:comment>
+        <rdfs:comment>subject area, theme, or problem investigated or discussed in a scholarly work.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>ResearchTopic</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ScholarlyEntity -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#ScholarlyEntity">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:comment>An entity involved in the creation, organization, dissemination, or reuse of scholarly knowledge, such as research outputs, datasets, repositories, and publication venues.</rdfs:comment>
+        <rdfs:comment>Root class for scholarly resources and scholarly knowledge entities.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>ScholarlyEntity</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ScholarlyStatement -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#ScholarlyStatement">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:comment xml:lang="en">A conceptual or evidence-related unit extracted from a scholarly paper, including findings, claims, limitations, future-work statements, evidence statements, source chunks, and citation contexts.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label xml:lang="en">Scholarly statement</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#SourceChunk -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#SourceChunk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#InformationComponent"/>
+        <rdfs:comment xml:lang="en">A retrievable text segment used to preserve source context and ground evidence statements.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>SourceChunk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#StatisticalMethod -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#StatisticalMethod">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#Method"/>
+        <rdfs:comment>A statistical method used in a study.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>StatisticalMethod</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Technology -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/rpo#Technology">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+        <rdfs:comment xml:lang="en">A technology, tool, device, platform, software system, or technical concept described or evaluated by a scholarly paper.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/rpo"/>
+        <rdfs:label>Technology</rdfs:label>
+        <skos:scopeNote xml:lang="en">A paper-described technology may be linked to a patent technical concept or trial intervention only through an evidence-bearing integration assertion.</skos:scopeNote>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#Agent -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/prov#Agent">
+        <rdfs:comment>An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent&apos;s activity.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/prov-o/#Agent"/>
+        <rdfs:label>prov:Agent</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#Entity -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/prov#Entity">
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/prov-o/#Entity"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/Dataset -->
+
+    <owl:Class rdf:about="https://schema.org/Dataset">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/Dataset"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/MedicalCondition -->
+
+    <owl:Class rdf:about="https://schema.org/MedicalCondition">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/MedicalCondition"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/Organization -->
+
+    <owl:Class rdf:about="https://schema.org/Organization">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Agent"/>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/Organization"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/Person -->
+
+    <owl:Class rdf:about="https://schema.org/Person">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Agent"/>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/Person"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/ScholarlyArticle -->
+
+    <owl:Class rdf:about="https://schema.org/ScholarlyArticle">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/ScholarlyArticle"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://id.nlm.nih.gov/mesh/D001289 -->
+
+    <owl:NamedIndividual rdf:about="http://id.nlm.nih.gov/mesh/D001289">
+        <rdf:type rdf:resource="https://schema.org/MedicalCondition"/>
+        <schema:alternateName>ADHD</schema:alternateName>
+        <schema:identifier>D001289</schema:identifier>
+        <schema:name xml:lang="en">Attention-deficit/hyperactivity disorder</schema:name>
+        <rdfs:comment xml:lang="en">The shared MeSH condition entity used to connect papers, clinical trials, patents, and future digital-health use cases concerning ADHD.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://id.nlm.nih.gov/mesh/D001289.html"/>
+        <rdfs:label xml:lang="en">Attention-deficit/hyperactivity disorder</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ADHD_RS -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#ADHD_RS">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Outcome"/>
+        <schema:name>ADHD Rating Scale</schema:name>
+        <rdfs:label>ADHD Rating Scale</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ADHD_RS_IV -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#ADHD_RS_IV">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvaluationMetric"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Outcome"/>
+        <schema:name>ADHD Rating Scale-IV</schema:name>
+        <rdfs:label>ADHD Rating Scale-IV</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#AKL_T01 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#AKL_T01">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25218"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Technology"/>
+        <schema:name>AKL-T01</schema:name>
+        <rdfs:label>AKL-T01</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#AKL_T09_Control -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#AKL_T09_Control">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25218"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Technology"/>
+        <schema:name>AKL-T09 / digital control intervention</schema:name>
+        <rdfs:label>AKL-T09 / digital control intervention</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#AdjunctDigitalTherapeutic -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#AdjunctDigitalTherapeutic">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ResearchTopic"/>
+        <schema:name>Digital therapeutic as adjunctive treatment</schema:name>
+        <rdfs:label>Digital therapeutic as adjunctive treatment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#AkiliInteractiveLaboratories -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#AkiliInteractiveLaboratories">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:name>Akili Interactive Laboratories</schema:name>
+        <rdfs:label>Akili Interactive Laboratories</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#AkiliInteractiveLabs -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#AkiliInteractiveLabs">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:location>Boston, MA, USA</schema:location>
+        <schema:name>Akili Interactive Labs</schema:name>
+        <rdfs:label>Akili Interactive Labs</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Andrew_Cutler -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Andrew_Cutler">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#LakeErieCollegeOfOsteopathicMedicine"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#MeridienResearch"/>
+        <schema:familyName>Cutler</schema:familyName>
+        <schema:givenName>Andrew J</schema:givenName>
+        <schema:name>Andrew J Cutler</schema:name>
+        <rdfs:label>Andrew J Cutler</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Andrew_Heusser -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Andrew_Heusser">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#AkiliInteractiveLaboratories"/>
+        <schema:familyName>Heusser</schema:familyName>
+        <schema:givenName>Andrew C</schema:givenName>
+        <schema:name>Andrew C Heusser</schema:name>
+        <rdfs:label>Andrew C Heusser</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Anguera2013_VideoGameCognitiveControl -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Anguera2013_VideoGameCognitiveControl">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <schema:isPartOf rdf:resource="http://www.semanticweb.org/rpo#NatureJournal"/>
+        <schema:name>Anguera et al. 2013 video game training enhances cognitive control</schema:name>
+        <rdfs:label>Anguera et al. 2013 video game training enhances cognitive control</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Ann_Childress -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Ann_Childress">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#CenterForPsychiatryAndBehavioralMedicine"/>
+        <schema:familyName>Childress</schema:familyName>
+        <schema:givenName>Ann</schema:givenName>
+        <schema:name>Ann Childress</schema:name>
+        <rdfs:label>Ann Childress</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Andrew_Cutler -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Andrew_Cutler">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Andrew_Cutler"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">8</dhrpo:authorPosition>
+        <rdfs:label xml:lang="en">Authorship of Andrew Cutler in Kollins2020Publication</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Denton_DeLoss -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Denton_DeLoss">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Denton_DeLoss"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">2</dhrpo:authorPosition>
+        <rdfs:label xml:lang="en">Authorship of Denton DeLoss in Kollins2020Publication</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Elena_Canadas -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Elena_Canadas">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Elena_Canadas"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">3</dhrpo:authorPosition>
+        <rdfs:label xml:lang="en">Authorship of Elena Canadas in Kollins2020Publication</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Jacqueline_Lutz -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Jacqueline_Lutz">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Jacqueline_Lutz"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">4</dhrpo:authorPosition>
+        <rdfs:label xml:lang="en">Authorship of Jacqueline Lutz in Kollins2020Publication</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Jeffery_Epstein -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Jeffery_Epstein">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Jeffery_Epstein"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">7</dhrpo:authorPosition>
+        <rdfs:label xml:lang="en">Authorship of Jeffery Epstein in Kollins2020Publication</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Richard_Keefe -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Richard_Keefe">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Richard_Keefe"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">6</dhrpo:authorPosition>
+        <rdfs:label xml:lang="en">Authorship of Richard Keefe in Kollins2020Publication</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Robert_Findling -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Robert_Findling">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Robert_Findling"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">5</dhrpo:authorPosition>
+        <rdfs:label xml:lang="en">Authorship of Robert Findling in Kollins2020Publication</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Scott_Kollins -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Scott_Kollins">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Scott_Kollins"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">1</dhrpo:authorPosition>
+        <dhrpo:isCorrespondingAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</dhrpo:isCorrespondingAuthor>
+        <rdfs:label xml:lang="en">Authorship of Scott Kollins in Kollins2020Publication</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Stephen_Faraone -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Stephen_Faraone">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Stephen_Faraone"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">9</dhrpo:authorPosition>
+        <rdfs:label xml:lang="en">Authorship of Stephen Faraone in Kollins2020Publication</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Andrew_Heusser -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Andrew_Heusser">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Andrew_Heusser"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">3</dhrpo:authorPosition>
+        <rdfs:label xml:lang="en">Authorship of Andrew Heusser in Kollins2021_STARSAdjunct</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Ann_Childress -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Ann_Childress">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Ann_Childress"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">2</dhrpo:authorPosition>
+        <rdfs:label xml:lang="en">Authorship of Ann Childress in Kollins2021_STARSAdjunct</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Jacqueline_Lutz -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Jacqueline_Lutz">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Jacqueline_Lutz"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">4</dhrpo:authorPosition>
+        <rdfs:label xml:lang="en">Authorship of Jacqueline Lutz in Kollins2021_STARSAdjunct</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Scott_Kollins -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Scott_Kollins">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Authorship"/>
+        <prov:agent rdf:resource="http://www.semanticweb.org/rpo#Scott_Kollins"/>
+        <dhrpo:authorPosition rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">1</dhrpo:authorPosition>
+        <dhrpo:isCorrespondingAuthor rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</dhrpo:isCorrespondingAuthor>
+        <rdfs:label xml:lang="en">Authorship of Scott Kollins in Kollins2021_STARSAdjunct</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#BRIEF_Parent -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#BRIEF_Parent">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvaluationMetric"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Outcome"/>
+        <schema:name>Behavior Rating Inventory of Executive Function—Parent</schema:name>
+        <rdfs:label>Behavior Rating Inventory of Executive Function—Parent</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CGI_I -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CGI_I">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvaluationMetric"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Outcome"/>
+        <schema:name>Clinical Global Impressions—Improvement</schema:name>
+        <rdfs:label>Clinical Global Impressions—Improvement</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CatalaLopez2017_ADHDTreatmentReview -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CatalaLopez2017_ADHDTreatmentReview">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <schema:isPartOf rdf:resource="http://www.semanticweb.org/rpo#PLOSOne"/>
+        <schema:name>Catalá-López et al. 2017 treatment review</schema:name>
+        <rdfs:label>Catalá-López et al. 2017 treatment review</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CenterForPsychiatryAndBehavioralMedicine -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CenterForPsychiatryAndBehavioralMedicine">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:name>Center for Psychiatry and Behavioral Medicine</schema:name>
+        <rdfs:label>Center for Psychiatry and Behavioral Medicine</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2020_Abstract -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2020_Abstract">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Abstract</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>The abstract describes AKL-T01 as an investigational digital therapeutic targeting attention and cognitive control, delivered by at-home play for 25 min/day, 5 days/week for 4 weeks.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2020_Abstract</schema:name>
+        <rdfs:label>Kollins et al. 2020, abstract passage</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2020_Discussion -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2020_Discussion">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Discussion</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>The study showed AKL-T01 improved objective attention measures but did not suggest replacing established recommended ADHD treatments.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2020_Discussion</schema:name>
+        <rdfs:label>Kollins et al. 2020, discussion passage</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2020_Methods_Design -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2020_Methods_Design">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Methods</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>STARS-ADHD was a randomised, double-blind, parallel-group controlled trial of paediatric patients aged 8–12 years with confirmed ADHD and TOVA API scores of −1.8 and below.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2020_Methods_Design</schema:name>
+        <rdfs:label>Kollins et al. 2020, methods passage on study design</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2020_Methods_Intervention -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2020_Methods_Intervention">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Methods</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>AKL-T01 used a proprietary adaptive algorithm to train interference management through a video game-like multitasking interface. The digital control was a word game designed to match expectancy, engagement, and time on task.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2020_Methods_Intervention</schema:name>
+        <rdfs:label>Kollins et al. 2020, methods passage on the intervention</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2020_Results_Primary -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2020_Results_Primary">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Results</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>There was a significant between-group difference on TOVA API; Hodges-Lehmann estimate was 0.88, 95% CI 0.24–1.49, adjusted p=0.0060.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2020_Results_Primary</schema:name>
+        <rdfs:label>Kollins et al. 2020, results passage on the primary outcome</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2020_Results_Safety -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2020_Results_Safety">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Results</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>There were no serious intervention-related adverse events or discontinuations due to adverse events; common AKL-T01 events were frustration and headache.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2020_Results_Safety</schema:name>
+        <rdfs:label>Kollins et al. 2020, results passage on safety</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2021_Abstract -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2021_Abstract">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Abstract</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>STARS-Adjunct was a multicenter open-label effectiveness study of AKL-T01 as adjunct to pharmacotherapy in children aged 8–14 years with ADHD.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2021_Abstract</schema:name>
+        <rdfs:label>Kollins et al. 2021, abstract passage</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2021_Discussion -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2021_Discussion">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Discussion</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>The study extends AKL-T01 evidence to a medication-treated pediatric ADHD population and suggests additional treatment benefit, while limitations include open-label design and absence of a blinded control group.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2021_Discussion</schema:name>
+        <rdfs:label>Kollins et al. 2021, discussion passage</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2021_Methods_Cohorts -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2021_Methods_Cohorts">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Methods</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>Participants were divided into On Stimulants and No Stimulants cohorts; 130 were on stimulants and 76 were not on ADHD medication.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2021_Methods_Cohorts</schema:name>
+        <rdfs:label>Kollins et al. 2021, methods passage on the cohorts</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2021_Methods_Overview -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2021_Methods_Overview">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Methods</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>Participants used AKL-T01 for 4 weeks, followed by a 4-week treatment pause and a second 4-week AKL-T01 treatment period.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2021_Methods_Overview</schema:name>
+        <rdfs:label>Kollins et al. 2021, methods passage giving the study overview</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2021_Results_Primary -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2021_Results_Primary">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Results</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>IRS significantly improved in both cohorts after the first 4-week treatment period: −0.7 in the On Stimulants cohort and −0.5 in the No Stimulants cohort, both p&lt;0.001.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2021_Results_Primary</schema:name>
+        <rdfs:label>Kollins et al. 2021, results passage on the primary outcome</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Chunk_K2021_Results_Safety -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Chunk_K2021_Results_Safety">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Results</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>Overall, 37 participants experienced a device-related adverse event during the 12-week trial; all were mild or moderate and no serious adverse events were reported.</dhrpo:hasTextContent>
+        <schema:name>Chunk_K2021_Results_Safety</schema:name>
+        <rdfs:label>Kollins et al. 2021, results passage on safety</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2020_Anguera2013_VideoGameCognitiveControl -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2020_Anguera2013_VideoGameCognitiveControl">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Anguera2013_VideoGameCognitiveControl"/>
+        <dhrpo:hasCitationText>foundational cognitive-control digital intervention</dhrpo:hasCitationText>
+        <schema:name>Citation context for Anguera2013_VideoGameCognitiveControl</schema:name>
+        <rdfs:label>Citation context for Anguera2013_VideoGameCognitiveControl</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2020_CatalaLopez2017_ADHDTreatmentReview -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2020_CatalaLopez2017_ADHDTreatmentReview">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#CatalaLopez2017_ADHDTreatmentReview"/>
+        <dhrpo:hasCitationText>ADHD treatment evidence context</dhrpo:hasCitationText>
+        <schema:name>Citation context for CatalaLopez2017_ADHDTreatmentReview</schema:name>
+        <rdfs:label>Citation context for CatalaLopez2017_ADHDTreatmentReview</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2020_Davis2018_AKLProofOfConcept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2020_Davis2018_AKLProofOfConcept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Davis2018_AKLProofOfConcept"/>
+        <dhrpo:hasCitationText>prototype AKL-T01 evidence</dhrpo:hasCitationText>
+        <schema:name>Citation context for Davis2018_AKLProofOfConcept</schema:name>
+        <rdfs:label>Citation context for Davis2018_AKLProofOfConcept</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2020_Hardy2015_CognitiveTrainingActiveControlled -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2020_Hardy2015_CognitiveTrainingActiveControlled">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Hardy2015_CognitiveTrainingActiveControlled"/>
+        <dhrpo:hasCitationText>digital control design reference</dhrpo:hasCitationText>
+        <schema:name>Citation context for Hardy2015_CognitiveTrainingActiveControlled</schema:name>
+        <rdfs:label>Citation context for Hardy2015_CognitiveTrainingActiveControlled</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2020_Hollis2017_DigitalHealthMetaReview -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2020_Hollis2017_DigitalHealthMetaReview">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Hollis2017_DigitalHealthMetaReview"/>
+        <dhrpo:hasCitationText>digital health intervention evidence context</dhrpo:hasCitationText>
+        <schema:name>Citation context for Hollis2017_DigitalHealthMetaReview</schema:name>
+        <rdfs:label>Citation context for Hollis2017_DigitalHealthMetaReview</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2020_Leark2018_TOVAManual -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2020_Leark2018_TOVAManual">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Leark2018_TOVAManual"/>
+        <dhrpo:hasCitationText>TOVA outcome-measure reference</dhrpo:hasCitationText>
+        <schema:name>Citation context for Leark2018_TOVAManual</schema:name>
+        <rdfs:label>Citation context for Leark2018_TOVAManual</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2020_Polanczyk2014_ADHDPrevalence -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2020_Polanczyk2014_ADHDPrevalence">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Polanczyk2014_ADHDPrevalence"/>
+        <dhrpo:hasCitationText>ADHD prevalence context</dhrpo:hasCitationText>
+        <schema:name>Citation context for Polanczyk2014_ADHDPrevalence</schema:name>
+        <rdfs:label>Citation context for Polanczyk2014_ADHDPrevalence</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2021_Anguera2013_VideoGameCognitiveControl -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2021_Anguera2013_VideoGameCognitiveControl">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Anguera2013_VideoGameCognitiveControl"/>
+        <dhrpo:hasCitationText>Foundational video-game cognitive control intervention evidence.</dhrpo:hasCitationText>
+        <schema:name>Citation context for Anguera2013_VideoGameCognitiveControl</schema:name>
+        <rdfs:label>Citation context for Anguera2013_VideoGameCognitiveControl</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2021_Cites_Kollins2020_STARSADHD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2021_Cites_Kollins2020_STARSADHD">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <dhrpo:hasCitationText>The paper cites the previous STARS-ADHD randomized controlled trial as evidence that AKL-T01 improved TOVA attentional functioning versus a digital control intervention.</dhrpo:hasCitationText>
+        <schema:name>Citation context: STARS-Adjunct cites STARS-ADHD RCT</schema:name>
+        <rdfs:label>Citation context: STARS-Adjunct cites STARS-ADHD RCT</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2021_Conners2001_MultimodalADHDTreatment -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2021_Conners2001_MultimodalADHDTreatment">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Conners2001_MultimodalADHDTreatment"/>
+        <dhrpo:hasCitationText>Multimodal ADHD treatment evidence and outcomes.</dhrpo:hasCitationText>
+        <schema:name>Citation context for Conners2001_MultimodalADHDTreatment</schema:name>
+        <rdfs:label>Citation context for Conners2001_MultimodalADHDTreatment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2021_Davis2018_AKLProofOfConcept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2021_Davis2018_AKLProofOfConcept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Davis2018_AKLProofOfConcept"/>
+        <dhrpo:hasCitationText>Prior proof-of-concept evidence for AKL-T01-like digital intervention.</dhrpo:hasCitationText>
+        <schema:name>Citation context for Davis2018_AKLProofOfConcept</schema:name>
+        <rdfs:label>Citation context for Davis2018_AKLProofOfConcept</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2021_Guideline2011_ADHDClinicalPractice -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2021_Guideline2011_ADHDClinicalPractice">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Guideline2011_ADHDClinicalPractice"/>
+        <dhrpo:hasCitationText>Clinical practice guideline for ADHD diagnosis and treatment.</dhrpo:hasCitationText>
+        <schema:name>Citation context for Guideline2011_ADHDClinicalPractice</schema:name>
+        <rdfs:label>Citation context for Guideline2011_ADHDClinicalPractice</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CitationContext_K2021_Guo2020_DigitalHealthEvaluation -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CitationContext_K2021_Guo2020_DigitalHealthEvaluation">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#CitationContext"/>
+        <dhrpo:citationContextFor rdf:resource="http://www.semanticweb.org/rpo#Guo2020_DigitalHealthEvaluation"/>
+        <dhrpo:hasCitationText>Challenges for evaluating digital health solutions and evidence-generation approaches.</dhrpo:hasCitationText>
+        <schema:name>Citation context for Guo2020_DigitalHealthEvaluation</schema:name>
+        <rdfs:label>Citation context for Guo2020_DigitalHealthEvaluation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Claim_K2020_AKL_T01_MayImprove_ObjectiveInattention -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Claim_K2020_AKL_T01_MayImprove_ObjectiveInattention">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ResearchClaim"/>
+        <dhrpo:supportedByChunk rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2020_Discussion"/>
+        <dhrpo:hasClaimText>AKL-T01 might be used to improve objectively measured inattention in paediatric patients with ADHD while presenting minimal adverse events.</dhrpo:hasClaimText>
+        <schema:name>AKL-T01 may improve objective inattention in paediatric ADHD</schema:name>
+        <rdfs:label>AKL-T01 may improve objective inattention in paediatric ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Claim_K2021_AKL_T01_Adjunctive_Benefit -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Claim_K2021_AKL_T01_Adjunctive_Benefit">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ResearchClaim"/>
+        <dhrpo:hasClaimText>STARS-Adjunct extends the body of evidence for AKL-T01 to a medication-treated pediatric ADHD population and suggests additional treatment benefit.</dhrpo:hasClaimText>
+        <schema:name>AKL-T01 suggests adjunctive benefit in pediatric ADHD</schema:name>
+        <rdfs:label>AKL-T01 suggests adjunctive benefit in pediatric ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#CompleteCaseAnalysis -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#CompleteCaseAnalysis">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#StatisticalMethod"/>
+        <schema:name>Complete case analysis</schema:name>
+        <rdfs:label>Complete case analysis</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ConflictOfInterest_AkiliLinks -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#ConflictOfInterest_AkiliLinks">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ProvenanceRecord"/>
+        <schema:description>Several authors reported employment, consultancy, stock options, or research/consulting support related to Akili Interactive Labs.</schema:description>
+        <schema:name>Conflict-of-interest disclosure concerning Akili relationships</schema:name>
+        <rdfs:label xml:lang="en">Conflict-of-interest disclosure concerning Akili relationships</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Conners2001_MultimodalADHDTreatment -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Conners2001_MultimodalADHDTreatment">
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <schema:name>Conners2001 MultimodalADHDTreatment</schema:name>
+        <rdfs:label>Conners2001 MultimodalADHDTreatment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#DataSharing_STARS_ADHD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#DataSharing_STARS_ADHD">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ProvenanceRecord"/>
+        <schema:description>The investigators agree to share de-identified individual participant data, study protocol, and statistical analysis plan with academic researchers 6 months after publication and completion of a Data Use Agreement.</schema:description>
+        <schema:name>STARS-ADHD data-sharing statement</schema:name>
+        <rdfs:label xml:lang="en">STARS-ADHD data-sharing statement</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Davis2018_AKLProofOfConcept -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Davis2018_AKLProofOfConcept">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <schema:isPartOf rdf:resource="http://www.semanticweb.org/rpo#PLOSOne"/>
+        <schema:name>Davis et al. 2018 proof-of-concept study of digital intervention for pediatric ADHD</schema:name>
+        <rdfs:label>Davis et al. 2018 proof-of-concept study of digital intervention for pediatric ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Denton_DeLoss -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Denton_DeLoss">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#AkiliInteractiveLabs"/>
+        <schema:familyName>DeLoss</schema:familyName>
+        <schema:givenName>Denton J</schema:givenName>
+        <schema:name>Denton J DeLoss</schema:name>
+        <rdfs:label>Denton J DeLoss</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#DigitalTherapeuticsForADHD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#DigitalTherapeuticsForADHD">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ResearchDomain"/>
+        <schema:name>Digital therapeutics for ADHD</schema:name>
+        <rdfs:label>Digital therapeutics for ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#DoubleBlindMaskingMethod -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#DoubleBlindMaskingMethod">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Method"/>
+        <schema:name>Double-blind masking</schema:name>
+        <rdfs:label>Double-blind masking</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#DukeClinicalResearchInstitute -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#DukeClinicalResearchInstitute">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:location>Durham, NC, USA</schema:location>
+        <schema:name>Duke Clinical Research Institute</schema:name>
+        <rdfs:label>Duke Clinical Research Institute</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#DukeUniversity -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#DukeUniversity">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:name>Duke University</schema:name>
+        <rdfs:label>Duke University</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#DukeUniversityMedicalCenter -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#DukeUniversityMedicalCenter">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:location>Durham, NC, USA</schema:location>
+        <schema:name>Duke University Medical Center</schema:name>
+        <rdfs:label>Duke University Medical Center</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Elena_Canadas -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Elena_Canadas">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#AkiliInteractiveLabs"/>
+        <schema:familyName>Cañadas</schema:familyName>
+        <schema:givenName>Elena</schema:givenName>
+        <schema:name>Elena Cañadas</schema:name>
+        <rdfs:label>Elena Cañadas</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Elsevier -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Elsevier">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <schema:name>Elsevier Ltd</schema:name>
+        <rdfs:label>Elsevier Ltd</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Evidence_K2020_Primary_TOVA_API_Significant -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Evidence_K2020_Primary_TOVA_API_Significant">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <dhrpo:supportedByChunk rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2020_Results_Primary"/>
+        <dhrpo:evidenceForFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_Primary_TOVA_API_Significant"/>
+        <dhrpo:supportsClaim rdf:resource="http://www.semanticweb.org/rpo#Claim_K2020_AKL_T01_MayImprove_ObjectiveInattention"/>
+        <dhrpo:supportsStatement rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_Primary_TOVA_API_Significant"/>
+        <dhrpo:hasEvidenceText>Mean TOVA API change was 0.93 in the AKL-T01 group and 0.03 in the control group; adjusted p=0.0060.</dhrpo:hasEvidenceText>
+        <schema:name>Evidence_K2020_Primary_TOVA_API_Significant</schema:name>
+        <rdfs:label>Evidence statement: significant improvement in TOVA API (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Evidence_K2020_Safety_Minimal_AEs -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Evidence_K2020_Safety_Minimal_AEs">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <dhrpo:supportedByChunk rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2020_Results_Safety"/>
+        <dhrpo:evidenceForFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_Safety_Minimal_AEs"/>
+        <dhrpo:supportsClaim rdf:resource="http://www.semanticweb.org/rpo#Claim_K2020_AKL_T01_MayImprove_ObjectiveInattention"/>
+        <dhrpo:supportsStatement rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_Safety_Minimal_AEs"/>
+        <dhrpo:hasEvidenceText>Intervention-related adverse events were mild; frustration occurred in 5 of 180 and headache in 3 of 180 AKL-T01 participants.</dhrpo:hasEvidenceText>
+        <schema:name>Evidence_K2020_Safety_Minimal_AEs</schema:name>
+        <rdfs:label>Evidence statement: minimal adverse events (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Evidence_K2020_Secondary_NotSuperior -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Evidence_K2020_Secondary_NotSuperior">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <dhrpo:evidenceForFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_Secondary_NotSuperior"/>
+        <dhrpo:supportsStatement rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_Secondary_NotSuperior"/>
+        <dhrpo:hasEvidenceText>No intervention-group differences were reported for IRS, ADHD-RS, ADHD-RS-I, ADHD-RS-H, BRIEF-Parent Inhibit/Working Memory/Metacognition, or CGI-I.</dhrpo:hasEvidenceText>
+        <schema:name>Evidence_K2020_Secondary_NotSuperior</schema:name>
+        <rdfs:label>Evidence statement: secondary outcomes not superior to control (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Evidence_K2020_TOVA_API_Responder -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Evidence_K2020_TOVA_API_Responder">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <dhrpo:evidenceForFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_TOVA_API_Responder"/>
+        <dhrpo:supportsStatement rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_TOVA_API_Responder"/>
+        <dhrpo:hasEvidenceText>Responder analysis showed 79/169 (47%) AKL-T01 participants vs 51/160 (32%) controls improved by more than 1.4 TOVA API points.</dhrpo:hasEvidenceText>
+        <schema:name>Evidence_K2020_TOVA_API_Responder</schema:name>
+        <rdfs:label>Evidence statement: TOVA API responder analysis (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Evidence_K2021_Extends_Evidence_MedicationTreated -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Evidence_K2021_Extends_Evidence_MedicationTreated">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <dhrpo:evidenceForFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_Extends_Evidence_MedicationTreated"/>
+        <dhrpo:supportsClaim rdf:resource="http://www.semanticweb.org/rpo#Claim_K2021_AKL_T01_Adjunctive_Benefit"/>
+        <dhrpo:supportsStatement rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_Extends_Evidence_MedicationTreated"/>
+        <dhrpo:hasEvidenceText>The study included children on stimulant medication and children not taking ADHD medication, without TOVA functioning as an entry criterion.</dhrpo:hasEvidenceText>
+        <schema:name>Evidence_K2021_Extends_Evidence_MedicationTreated</schema:name>
+        <rdfs:label>Evidence statement: evidence extended to medication-treated children (Kollins et al. 2021)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Evidence_K2021_IRS_Improved_BothCohorts -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Evidence_K2021_IRS_Improved_BothCohorts">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <dhrpo:evidenceForFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_IRS_Improved_BothCohorts"/>
+        <dhrpo:supportsClaim rdf:resource="http://www.semanticweb.org/rpo#Claim_K2021_AKL_T01_Adjunctive_Benefit"/>
+        <dhrpo:supportsStatement rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_IRS_Improved_BothCohorts"/>
+        <dhrpo:hasEvidenceText>IRS overall severity score changed by −0.7 in the On Stimulants cohort and −0.5 in the No Stimulants cohort after four weeks; both p&lt;0.001.</dhrpo:hasEvidenceText>
+        <schema:name>Evidence_K2021_IRS_Improved_BothCohorts</schema:name>
+        <rdfs:label>Evidence statement: IRS improved in both cohorts (Kollins et al. 2021)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Evidence_K2021_SecondTreatment_AdditionalImprovement -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Evidence_K2021_SecondTreatment_AdditionalImprovement">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <dhrpo:evidenceForFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_SecondTreatment_AdditionalImprovement"/>
+        <dhrpo:supportsStatement rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_SecondTreatment_AdditionalImprovement"/>
+        <dhrpo:hasEvidenceText>Mean changes from baseline to Day 56 remained significantly improved and effects increased to Day 84 in both cohorts.</dhrpo:hasEvidenceText>
+        <schema:name>Evidence_K2021_SecondTreatment_AdditionalImprovement</schema:name>
+        <rdfs:label>Evidence statement: further improvement after a second treatment period (Kollins et al. 2021)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Evidence_K2021_WellTolerated_NoSeriousAEs -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Evidence_K2021_WellTolerated_NoSeriousAEs">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <dhrpo:evidenceForFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_WellTolerated_NoSeriousAEs"/>
+        <dhrpo:supportsStatement rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_WellTolerated_NoSeriousAEs"/>
+        <dhrpo:hasEvidenceText>37 participants experienced device-related adverse events; all were mild or moderate and no serious adverse events were reported.</dhrpo:hasEvidenceText>
+        <schema:name>Evidence_K2021_WellTolerated_NoSeriousAEs</schema:name>
+        <rdfs:label>Evidence statement: well tolerated, no serious adverse events (Kollins et al. 2021)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Evidence_ParentReportedAttention -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Evidence_ParentReportedAttention">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvidenceStatement"/>
+        <dhrpo:evidenceForFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_ParentReportedAttention"/>
+        <dhrpo:supportsStatement rdf:resource="http://www.semanticweb.org/rpo#Finding_ParentReportedAttention"/>
+        <dhrpo:hasEvidenceText>Parents reporting improvements in child attention: 56% AKL-T01 versus 44% control, p=0.025.</dhrpo:hasEvidenceText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Finding_K2020_Primary_TOVA_API_Significant -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Finding_K2020_Primary_TOVA_API_Significant">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <dhrpo:supportedByChunk rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2020_Results_Primary"/>
+        <dhrpo:hasConfidenceInterval>95% CI 0.24–1.49</dhrpo:hasConfidenceInterval>
+        <dhrpo:hasEffectEstimate>Hodges-Lehmann median change estimate 0.88</dhrpo:hasEffectEstimate>
+        <dhrpo:hasFindingText>AKL-T01 significantly improved TOVA API compared with digital control in the intention-to-treat population.</dhrpo:hasFindingText>
+        <dhrpo:hasPValue>0.0060</dhrpo:hasPValue>
+        <schema:name>Finding_K2020_Primary_TOVA_API_Significant</schema:name>
+        <rdfs:label>Finding: significant improvement in TOVA API (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Finding_K2020_Safety_Minimal_AEs -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Finding_K2020_Safety_Minimal_AEs">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <dhrpo:supportedByChunk rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2020_Results_Safety"/>
+        <dhrpo:hasFindingText>AKL-T01 was well tolerated with no serious intervention-related adverse events or discontinuations.</dhrpo:hasFindingText>
+        <schema:name>Finding_K2020_Safety_Minimal_AEs</schema:name>
+        <rdfs:label>Finding: minimal adverse events (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Finding_K2020_Secondary_NotSuperior -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Finding_K2020_Secondary_NotSuperior">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <dhrpo:hasFindingText>Secondary outcomes such as IRS, ADHD-RS, CGI-I, and BRIEF improved within groups but were not significantly superior to control between groups.</dhrpo:hasFindingText>
+        <schema:name>Finding_K2020_Secondary_NotSuperior</schema:name>
+        <rdfs:label>Finding: secondary outcomes not superior to control (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Finding_K2020_TOVA_API_Responder -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Finding_K2020_TOVA_API_Responder">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <dhrpo:hasEffectEstimate>47% AKL-T01 vs 32% control</dhrpo:hasEffectEstimate>
+        <dhrpo:hasFindingText>More AKL-T01 participants achieved TOVA API improvement greater than 1.4 points than controls.</dhrpo:hasFindingText>
+        <dhrpo:hasPValue>0.0058</dhrpo:hasPValue>
+        <schema:name>Finding_K2020_TOVA_API_Responder</schema:name>
+        <rdfs:label>Finding: TOVA API responder analysis (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Finding_K2021_Extends_Evidence_MedicationTreated -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Finding_K2021_Extends_Evidence_MedicationTreated">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <dhrpo:hasFindingText>STARS-Adjunct extends AKL-T01 evidence to children taking stimulant medication and a broader pediatric ADHD population.</dhrpo:hasFindingText>
+        <schema:name>Finding_K2021_Extends_Evidence_MedicationTreated</schema:name>
+        <rdfs:label>Finding: evidence extended to medication-treated children (Kollins et al. 2021)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Finding_K2021_IRS_Improved_BothCohorts -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Finding_K2021_IRS_Improved_BothCohorts">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <dhrpo:hasConfidenceInterval>On stimulants 95% CI −0.86 to −0.50; no stimulants 95% CI −0.73 to −0.32</dhrpo:hasConfidenceInterval>
+        <dhrpo:hasEffectEstimate>IRS mean change −0.7 on stimulants and −0.5 no stimulants</dhrpo:hasEffectEstimate>
+        <dhrpo:hasFindingText>AKL-T01 significantly improved ADHD-related impairment measured by IRS after the first 4-week treatment in both stimulant and non-stimulant cohorts.</dhrpo:hasFindingText>
+        <dhrpo:hasPValue>&lt;0.001</dhrpo:hasPValue>
+        <schema:name>Finding_K2021_IRS_Improved_BothCohorts</schema:name>
+        <rdfs:label>Finding: IRS improved in both cohorts (Kollins et al. 2021)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Finding_K2021_SecondTreatment_AdditionalImprovement -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Finding_K2021_SecondTreatment_AdditionalImprovement">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <dhrpo:hasFindingText>IRS, ADHD-RS, and CGI-I remained improved during the 4-week treatment pause and further improved after the second treatment period.</dhrpo:hasFindingText>
+        <schema:name>Finding_K2021_SecondTreatment_AdditionalImprovement</schema:name>
+        <rdfs:label>Finding: further improvement after a second treatment period (Kollins et al. 2021)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Finding_K2021_WellTolerated_NoSeriousAEs -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Finding_K2021_WellTolerated_NoSeriousAEs">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <dhrpo:hasFindingText>AKL-T01 was well tolerated in STARS-Adjunct with no serious device-related adverse events.</dhrpo:hasFindingText>
+        <schema:name>Finding_K2021_WellTolerated_NoSeriousAEs</schema:name>
+        <rdfs:label>Finding: well tolerated, no serious adverse events (Kollins et al. 2021)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Finding_ParentReportedAttention -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Finding_ParentReportedAttention">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Finding"/>
+        <dhrpo:hasFindingText>Parents reporting improvements in child attention: 56% AKL-T01 versus 44% control, p=0.025.</dhrpo:hasFindingText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#FutureWork_K2020_Durability_Dose_Generalisability -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#FutureWork_K2020_Durability_Dose_Generalisability">
+        <rdf:type rdf:resource="http://purl.org/spar/deo/FutureWork"/>
+        <dhrpo:hasFutureWorkText>Future trials are warranted to examine durability, time course, appropriate dose, clinical significance of objective attention measures, and patient subgroups most likely to benefit.</dhrpo:hasFutureWorkText>
+        <schema:name>Future work on durability, dose, clinical significance, and patient subgroups</schema:name>
+        <rdfs:label>Future work on durability, dose, clinical significance, and patient subgroups</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#FutureWork_K2021_LongTerm_Pragmatic_RCT -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#FutureWork_K2021_LongTerm_Pragmatic_RCT">
+        <rdf:type rdf:resource="http://purl.org/spar/deo/FutureWork"/>
+        <dhrpo:hasFutureWorkText>Future pragmatic randomized controlled trials and longer-term studies should evaluate AKL-T01 within integrated ADHD care.</dhrpo:hasFutureWorkText>
+        <schema:name>Future pragmatic RCTs and long-term studies of AKL-T01 in integrated ADHD care</schema:name>
+        <rdfs:label>Future pragmatic RCTs and long-term studies of AKL-T01 in integrated ADHD care</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Guideline2011_ADHDClinicalPractice -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Guideline2011_ADHDClinicalPractice">
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <schema:name>Guideline2011 ADHDClinicalPractice</schema:name>
+        <rdfs:label>Guideline2011 ADHDClinicalPractice</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Guo2020_DigitalHealthEvaluation -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Guo2020_DigitalHealthEvaluation">
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <schema:name>Guo2020 DigitalHealthEvaluation</schema:name>
+        <rdfs:label>Guo2020 DigitalHealthEvaluation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Hardy2015_CognitiveTrainingActiveControlled -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Hardy2015_CognitiveTrainingActiveControlled">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <schema:isPartOf rdf:resource="http://www.semanticweb.org/rpo#PLOSOne"/>
+        <schema:name>Hardy et al. 2015 comprehensive cognitive training active-controlled trial</schema:name>
+        <rdfs:label>Hardy et al. 2015 comprehensive cognitive training active-controlled trial</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#HodgesLehmannEstimate -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#HodgesLehmannEstimate">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#StatisticalMethod"/>
+        <schema:name>Hodges-Lehmann estimate</schema:name>
+        <rdfs:label>Hodges-Lehmann estimate</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Hollis2017_DigitalHealthMetaReview -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Hollis2017_DigitalHealthMetaReview">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <schema:isPartOf rdf:resource="http://www.semanticweb.org/rpo#JournalOfChildPsychologyAndPsychiatry"/>
+        <schema:name>Hollis et al. 2017 digital health interventions meta-review</schema:name>
+        <rdfs:label>Hollis et al. 2017 digital health interventions meta-review</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#IRS -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#IRS">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvaluationMetric"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Outcome"/>
+        <schema:name>Impairment Rating Scale</schema:name>
+        <rdfs:label>Impairment Rating Scale</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#IntentionToTreatAnalysis -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#IntentionToTreatAnalysis">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#StatisticalMethod"/>
+        <schema:name>Intention-to-treat analysis</schema:name>
+        <rdfs:label>Intention-to-treat analysis</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#InternationalJournalOfEpidemiology -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#InternationalJournalOfEpidemiology">
+        <rdf:type rdf:resource="http://purl.org/ontology/bibo/Journal"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#PublicationVenue"/>
+        <schema:name>International Journal of Epidemiology</schema:name>
+        <rdfs:label xml:lang="en">International Journal of Epidemiology</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Jacqueline_Lutz -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Jacqueline_Lutz">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#AkiliInteractiveLaboratories"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#AkiliInteractiveLabs"/>
+        <schema:familyName>Lutz</schema:familyName>
+        <schema:givenName>Jacqueline</schema:givenName>
+        <schema:name>Jacqueline Lutz</schema:name>
+        <rdfs:label>Jacqueline Lutz</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Jeffery_Epstein -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Jeffery_Epstein">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#UniversityOfCincinnatiCollegeOfMedicine"/>
+        <schema:familyName>Epstein</schema:familyName>
+        <schema:givenName>Jeffery N</schema:givenName>
+        <schema:name>Jeffery N Epstein</schema:name>
+        <rdfs:label>Jeffery N Epstein</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#JournalOfChildPsychologyAndPsychiatry -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#JournalOfChildPsychologyAndPsychiatry">
+        <rdf:type rdf:resource="http://purl.org/ontology/bibo/Journal"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#PublicationVenue"/>
+        <schema:name>Journal of Child Psychology and Psychiatry</schema:name>
+        <rdfs:label xml:lang="en">Journal of Child Psychology and Psychiatry</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Kollins2020Publication -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Kollins2020Publication">
+        <rdf:type rdf:resource="http://purl.org/spar/fabio/JournalArticle"/>
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2020_Abstract"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2020_Discussion"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2020_Methods_Design"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2020_Methods_Intervention"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2020_Results_Primary"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2020_Results_Safety"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Kollins2020_Abstract"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Section_Discussion"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Section_Introduction"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Section_Methods"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Section_References"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Section_Results"/>
+        <dcterms:publisher rdf:resource="http://www.semanticweb.org/rpo#Elsevier"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Anguera2013_VideoGameCognitiveControl"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#CatalaLopez2017_ADHDTreatmentReview"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Davis2018_AKLProofOfConcept"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Hardy2015_CognitiveTrainingActiveControlled"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Hollis2017_DigitalHealthMetaReview"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Leark2018_TOVAManual"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Polanczyk2014_ADHDPrevalence"/>
+        <dhrpo:addressesCondition rdf:resource="http://id.nlm.nih.gov/mesh/D001289"/>
+        <dhrpo:addressesDomain rdf:resource="http://www.semanticweb.org/rpo#DigitalTherapeuticsForADHD"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Andrew_Cutler"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Denton_DeLoss"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Elena_Canadas"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Jacqueline_Lutz"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Jeffery_Epstein"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Richard_Keefe"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Robert_Findling"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Scott_Kollins"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2020Publication_Stephen_Faraone"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2020_Anguera2013_VideoGameCognitiveControl"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2020_CatalaLopez2017_ADHDTreatmentReview"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2020_Davis2018_AKLProofOfConcept"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2020_Hardy2015_CognitiveTrainingActiveControlled"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2020_Hollis2017_DigitalHealthMetaReview"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2020_Leark2018_TOVAManual"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2020_Polanczyk2014_ADHDPrevalence"/>
+        <dhrpo:hasCorrespondingAuthor rdf:resource="http://www.semanticweb.org/rpo#Scott_Kollins"/>
+        <dhrpo:hasEvidenceStatement rdf:resource="http://www.semanticweb.org/rpo#Evidence_K2020_Primary_TOVA_API_Significant"/>
+        <dhrpo:hasEvidenceStatement rdf:resource="http://www.semanticweb.org/rpo#Evidence_K2020_Safety_Minimal_AEs"/>
+        <dhrpo:hasEvidenceStatement rdf:resource="http://www.semanticweb.org/rpo#Evidence_K2020_Secondary_NotSuperior"/>
+        <dhrpo:hasEvidenceStatement rdf:resource="http://www.semanticweb.org/rpo#Evidence_K2020_TOVA_API_Responder"/>
+        <dhrpo:hasEvidenceStatement rdf:resource="http://www.semanticweb.org/rpo#Evidence_ParentReportedAttention"/>
+        <dhrpo:hasFutureWork rdf:resource="http://www.semanticweb.org/rpo#FutureWork_K2020_Durability_Dose_Generalisability"/>
+        <dhrpo:hasLimitation rdf:resource="http://www.semanticweb.org/rpo#Limitation_K2020_NoMechanisticEEG"/>
+        <dhrpo:hasLimitation rdf:resource="http://www.semanticweb.org/rpo#Limitation_K2020_NoMedication_Comorbidity"/>
+        <dhrpo:hasLimitation rdf:resource="http://www.semanticweb.org/rpo#Limitation_K2020_ShortDuration"/>
+        <dhrpo:hasLimitation rdf:resource="http://www.semanticweb.org/rpo#Limitation_K2020_TOVA_Baseline_Deficit"/>
+        <dhrpo:hasPrimaryOutcome rdf:resource="http://www.semanticweb.org/rpo#TOVA_API"/>
+        <dhrpo:hasProvenanceRecord rdf:resource="http://www.semanticweb.org/rpo#ConflictOfInterest_AkiliLinks"/>
+        <dhrpo:hasProvenanceRecord rdf:resource="http://www.semanticweb.org/rpo#DataSharing_STARS_ADHD"/>
+        <dhrpo:hasResearchObjective rdf:resource="http://www.semanticweb.org/rpo#Objective_Assess_AKL_T01_Attention_ADHD"/>
+        <dhrpo:hasResearchQuestion rdf:resource="http://www.semanticweb.org/rpo#RQ_AKL_T01_Improves_TOVA_API"/>
+        <dhrpo:hasResearchTopic rdf:resource="http://www.semanticweb.org/rpo#PediatricADHD"/>
+        <dhrpo:hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/rpo#ADHD_RS_IV"/>
+        <dhrpo:hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/rpo#BRIEF_Parent"/>
+        <dhrpo:hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/rpo#CGI_I"/>
+        <dhrpo:hasSecondaryOutcome rdf:resource="http://www.semanticweb.org/rpo#IRS"/>
+        <dhrpo:makesClaim rdf:resource="http://www.semanticweb.org/rpo#Claim_K2020_AKL_T01_MayImprove_ObjectiveInattention"/>
+        <dhrpo:reportsFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_Primary_TOVA_API_Significant"/>
+        <dhrpo:reportsFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_Safety_Minimal_AEs"/>
+        <dhrpo:reportsFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_Secondary_NotSuperior"/>
+        <dhrpo:reportsFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2020_TOVA_API_Responder"/>
+        <dhrpo:reportsFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_ParentReportedAttention"/>
+        <dhrpo:reportsOutcome rdf:resource="http://www.semanticweb.org/rpo#ADHD_RS_IV"/>
+        <dhrpo:reportsOutcome rdf:resource="http://www.semanticweb.org/rpo#BRIEF_Parent"/>
+        <dhrpo:reportsOutcome rdf:resource="http://www.semanticweb.org/rpo#CGI_I"/>
+        <dhrpo:reportsOutcome rdf:resource="http://www.semanticweb.org/rpo#IRS"/>
+        <dhrpo:reportsOutcome rdf:resource="http://www.semanticweb.org/rpo#TOVA_API"/>
+        <dhrpo:studiesIntervention rdf:resource="http://www.semanticweb.org/rpo#AKL_T01"/>
+        <dhrpo:studiesIntervention rdf:resource="http://www.semanticweb.org/rpo#AKL_T09_Control"/>
+        <dhrpo:studiesPopulation rdf:resource="http://www.semanticweb.org/rpo#Population_K2020_Children_8_12_ADHD"/>
+        <dhrpo:usesMethod rdf:resource="http://www.semanticweb.org/rpo#DoubleBlindMaskingMethod"/>
+        <dhrpo:usesMethod rdf:resource="http://www.semanticweb.org/rpo#HodgesLehmannEstimate"/>
+        <dhrpo:usesMethod rdf:resource="http://www.semanticweb.org/rpo#IntentionToTreatAnalysis"/>
+        <dhrpo:usesMethod rdf:resource="http://www.semanticweb.org/rpo#ParallelGroupDesignMethod"/>
+        <dhrpo:usesMethod rdf:resource="http://www.semanticweb.org/rpo#RandomizedControlledTrialMethod"/>
+        <dhrpo:usesMethod rdf:resource="http://www.semanticweb.org/rpo#WilcoxonRankSumTest"/>
+        <dhrpo:usesTechnology rdf:resource="http://www.semanticweb.org/rpo#RealTimeAdaptiveAlgorithm"/>
+        <dhrpo:usesTechnology rdf:resource="http://www.semanticweb.org/rpo#VideoGameLikeInterface"/>
+        <dhrpo:usesTechnology rdf:resource="http://www.semanticweb.org/rpo#iPadMini2Delivery"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Andrew_Cutler"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Denton_DeLoss"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Elena_Canadas"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Jacqueline_Lutz"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Jeffery_Epstein"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Richard_Keefe"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Robert_Findling"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Scott_Kollins"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Stephen_Faraone"/>
+        <schema:funder rdf:resource="http://www.semanticweb.org/rpo#AkiliInteractiveLabs"/>
+        <schema:isPartOf rdf:resource="http://www.semanticweb.org/rpo#TheLancetDigitalHealth"/>
+        <prism:number>4</prism:number>
+        <prism:pageRange>e168–e178</prism:pageRange>
+        <prism:volume>2</prism:volume>
+        <dcterms:abstract>Background: ADHD is a common paediatric neurodevelopmental disorder. AKL-T01 is an investigational digital therapeutic designed to target attention and cognitive control. Methods: STARS-ADHD was a randomised, double-blind, parallel-group controlled trial in children aged 8–12 years with ADHD, registered as NCT02674633. Findings: 348 patients were randomly assigned; AKL-T01 significantly improved TOVA API compared with digital control, with minimal adverse events. Interpretation: AKL-T01 might improve objectively measured inattention in paediatric ADHD while presenting minimal adverse events.</dcterms:abstract>
+        <dcterms:title>A novel digital intervention for actively reducing severity of paediatric ADHD (STARS-ADHD): a randomised controlled trial</dcterms:title>
+        <bibo:doi>10.1016/S2589-7500(20)30017-0</bibo:doi>
+        <dhrpo:hasSampleSize>857 assessed; 348 randomized; AKL-T01 n=180; control n=168; intention-to-treat AKL-T01 n=169 and control n=160</dhrpo:hasSampleSize>
+        <dhrpo:hasTrialIdentifier>ClinicalTrials.gov: NCT02674633</dhrpo:hasTrialIdentifier>
+        <schema:datePublished rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-02-24T00:00:00</schema:datePublished>
+        <schema:inLanguage>en</schema:inLanguage>
+        <schema:name>Kollins et al. 2020 STARS-ADHD</schema:name>
+        <rdfs:comment>Populated from uploaded Lancet Digital Health PDF ADHD-Paper1.pdf in this conversation.</rdfs:comment>
+        <rdfs:label>Kollins et al. 2020 STARS-ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Kollins2020_Abstract -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Kollins2020_Abstract">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#SourceChunk"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <prov:wasDerivedFrom rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <dhrpo:hasChunkIndex rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</dhrpo:hasChunkIndex>
+        <dhrpo:hasSectionName>Abstract</dhrpo:hasSectionName>
+        <dhrpo:hasTextContent>Background: ADHD is a common paediatric neurodevelopmental disorder. AKL-T01 is an investigational digital therapeutic designed to target attention and cognitive control through at-home play. Methods: STARS-ADHD was a randomised, double-blind, parallel-group controlled trial of paediatric patients aged 8–12 years with ADHD, registered as NCT02674633. Findings: 348 patients were randomized; AKL-T01 significantly improved TOVA API compared with control and had minimal adverse events. Interpretation: AKL-T01 might improve objectively measured inattention in paediatric patients with ADHD.</dhrpo:hasTextContent>
+        <schema:name>Kollins 2020 abstract source chunk</schema:name>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Kollins2021_STARSAdjunct">
+        <rdf:type rdf:resource="http://purl.org/spar/fabio/JournalArticle"/>
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2021_Abstract"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2021_Discussion"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2021_Methods_Cohorts"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2021_Methods_Overview"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2021_Results_Primary"/>
+        <dcterms:hasPart rdf:resource="http://www.semanticweb.org/rpo#Chunk_K2021_Results_Safety"/>
+        <dcterms:publisher rdf:resource="http://www.semanticweb.org/rpo#SpringerNature"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Anguera2013_VideoGameCognitiveControl"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Conners2001_MultimodalADHDTreatment"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Davis2018_AKLProofOfConcept"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Guideline2011_ADHDClinicalPractice"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Guo2020_DigitalHealthEvaluation"/>
+        <cito:cites rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <dhrpo:addressesCondition rdf:resource="http://id.nlm.nih.gov/mesh/D001289"/>
+        <dhrpo:addressesDomain rdf:resource="http://www.semanticweb.org/rpo#DigitalTherapeuticsForADHD"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Andrew_Heusser"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Ann_Childress"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Jacqueline_Lutz"/>
+        <dhrpo:hasAuthorship rdf:resource="http://www.semanticweb.org/rpo#Authorship_Kollins2021_STARSAdjunct_Scott_Kollins"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2021_Anguera2013_VideoGameCognitiveControl"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2021_Cites_Kollins2020_STARSADHD"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2021_Conners2001_MultimodalADHDTreatment"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2021_Davis2018_AKLProofOfConcept"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2021_Guideline2011_ADHDClinicalPractice"/>
+        <dhrpo:hasCitationContext rdf:resource="http://www.semanticweb.org/rpo#CitationContext_K2021_Guo2020_DigitalHealthEvaluation"/>
+        <dhrpo:hasCorrespondingAuthor rdf:resource="http://www.semanticweb.org/rpo#Scott_Kollins"/>
+        <dhrpo:hasEvidenceStatement rdf:resource="http://www.semanticweb.org/rpo#Evidence_K2021_Extends_Evidence_MedicationTreated"/>
+        <dhrpo:hasEvidenceStatement rdf:resource="http://www.semanticweb.org/rpo#Evidence_K2021_IRS_Improved_BothCohorts"/>
+        <dhrpo:hasEvidenceStatement rdf:resource="http://www.semanticweb.org/rpo#Evidence_K2021_SecondTreatment_AdditionalImprovement"/>
+        <dhrpo:hasEvidenceStatement rdf:resource="http://www.semanticweb.org/rpo#Evidence_K2021_WellTolerated_NoSeriousAEs"/>
+        <dhrpo:hasFutureWork rdf:resource="http://www.semanticweb.org/rpo#FutureWork_K2021_LongTerm_Pragmatic_RCT"/>
+        <dhrpo:hasLimitation rdf:resource="http://www.semanticweb.org/rpo#Limitation_K2021_Comorbidity_Restricted"/>
+        <dhrpo:hasLimitation rdf:resource="http://www.semanticweb.org/rpo#Limitation_K2021_LongTermEffects_NotEstablished"/>
+        <dhrpo:hasLimitation rdf:resource="http://www.semanticweb.org/rpo#Limitation_K2021_OpenLabel_NoControl"/>
+        <dhrpo:hasResearchObjective rdf:resource="http://www.semanticweb.org/rpo#Objective_Evaluate_AKL_T01_Adjunct_ADHD"/>
+        <dhrpo:hasResearchQuestion rdf:resource="http://www.semanticweb.org/rpo#RQ_AKL_T01_Adjunct_IRS_Improvement"/>
+        <dhrpo:hasResearchTopic rdf:resource="http://www.semanticweb.org/rpo#AdjunctDigitalTherapeutic"/>
+        <dhrpo:hasResearchTopic rdf:resource="http://www.semanticweb.org/rpo#PediatricADHD"/>
+        <dhrpo:makesClaim rdf:resource="http://www.semanticweb.org/rpo#Claim_K2021_AKL_T01_Adjunctive_Benefit"/>
+        <dhrpo:reportsFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_Extends_Evidence_MedicationTreated"/>
+        <dhrpo:reportsFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_IRS_Improved_BothCohorts"/>
+        <dhrpo:reportsFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_SecondTreatment_AdditionalImprovement"/>
+        <dhrpo:reportsFinding rdf:resource="http://www.semanticweb.org/rpo#Finding_K2021_WellTolerated_NoSeriousAEs"/>
+        <dhrpo:reportsOutcome rdf:resource="http://www.semanticweb.org/rpo#ADHD_RS"/>
+        <dhrpo:reportsOutcome rdf:resource="http://www.semanticweb.org/rpo#CGI_I"/>
+        <dhrpo:reportsOutcome rdf:resource="http://www.semanticweb.org/rpo#IRS"/>
+        <dhrpo:studiesIntervention rdf:resource="http://www.semanticweb.org/rpo#AKL_T01"/>
+        <dhrpo:studiesIntervention rdf:resource="http://www.semanticweb.org/rpo#StimulantMedication"/>
+        <dhrpo:studiesPopulation rdf:resource="http://www.semanticweb.org/rpo#Population_K2021_Children_8_14_ADHD"/>
+        <dhrpo:usesMethod rdf:resource="http://www.semanticweb.org/rpo#CompleteCaseAnalysis"/>
+        <dhrpo:usesMethod rdf:resource="http://www.semanticweb.org/rpo#IntentionToTreatAnalysis"/>
+        <dhrpo:usesMethod rdf:resource="http://www.semanticweb.org/rpo#MulticenterStudyMethod"/>
+        <dhrpo:usesMethod rdf:resource="http://www.semanticweb.org/rpo#OpenLabelEffectivenessStudy"/>
+        <dhrpo:usesMethod rdf:resource="http://www.semanticweb.org/rpo#PairedTTest"/>
+        <dhrpo:usesTechnology rdf:resource="http://www.semanticweb.org/rpo#RealTimeAdaptiveAlgorithm"/>
+        <dhrpo:usesTechnology rdf:resource="http://www.semanticweb.org/rpo#VideoGameLikeInterface"/>
+        <dhrpo:usesTechnology rdf:resource="http://www.semanticweb.org/rpo#iPadMini2Delivery"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Andrew_Heusser"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Ann_Childress"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Jacqueline_Lutz"/>
+        <schema:author rdf:resource="http://www.semanticweb.org/rpo#Scott_Kollins"/>
+        <schema:funder rdf:resource="http://www.semanticweb.org/rpo#AkiliInteractiveLabs"/>
+        <schema:isPartOf rdf:resource="http://www.semanticweb.org/rpo#NPJDigitalMedicine"/>
+        <schema:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <prism:volume>4</prism:volume>
+        <dcterms:abstract>STARS-Adjunct was a multicenter, open-label effectiveness study of AKL-T01 as an adjunct to pharmacotherapy in 8–14-year-old children with ADHD on stimulant medication or not on any ADHD medication. Children used AKL-T01 for 4 weeks, followed by a 4-week pause and another 4-week treatment. The primary outcome was change in ADHD-related impairment measured by the Impairment Rating Scale after 4 weeks. IRS significantly improved in both cohorts after 4 weeks, outcomes remained stable during the pause and improved with a second treatment period, and the treatment was well tolerated with no serious adverse events.</dcterms:abstract>
+        <dcterms:title>Effectiveness of a digital therapeutic as adjunct to treatment with medication in pediatric ADHD</dcterms:title>
+        <bibo:doi>10.1038/s41746-021-00429-0</bibo:doi>
+        <fabio:hasElectronicArticleIdentifier>58</fabio:hasElectronicArticleIdentifier>
+        <dhrpo:hasSampleSize>236 screened; 206 enrolled; On Stimulants cohort n=130; No Stimulants cohort n=76</dhrpo:hasSampleSize>
+        <dhrpo:hasTrialIdentifier>ClinicalTrials.gov: NCT03649074</dhrpo:hasTrialIdentifier>
+        <schema:datePublished rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2021-03-26T00:00:00</schema:datePublished>
+        <schema:inLanguage>en</schema:inLanguage>
+        <schema:name>Kollins et al. 2021 STARS-Adjunct</schema:name>
+        <rdfs:label>Kollins et al. 2021 STARS-Adjunct</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#LakeErieCollegeOfOsteopathicMedicine -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#LakeErieCollegeOfOsteopathicMedicine">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:location>Bradenton, FL, USA</schema:location>
+        <schema:name>Lake Erie College of Osteopathic Medicine</schema:name>
+        <rdfs:label>Lake Erie College of Osteopathic Medicine</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Leark2018_TOVAManual -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Leark2018_TOVAManual">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <dcterms:publisher rdf:resource="http://www.semanticweb.org/rpo#TheTOVACompany"/>
+        <schema:name>Leark et al. 2018 TOVA professional manual</schema:name>
+        <rdfs:label>Leark et al. 2018 TOVA professional manual</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Limitation_K2020_NoMechanisticEEG -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Limitation_K2020_NoMechanisticEEG">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Limitation"/>
+        <dhrpo:hasLimitationText>The study did not collect EEG or other mechanistic data to explain neural mechanisms.</dhrpo:hasLimitationText>
+        <schema:name>Limitation_K2020_NoMechanisticEEG</schema:name>
+        <rdfs:label>Limitation: no EEG or other mechanistic data (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Limitation_K2020_NoMedication_Comorbidity -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Limitation_K2020_NoMedication_Comorbidity">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Limitation"/>
+        <dhrpo:hasLimitationText>Children could not be taking ADHD medication and could not have significant psychiatric comorbidity, limiting generalisability.</dhrpo:hasLimitationText>
+        <schema:name>Limitation_K2020_NoMedication_Comorbidity</schema:name>
+        <rdfs:label>Limitation: medication use and psychiatric comorbidity excluded (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Limitation_K2020_ShortDuration -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Limitation_K2020_ShortDuration">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Limitation"/>
+        <dhrpo:hasLimitationText>The intervention period was 28 days; effects of different regimens and durability remained unclear.</dhrpo:hasLimitationText>
+        <schema:name>Limitation_K2020_ShortDuration</schema:name>
+        <rdfs:label>Limitation: short intervention period (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Limitation_K2020_TOVA_Baseline_Deficit -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Limitation_K2020_TOVA_Baseline_Deficit">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Limitation"/>
+        <dhrpo:hasLimitationText>Inclusion required TOVA API ≤ -1.8, excluding many clinically diagnosed ADHD patients.</dhrpo:hasLimitationText>
+        <schema:name>Limitation_K2020_TOVA_Baseline_Deficit</schema:name>
+        <rdfs:label>Limitation: baseline TOVA API eligibility threshold (Kollins et al. 2020)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Limitation_K2021_Comorbidity_Restricted -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Limitation_K2021_Comorbidity_Restricted">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Limitation"/>
+        <dhrpo:hasLimitationText>Eligibility restrictions on comorbid conditions limit generalisability to children with more complex clinical presentations.</dhrpo:hasLimitationText>
+        <schema:name>Limitation_K2021_Comorbidity_Restricted</schema:name>
+        <rdfs:label>Limitation: comorbid conditions restricted (Kollins et al. 2021)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Limitation_K2021_LongTermEffects_NotEstablished -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Limitation_K2021_LongTermEffects_NotEstablished">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Limitation"/>
+        <dhrpo:hasLimitationText>The study did not establish the longer-term durability of treatment effects beyond the reported trial period.</dhrpo:hasLimitationText>
+        <schema:name>Limitation_K2021_LongTermEffects_NotEstablished</schema:name>
+        <rdfs:label>Limitation: long-term effects not established (Kollins et al. 2021)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Limitation_K2021_OpenLabel_NoControl -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Limitation_K2021_OpenLabel_NoControl">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Limitation"/>
+        <dhrpo:hasLimitationText>The study used an open-label design without a blinded control group.</dhrpo:hasLimitationText>
+        <schema:name>Limitation_K2021_OpenLabel_NoControl</schema:name>
+        <rdfs:label>Limitation: open-label design without control group (Kollins et al. 2021)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#MeridienResearch -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#MeridienResearch">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:location>Bradenton, FL, USA</schema:location>
+        <schema:name>Meridien Research</schema:name>
+        <rdfs:label>Meridien Research</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#MulticenterStudyMethod -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#MulticenterStudyMethod">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Method"/>
+        <schema:name>Multicenter study</schema:name>
+        <rdfs:label>Multicenter study</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#NPJDigitalMedicine -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#NPJDigitalMedicine">
+        <rdf:type rdf:resource="http://purl.org/ontology/bibo/Journal"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#PublicationVenue"/>
+        <dcterms:publisher rdf:resource="http://www.semanticweb.org/rpo#SpringerNature"/>
+        <schema:name>npj Digital Medicine</schema:name>
+        <rdfs:comment>Published in partnership with Seoul National University Bundang Hospital.</rdfs:comment>
+        <rdfs:label>npj Digital Medicine</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#NatureJournal -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#NatureJournal">
+        <rdf:type rdf:resource="http://purl.org/ontology/bibo/Journal"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#PublicationVenue"/>
+        <schema:name>Nature</schema:name>
+        <rdfs:label xml:lang="en">Nature</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Objective_Assess_AKL_T01_Attention_ADHD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Objective_Assess_AKL_T01_Attention_ADHD">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ResearchObjective"/>
+        <schema:description>This study aimed to assess whether AKL-T01 improved attentional performance in paediatric patients with ADHD.</schema:description>
+        <schema:name>Assess whether AKL-T01 improves attentional performance in paediatric ADHD</schema:name>
+        <rdfs:label>Assess whether AKL-T01 improves attentional performance in paediatric ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Objective_Evaluate_AKL_T01_Adjunct_ADHD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Objective_Evaluate_AKL_T01_Adjunct_ADHD">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ResearchObjective"/>
+        <schema:description>The study aimed to evaluate AKL-T01 as adjunctive therapy in children with ADHD who were taking stimulant medication or no ADHD medication.</schema:description>
+        <schema:name>Evaluate AKL-T01 as adjunctive therapy in pediatric ADHD</schema:name>
+        <rdfs:label>Evaluate AKL-T01 as adjunctive therapy in pediatric ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#OpenLabelEffectivenessStudy -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#OpenLabelEffectivenessStudy">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Method"/>
+        <schema:name>Open-label effectiveness study</schema:name>
+        <rdfs:label>Open-label effectiveness study</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#PLOSOne -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#PLOSOne">
+        <rdf:type rdf:resource="http://purl.org/ontology/bibo/Journal"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#PublicationVenue"/>
+        <schema:name>PLOS ONE</schema:name>
+        <rdfs:label xml:lang="en">PLOS ONE</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#PairedTTest -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#PairedTTest">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#StatisticalMethod"/>
+        <schema:name>Paired t-test</schema:name>
+        <rdfs:label>Paired t-test</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#ParallelGroupDesignMethod -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#ParallelGroupDesignMethod">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Method"/>
+        <schema:name>Parallel-group controlled design</schema:name>
+        <rdfs:label>Parallel-group controlled design</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#PediatricADHD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#PediatricADHD">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ResearchTopic"/>
+        <schema:name>Pediatric ADHD</schema:name>
+        <rdfs:label>Pediatric ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#PelotonAdvantage -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#PelotonAdvantage">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <schema:location>Parsippany, NJ, USA</schema:location>
+        <schema:name>Peloton Advantage</schema:name>
+        <rdfs:label>Peloton Advantage</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Polanczyk2014_ADHDPrevalence -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Polanczyk2014_ADHDPrevalence">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <schema:isPartOf rdf:resource="http://www.semanticweb.org/rpo#InternationalJournalOfEpidemiology"/>
+        <schema:name>Polanczyk et al. 2014 ADHD prevalence estimates across three decades</schema:name>
+        <rdfs:label>Polanczyk et al. 2014 ADHD prevalence estimates across three decades</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Population_K2020_Children_8_12_ADHD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Population_K2020_Children_8_12_ADHD">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Population"/>
+        <schema:description>The paper-reported study population comprised pediatric participants aged 8–12 years with confirmed ADHD; 348 participants were randomized.</schema:description>
+        <schema:name>Children aged 8–12 years with confirmed ADHD</schema:name>
+        <rdfs:label xml:lang="en">STARS-ADHD participants aged 8–12 years with ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Population_K2021_Children_8_14_ADHD -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Population_K2021_Children_8_14_ADHD">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Population"/>
+        <schema:description>The paper-reported study population comprised 206 children aged 8–14 years with ADHD, including stimulant-treated and non-medicated cohorts.</schema:description>
+        <schema:name>Children aged 8–14 years with ADHD</schema:name>
+        <rdfs:label xml:lang="en">STARS-Adjunct participants aged 8–14 years with ADHD</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#RQ_AKL_T01_Adjunct_IRS_Improvement -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#RQ_AKL_T01_Adjunct_IRS_Improvement">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ResearchQuestion"/>
+        <schema:description>Does AKL-T01 improve ADHD-related impairment when used with or without stimulant medication?</schema:description>
+        <schema:name>Does AKL-T01 improve ADHD-related impairment when used with or without stimulant medication?</schema:name>
+        <rdfs:label>Does AKL-T01 improve ADHD-related impairment when used with or without stimulant medication?</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#RQ_AKL_T01_Improves_TOVA_API -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#RQ_AKL_T01_Improves_TOVA_API">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#ResearchQuestion"/>
+        <schema:description>Does AKL-T01 improve objective attentional performance, measured by change in TOVA API, compared with a digital control intervention?</schema:description>
+        <schema:name>Does AKL-T01 improve TOVA API compared with digital control in paediatric ADHD?</schema:name>
+        <rdfs:label>Does AKL-T01 improve TOVA API compared with digital control in paediatric ADHD?</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#RandomizedControlledTrialMethod -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#RandomizedControlledTrialMethod">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Method"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#StatisticalMethod"/>
+        <schema:name>Randomized controlled trial</schema:name>
+        <rdfs:label>Randomized controlled trial</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#RealTimeAdaptiveAlgorithm -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#RealTimeAdaptiveAlgorithm">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Technology"/>
+        <schema:name>Real-time adaptive algorithm</schema:name>
+        <rdfs:label>Real-time adaptive algorithm</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Richard_Keefe -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Richard_Keefe">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#DukeUniversityMedicalCenter"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#VeraSci"/>
+        <schema:familyName>Keefe</schema:familyName>
+        <schema:givenName>Richard S E</schema:givenName>
+        <schema:name>Richard S E Keefe</schema:name>
+        <rdfs:label>Richard S E Keefe</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Robert_Findling -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Robert_Findling">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#VirginiaCommonwealthUniversity"/>
+        <schema:familyName>Findling</schema:familyName>
+        <schema:givenName>Robert L</schema:givenName>
+        <schema:name>Robert L Findling</schema:name>
+        <rdfs:label>Robert L Findling</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#SUNYUpstateMedicalUniversity -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#SUNYUpstateMedicalUniversity">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:location>Syracuse, NY, USA</schema:location>
+        <schema:name>SUNY Upstate Medical University</schema:name>
+        <rdfs:label>SUNY Upstate Medical University</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Scott_Kollins -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Scott_Kollins">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#DukeClinicalResearchInstitute"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#DukeUniversity"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#DukeUniversityMedicalCenter"/>
+        <schema:email>scott.kollins@duke.edu</schema:email>
+        <schema:familyName>Kollins</schema:familyName>
+        <schema:givenName>Scott H</schema:givenName>
+        <schema:name>Scott H Kollins</schema:name>
+        <rdfs:label>Scott H Kollins</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Section_Discussion -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Section_Discussion">
+        <rdf:type rdf:resource="http://purl.org/spar/doco/Section"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <schema:name>Discussion</schema:name>
+        <rdfs:label>Discussion</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Section_Introduction -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Section_Introduction">
+        <rdf:type rdf:resource="http://purl.org/spar/doco/Section"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <schema:name>Introduction</schema:name>
+        <rdfs:label>Introduction</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Section_Methods -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Section_Methods">
+        <rdf:type rdf:resource="http://purl.org/spar/doco/Section"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <schema:name>Methods</schema:name>
+        <rdfs:label>Methods</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Section_References -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Section_References">
+        <rdf:type rdf:resource="http://purl.org/spar/doco/Section"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <schema:name>References</schema:name>
+        <rdfs:label>References</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Section_Results -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Section_Results">
+        <rdf:type rdf:resource="http://purl.org/spar/doco/Section"/>
+        <dcterms:isPartOf rdf:resource="http://www.semanticweb.org/rpo#Kollins2020Publication"/>
+        <schema:name>Results</schema:name>
+        <rdfs:label>Results</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#SeoulNationalUniversityBundangHospital -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#SeoulNationalUniversityBundangHospital">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>South Korea</dhrpo:hasCountry>
+        <schema:name>Seoul National University Bundang Hospital</schema:name>
+        <rdfs:label>Seoul National University Bundang Hospital</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#SpringerNature -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#SpringerNature">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <schema:name>Springer Nature</schema:name>
+        <rdfs:label>Springer Nature</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#Stephen_Faraone -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#Stephen_Faraone">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <schema:affiliation rdf:resource="http://www.semanticweb.org/rpo#SUNYUpstateMedicalUniversity"/>
+        <schema:familyName>Faraone</schema:familyName>
+        <schema:givenName>Stephen V</schema:givenName>
+        <schema:name>Stephen V Faraone</schema:name>
+        <rdfs:label>Stephen V Faraone</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#StimulantMedication -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#StimulantMedication">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25218"/>
+        <schema:name>Stimulant medication</schema:name>
+        <rdfs:label>Stimulant medication</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#TOVA_API -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#TOVA_API">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvaluationMetric"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Outcome"/>
+        <schema:name>TOVA Attention Performance Index</schema:name>
+        <rdfs:label>TOVA Attention Performance Index</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#TestOfVariablesOfAttention -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#TestOfVariablesOfAttention">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#EvaluationMetric"/>
+        <schema:name>Test of Variables of Attention</schema:name>
+        <rdfs:label>Test of Variables of Attention</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#TheLancetDigitalHealth -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#TheLancetDigitalHealth">
+        <rdf:type rdf:resource="http://purl.org/ontology/bibo/Journal"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#PublicationVenue"/>
+        <dcterms:publisher rdf:resource="http://www.semanticweb.org/rpo#Elsevier"/>
+        <schema:issn>2589-7500</schema:issn>
+        <schema:name>The Lancet Digital Health</schema:name>
+        <rdfs:label>The Lancet Digital Health</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#TheTOVACompany -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#TheTOVACompany">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <schema:name>The TOVA Company</schema:name>
+        <rdfs:label xml:lang="en">The TOVA Company</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#UniversityOfCincinnatiCollegeOfMedicine -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#UniversityOfCincinnatiCollegeOfMedicine">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:location>Cincinnati, OH, USA</schema:location>
+        <schema:name>University of Cincinnati College of Medicine</schema:name>
+        <rdfs:label>University of Cincinnati College of Medicine</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#VeraSci -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#VeraSci">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:location>Durham, NC, USA</schema:location>
+        <schema:name>VeraSci</schema:name>
+        <rdfs:label>VeraSci</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#VideoGameLikeInterface -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#VideoGameLikeInterface">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Technology"/>
+        <schema:name>Video game-like interface</schema:name>
+        <rdfs:label>Video game-like interface</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#VirginiaCommonwealthUniversity -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#VirginiaCommonwealthUniversity">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <dhrpo:hasCountry>USA</dhrpo:hasCountry>
+        <schema:location>Richmond, VA, USA</schema:location>
+        <schema:name>Virginia Commonwealth University</schema:name>
+        <rdfs:label>Virginia Commonwealth University</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#WilcoxonRankSumTest -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#WilcoxonRankSumTest">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#StatisticalMethod"/>
+        <schema:name>Wilcoxon rank-sum test</schema:name>
+        <rdfs:label>Wilcoxon rank-sum test</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/rpo#iPadMini2Delivery -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/rpo#iPadMini2Delivery">
+        <rdf:type rdf:resource="http://www.semanticweb.org/rpo#Technology"/>
+        <schema:name>iPad mini 2 delivery</schema:name>
+        <rdfs:label>iPad mini 2 delivery</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://creativecommons.org/licenses/by/4.0/ -->
+
+    <owl:NamedIndividual rdf:about="https://creativecommons.org/licenses/by/4.0/"/>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/rpo#ScholarlyEntity"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rpo#ScholarlyStatement"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rpo#ConceptualEntity"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rpo#InformationComponent"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/rpo#ProvenanceRecord"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->

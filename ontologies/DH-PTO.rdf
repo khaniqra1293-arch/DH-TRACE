@@ -1,0 +1,2409 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/patent-ontology#"
+     xml:base="http://www.semanticweb.org/patent-ontology"
+     xmlns:epo="http://data.epo.org/linked-data/def/patent/"
+     xmlns:ns2="http://data.epo.org/linked-data/def/cpc/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:dhpto="http://www.semanticweb.org/patent-ontology#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:cito="http://purl.org/spar/cito/"
+     xmlns:prov="http://www.w3.org/ns/prov#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:vann="http://purl.org/vocab/vann/"
+     xmlns:fabio="http://purl.org/spar/fabio/"
+     xmlns:schema="https://schema.org/"
+     xmlns:dcterms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/patent-ontology">
+        <owl:versionIRI rdf:resource="http://www.semanticweb.org/patent-ontology/1.1"/>
+        <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+        <vann:preferredNamespacePrefix>dhpto</vann:preferredNamespacePrefix>
+        <vann:preferredNamespaceUri rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">http://www.semanticweb.org/patent-ontology#</vann:preferredNamespaceUri>
+        <rdfs:comment xml:lang="en">Represents patent documents, claims, technical concepts, agents and role assignments, patent families, classifications, patent and non-patent-literature citations, source chunks, evidence statements, and ordered filing-publication-grant events. It reuses FaBiO, CiTO, PROV-O, SIO, Schema.org, EPO, and CPC identifiers.</rdfs:comment>
+        <rdfs:label xml:lang="en">Digital Health Patent Ontology (DH-PTO)</rdfs:label>
+        <owl:versionInfo>1.1</owl:versionInfo>
+        <dcterms:title xml:lang="en">Digital Health Patent Ontology (DH-PTO)</dcterms:title>
+        <dcterms:creator>Iqra Khan</dcterms:creator>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-18T00:00:00</dcterms:modified>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/modified -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespacePrefix -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespacePrefix"/>
+    
+
+
+    <!-- http://purl.org/vocab/vann/preferredNamespaceUri -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/vocab/vann/preferredNamespaceUri"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#dateTime -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/hasPart -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/hasPart">
+        <owl:inverseOf rdf:resource="http://purl.org/dc/terms/isPartOf"/>
+        <rdfs:comment>A related resource that is included either physically or logically in the described resource. This property is an inverse property of Is Part Of.</rdfs:comment>
+        <rdfs:comment>Links Source Chunk to Intellectual Artifact</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/isPartOf -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/dc/terms/isPartOf">
+        <rdfs:comment>A related resource in which the described resource is physically or logically included.</rdfs:comment>
+        <rdfs:isDefinedBy>http://purl.org/dc/terms/isPartOf</rdfs:isDefinedBy>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/spar/cito/cites -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/spar/cito/cites"/>
+    
+
+
+    <!-- http://purl.org/spar/cito/hasCitationCharacterization -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/spar/cito/hasCitationCharacterization">
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/spar/cito/hasCitedEntity -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/spar/cito/hasCitedEntity">
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/spar/cito/hasCitingEntity -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/spar/cito/hasCitingEntity">
+        <owl:inverseOf rdf:resource="http://purl.org/spar/cito/isCitingEntityOf"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.org/spar/cito/isCitingEntityOf -->
+
+    <owl:ObjectProperty rdf:about="http://purl.org/spar/cito/isCitingEntityOf">
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#belongsToFamily -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#belongsToFamily">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/patent-ontology#hasFamilyMember"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#IntellectualArtifact"/>
+        <rdfs:range rdf:resource="http://data.epo.org/linked-data/def/patent/Family"/>
+        <rdfs:comment xml:lang="en">Links Patent to Family through the &apos;belongs To Family&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">belongs To Family</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#chunkFrom -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#chunkFrom">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/isPartOf"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/patent-ontology#hasChunk"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#SourceChunk"/>
+        <rdfs:range rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:comment xml:lang="en">Links a traceable passage to the patent document from which it was extracted.</rdfs:comment>
+        <rdfs:label xml:lang="en">chunk From</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#claimSetOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#claimSetOf">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/patent-ontology#hasClaim"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#Claim"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet"/>
+        <rdfs:comment xml:lang="en">Links a claim to the claim set in which it occurs.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">claim Set Of</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#dependsOnClaim -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#dependsOnClaim">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#DependentClaim"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#Claim"/>
+        <rdfs:comment xml:lang="en">Links a dependent claim to the claim on which it depends.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">depends On Claim</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#eventOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#eventOf">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/patent-ontology#hasEvent"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#PatentEvent"/>
+        <rdfs:range rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:comment xml:lang="en">Links a patent lifecycle event to the relevant patent-family representation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">event Of</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#followsEvent -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#followsEvent">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/patent-ontology#precedesEvent"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#PatentEvent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#PatentEvent"/>
+        <rdfs:comment xml:lang="en">States that one patent lifecycle event occurs after another and is inverse to precedes event.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">follows event</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasApplicantRole -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasApplicantRole">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/patent-ontology#hasRole"/>
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#ApplicantRole"/>
+        <rdfs:comment xml:lang="en">Links Patent to Applicant Role through the &apos;has Applicant Role&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">has applicant role</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasAssigneeRole -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasAssigneeRole">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/patent-ontology#hasRole"/>
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#AssigneeRole"/>
+        <rdfs:comment xml:lang="en">Links Patent to Assignee Role through the &apos;has Assignee Role&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">has assignee role</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasChunk -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasChunk">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/hasPart"/>
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#SourceChunk"/>
+        <rdfs:comment xml:lang="en">Links a patent document to a traceable passage extracted from it.</rdfs:comment>
+        <rdfs:label xml:lang="en">has chunk</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasClaim -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasClaim">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#Claim"/>
+        <rdfs:comment xml:lang="en">Links a patent claim set to one of its claims.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">has claim</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasClaimSet -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasClaimSet">
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet"/>
+        <rdfs:comment xml:lang="en">Links a patent document to its claim set.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">has claim set</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasClassification -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasClassification">
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://data.epo.org/linked-data/def/cpc/Classification"/>
+        <rdfs:comment xml:lang="en">Links Patent to Classification through the &apos;has Classification&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">has classification</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasEvent -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasEvent">
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#PatentEvent"/>
+        <rdfs:comment xml:lang="en">Links a patent document to a lifecycle event in its patent family history.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">has event</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasEvidenceStatement -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasEvidenceStatement">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#Claim"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#EvidenceStatement"/>
+        <rdfs:comment xml:lang="en">Links Claim to Evidence Statement through the &apos;has Evidence Statement&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">has evidence statement</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasExaminerRole -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasExaminerRole">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/patent-ontology#hasRole"/>
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#ExaminerRole"/>
+        <rdfs:comment xml:lang="en">Links Patent to Examiner Role through the &apos;has Examiner Role&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">has examiner role</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasFamilyMember -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasFamilyMember">
+        <rdfs:domain rdf:resource="http://data.epo.org/linked-data/def/patent/Family"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#IntellectualArtifact"/>
+        <rdfs:comment xml:lang="en">Links Family to Patent through the &apos;has Family Member&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">has family member</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasInventorRole -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasInventorRole">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/patent-ontology#hasRole"/>
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole"/>
+        <rdfs:comment xml:lang="en">Links Patent to Inventor Role through the &apos;has Inventor Role&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">has inventor role</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#hasRole -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#hasRole">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/patent-ontology#roleIn"/>
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#PatentRoleAssignment"/>
+        <rdfs:comment xml:lang="en">Links Patent to Patent role assignment through the &apos;has Role&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">has role</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#holdsRole -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#holdsRole">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/patent-ontology#roleHeldBy"/>
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/prov#Agent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#PatentRoleAssignment"/>
+        <rdfs:comment xml:lang="en">Links Agent to Patent role assignment through the &apos;holds Role&apos; relation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">holds Role</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#mentionsConcept -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#mentionsConcept">
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <rdfs:comment>Links a patent document to a technical concept it discusses, whether or not that concept is formally claimed.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">mentions Concept</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#precedesEvent -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#precedesEvent">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#PatentEvent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#PatentEvent"/>
+        <rdfs:comment xml:lang="en">States that one patent lifecycle event occurs before another; the property is transitive.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">precedes event</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#protectsConcept -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#protectsConcept">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#Claim"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <rdfs:comment>Links a patent claim to the technical concept it legally protects.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">protects Concept</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#roleHeldBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#roleHeldBy">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#PatentRoleAssignment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/prov#Agent"/>
+        <rdfs:comment xml:lang="en">Links a patent role assignment to the agent holding the role.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">role Held By</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#roleIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#roleIn">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#PatentRoleAssignment"/>
+        <rdfs:range rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:comment xml:lang="en">Links a patent role assignment to the patent document in which the role is recorded.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">role In</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#supportedByChunk -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/patent-ontology#supportedByChunk">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#EvidenceStatement"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/patent-ontology#SourceChunk"/>
+        <rdfs:comment xml:lang="en">Links a patent evidence statement to the source passage supporting it.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">supported By Chunk</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#generated -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/prov#generated">
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://schema.org/about -->
+
+    <owl:ObjectProperty rdf:about="https://schema.org/about">
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://data.epo.org/linked-data/def/patent/applicationNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://data.epo.org/linked-data/def/patent/applicationNumber">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/identifier"/>
+        <rdfs:isDefinedBy rdf:resource="http://data.epo.org/linked-data/def/patent/"/>
+        <rdfs:label xml:lang="en">application Number</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://data.epo.org/linked-data/def/patent/filingDate -->
+
+    <owl:DatatypeProperty rdf:about="http://data.epo.org/linked-data/def/patent/filingDate">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/date"/>
+        <rdfs:isDefinedBy rdf:resource="http://data.epo.org/linked-data/def/patent/"/>
+        <rdfs:label xml:lang="en">filing Date</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://data.epo.org/linked-data/def/patent/grantDate -->
+
+    <owl:DatatypeProperty rdf:about="http://data.epo.org/linked-data/def/patent/grantDate">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/date"/>
+        <rdfs:comment>Typically only present once a patent has been granted.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://data.epo.org/linked-data/def/patent/"/>
+        <rdfs:label xml:lang="en">grant Date</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://data.epo.org/linked-data/def/patent/publicationDate -->
+
+    <owl:DatatypeProperty rdf:about="http://data.epo.org/linked-data/def/patent/publicationDate">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/date"/>
+        <rdfs:isDefinedBy rdf:resource="http://data.epo.org/linked-data/def/patent/"/>
+        <rdfs:label xml:lang="en">publication Date</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://data.epo.org/linked-data/def/patent/publicationNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://data.epo.org/linked-data/def/patent/publicationNumber">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/identifier"/>
+        <rdfs:isDefinedBy rdf:resource="http://data.epo.org/linked-data/def/patent/"/>
+        <rdfs:label xml:lang="en">publication Number</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/abstract -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/abstract">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/bibliographicCitation -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/bibliographicCitation">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/identifier"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/dc/terms/date -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/date"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/identifier -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/identifier"/>
+    
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/dc/terms/title">
+        <rdfs:comment>Generic across patents, papers, and other artifacts.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.org/spar/fabio/hasPatentNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.org/spar/fabio/hasPatentNumber">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/identifier"/>
+        <rdfs:comment xml:lang="en">A unique identifying number issued by a patent authority to identify a patent.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://purl.org/spar/fabio/"/>
+        <rdfs:label xml:lang="en">patent Number</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#chunkText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/patent-ontology#chunkText">
+        <rdfs:subPropertyOf rdf:resource="https://schema.org/description"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#SourceChunk"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The verbatim text of a source chunk of a patent document.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">chunk Text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#claimText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/patent-ontology#claimText">
+        <rdfs:subPropertyOf rdf:resource="https://schema.org/description"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#Claim"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The wording of a patent claim as printed in the patent.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">claim Text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#jurisdictionCode -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/patent-ontology#jurisdictionCode">
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Consider aligning to WIPO ST.3 / ISO 3166-1 alpha-2 country codes rather than free text.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">jurisdiction Code</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#priorityDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/patent-ontology#priorityDate">
+        <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/date"/>
+        <rdfs:domain rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment xml:lang="en">The earliest filing date from which a patent claims priority.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">priority date</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#statementText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/patent-ontology#statementText">
+        <rdfs:subPropertyOf rdf:resource="https://schema.org/description"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/patent-ontology#EvidenceStatement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="en">The text of an evidence statement that connects a claim to its supporting passage.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">statement Text</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/address -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/address">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/alternateName -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/alternateName">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/description -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/description">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/identifier -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/identifier">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://schema.org/name -->
+
+    <owl:DatatypeProperty rdf:about="https://schema.org/name">
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://data.epo.org/linked-data/def/cpc/Classification -->
+
+    <owl:Class rdf:about="http://data.epo.org/linked-data/def/cpc/Classification">
+        <rdfs:comment>EPO&apos;s real CPC classification class, reused directly (not a local duplicate).</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://data.epo.org/linked-data/def/patent/Family -->
+
+    <owl:Class rdf:about="http://data.epo.org/linked-data/def/patent/Family">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:comment>A patent family is a collection of patent applications or publications which are based on the same invention.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://data.epo.org/linked-data/def/patent/Publication -->
+
+    <owl:Class rdf:about="http://data.epo.org/linked-data/def/patent/Publication">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#IntellectualArtifact"/>
+        <rdfs:label>PatentPublication</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/spar/cito/Citation -->
+
+    <owl:Class rdf:about="http://purl.org/spar/cito/Citation">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#IntellectualArtifact"/>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/spar/fabio/Patent -->
+
+    <owl:Class rdf:about="http://purl.org/spar/fabio/Patent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#IntellectualArtifact"/>
+        <rdfs:comment>A formal disclosure of a new invention approved by a governmental patent agency, made to register intellectual property rights, and to give exclusive rights to the inventor or assignee to manufacture, use, license or sell the invention for a certain number of years.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://sparontologies.github.io/fabio/current/fabio.html"/>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.org/spar/fabio/PatentApplication -->
+
+    <owl:Class rdf:about="http://purl.org/spar/fabio/PatentApplication">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#IntellectualArtifact"/>
+        <rdfs:isDefinedBy rdf:resource="https://sparontologies.github.io/fabio/current/fabio.html"/>
+    </owl:Class>
+    
+
+
+    <!-- http://semanticscience.org/resource/SIO_000015 -->
+
+    <owl:Class rdf:about="http://semanticscience.org/resource/SIO_000015">
+        <rdfs:isDefinedBy rdf:resource="http://semanticscience.org/ontology/sio.owl"/>
+        <rdfs:label>Information Content Entity</rdfs:label>
+    </owl:Class>
+    
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#ApplicantRole -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#ApplicantRole">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentRoleAssignment"/>
+        <rdfs:comment xml:lang="en">A patent role assignment identifying an agent that filed or pursued a patent application.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Applicant Role</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#AssigneeRole -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#AssigneeRole">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentRoleAssignment"/>
+        <rdfs:comment xml:lang="en">A patent role assignment identifying the agent to which patent rights are assigned.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Assignee Role</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Claim -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#Claim">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#IntellectualArtifact"/>
+        <rdfs:comment xml:lang="en">A numbered patent statement defining the subject matter for which protection is sought.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Claim</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#ClaimSet -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#ClaimSet">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#IntellectualArtifact"/>
+        <rdfs:comment xml:lang="en">The ordered collection of claims contained in a patent document.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Claim Set</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#DependentClaim -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#DependentClaim">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#Claim"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/patent-ontology#dependsOnClaim"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/patent-ontology#Claim"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/patent-ontology#IndependentClaim"/>
+        <rdfs:comment xml:lang="en">A patent claim that refers to and further limits another claim.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Dependent Claim</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#EvidenceEntity -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#EvidenceEntity">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:comment xml:lang="en">An evidence-bearing entity extracted from a patent source.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Patent evidence entity</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#EvidenceStatement -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#EvidenceStatement">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#EvidenceEntity"/>
+        <rdfs:comment xml:lang="en">A structured evidential statement supported by a specific patent source chunk.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Evidence Statement</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#ExaminerRole -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#ExaminerRole">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentRoleAssignment"/>
+        <rdfs:comment xml:lang="en">A patent role assignment identifying an examiner involved in prosecution.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Examiner Role</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#FilingEvent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#FilingEvent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentEvent"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/patent-ontology#GrantEvent"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/patent-ontology#PublicationEvent"/>
+        <rdfs:comment xml:lang="en">A patent lifecycle event in which an application is filed.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Filing Event</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#GrantEvent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#GrantEvent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentEvent"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/patent-ontology#PublicationEvent"/>
+        <rdfs:comment xml:lang="en">A patent lifecycle event in which patent rights are granted.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Grant Event</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#IndependentClaim -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#IndependentClaim">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#Claim"/>
+        <rdfs:comment xml:lang="en">A patent claim that does not depend on another claim.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Independent Claim</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#InformationComponent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#InformationComponent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#IntellectualArtifact"/>
+        <rdfs:comment xml:lang="en">An information-bearing component of a patent document.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Patent information component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#IntellectualArtifact -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#IntellectualArtifact">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:comment xml:lang="en">An information artifact occurring in or represented by a patent document.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Intellectual Artifact</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#InventorRole -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#InventorRole">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentRoleAssignment"/>
+        <rdfs:comment xml:lang="en">A patent role assignment identifying a person named as an inventor.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Inventor Role</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#NonPatentLiteratureCitation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#NonPatentLiteratureCitation">
+        <rdfs:subClassOf rdf:resource="http://purl.org/spar/cito/Citation"/>
+        <rdfs:comment xml:lang="en">A patent citation whose target is scholarly, technical, regulatory, or other non-patent literature.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Non Patent Literature Citation</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PatentCitation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#PatentCitation">
+        <rdfs:subClassOf rdf:resource="http://purl.org/spar/cito/Citation"/>
+        <rdfs:comment xml:lang="en">A patent citation whose target is another patent document.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Patent Citation</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PatentEvent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#PatentEvent">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/patent-ontology#eventOf"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://purl.org/spar/fabio/Patent"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">A lifecycle activity affecting a patent document, such as filing, publication, or grant.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Patent Event</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PatentRoleAssignment -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#PatentRoleAssignment">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/patent-ontology#roleHeldBy"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.w3.org/ns/prov#Agent"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/patent-ontology#roleIn"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://purl.org/spar/fabio/Patent"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">A contextual assignment connecting an agent to the role held in a particular patent document.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Patent role assignment</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PublicationEvent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#PublicationEvent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentEvent"/>
+        <rdfs:comment xml:lang="en">A patent lifecycle event in which a patent application is published.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Publication Event</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#SourceChunk -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#SourceChunk">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/patent-ontology#InformationComponent"/>
+        <rdfs:comment xml:lang="en">A traceable passage extracted from a patent document and used as supporting evidence.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Source Chunk</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#TechnicalConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/patent-ontology#TechnicalConcept">
+        <rdfs:subClassOf rdf:resource="http://semanticscience.org/resource/SIO_000015"/>
+        <rdfs:comment xml:lang="en">A conceptual representation of a technical system, method, component, algorithm, or implementation disclosed in a patent.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.semanticweb.org/patent-ontology"/>
+        <rdfs:label xml:lang="en">Technical Concept</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#Activity -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/prov#Activity"/>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#Agent -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/prov#Agent">
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/prov-o/#Agent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.w3.org/ns/prov#Entity -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/prov#Entity">
+        <rdfs:isDefinedBy rdf:resource="https://www.w3.org/TR/prov-o/#Entity"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/MedicalCondition -->
+
+    <owl:Class rdf:about="https://schema.org/MedicalCondition">
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/MedicalCondition"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/Organization -->
+
+    <owl:Class rdf:about="https://schema.org/Organization">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Agent"/>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/Organization"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/Person -->
+
+    <owl:Class rdf:about="https://schema.org/Person">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Agent"/>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/Person"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/ScholarlyArticle -->
+
+    <owl:Class rdf:about="https://schema.org/ScholarlyArticle">
+        <rdfs:comment>Shared external anchor for research papers, matching the same class used in the research-paper and clinical-trial ontologies.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://schema.org/ScholarlyArticle"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://id.nlm.nih.gov/mesh/D001289 -->
+
+    <owl:NamedIndividual rdf:about="http://id.nlm.nih.gov/mesh/D001289">
+        <rdf:type rdf:resource="https://schema.org/MedicalCondition"/>
+        <schema:alternateName xml:lang="en">ADHD</schema:alternateName>
+        <schema:identifier>D001289</schema:identifier>
+        <schema:name xml:lang="en">Attention-deficit/hyperactivity disorder</schema:name>
+        <rdfs:comment xml:lang="en">The shared MeSH condition entity used to connect papers, clinical trials, patents, and future digital-health use cases concerning ADHD.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://id.nlm.nih.gov/mesh/D001289.html"/>
+        <rdfs:label xml:lang="en">Attention-deficit/hyperactivity disorder</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://purl.org/spar/cito/cites -->
+
+    <owl:NamedIndividual rdf:about="http://purl.org/spar/cito/cites"/>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#ADHD_CognitiveTrainingUseCase -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#ADHD_CognitiveTrainingUseCase">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>ADHD cognitive training use case</schema:name>
+        <rdfs:label>ADHD cognitive training use case</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#AKL_T01_Technology -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#AKL_T01_Technology">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>AKL-T01 / Project EVO digital therapeutic technology</schema:name>
+        <rdfs:label>AKL-T01 / Project EVO digital therapeutic technology</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Adam_Gazzaley -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Adam_Gazzaley">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <holdsRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Adam_Gazzaley_US10559221B2"/>
+        <schema:address>San Francisco, CA, US</schema:address>
+        <schema:name>Adam Gazzaley</schema:name>
+        <rdfs:label>Adam Gazzaley</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Adam_Piper -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Adam_Piper">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <holdsRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Adam_Piper_US10559221B2"/>
+        <schema:address>Petaluma, CA, US</schema:address>
+        <schema:name>Adam Piper</schema:name>
+        <rdfs:label>Adam Piper</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#AdaptiveDifficultyProgression -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#AdaptiveDifficultyProgression">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Adaptive difficulty progression</schema:name>
+        <rdfs:label>Adaptive difficulty progression</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#AkiliInteractiveLabs -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#AkiliInteractiveLabs">
+        <rdf:type rdf:resource="https://schema.org/Organization"/>
+        <holdsRole rdf:resource="http://www.semanticweb.org/patent-ontology#ApplicantRole_Akili_US10559221B2"/>
+        <holdsRole rdf:resource="http://www.semanticweb.org/patent-ontology#AssigneeRole_Akili_US10559221B2"/>
+        <schema:address>Boston, MA, US</schema:address>
+        <schema:name>Akili Interactive Labs, Inc.</schema:name>
+        <rdfs:label>Akili Interactive Labs, Inc.</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Anguera2013_Nature -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Anguera2013_Nature">
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <dcterms:bibliographicCitation>Anguera JA et al., 2013 Nature, 501:97-101</dcterms:bibliographicCitation>
+        <dcterms:title>Video game training enhances cognitive control in older adults</dcterms:title>
+        <schema:name>Anguera JA et al., 2013 Nature, 501:97-101</schema:name>
+        <rdfs:label>Anguera JA et al., 2013 Nature, 501:97-101</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#ApplicantRole_Akili_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#ApplicantRole_Akili_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#ApplicantRole"/>
+        <roleHeldBy rdf:resource="http://www.semanticweb.org/patent-ontology#AkiliInteractiveLabs"/>
+        <roleIn rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Applicant role of Akili Interactive Labs in US10559221B2</schema:name>
+        <rdfs:label>Applicant role of Akili Interactive Labs in US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Application_PCTUS2015031780 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Application_PCTUS2015031780">
+        <rdf:type rdf:resource="http://purl.org/spar/fabio/PatentApplication"/>
+        <belongsToFamily rdf:resource="http://www.semanticweb.org/patent-ontology#Family_US10559221B2"/>
+        <epo:applicationNumber>PCT/US2015/031780</epo:applicationNumber>
+        <epo:filingDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2015-05-20T00:00:00</epo:filingDate>
+        <schema:name>PCT application PCT/US2015/031780</schema:name>
+        <rdfs:label xml:lang="en">PCT application PCT/US2015/031780</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Application_US15312557 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Application_US15312557">
+        <rdf:type rdf:resource="http://purl.org/spar/fabio/PatentApplication"/>
+        <belongsToFamily rdf:resource="http://www.semanticweb.org/patent-ontology#Family_US10559221B2"/>
+        <epo:applicationNumber>US 15/312,557</epo:applicationNumber>
+        <epo:filingDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2016-11-18T00:00:00</epo:filingDate>
+        <schema:name>US national-stage application 15/312,557</schema:name>
+        <rdfs:label xml:lang="en">US national-stage application 15/312,557</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Application_US62001141 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Application_US62001141">
+        <rdf:type rdf:resource="http://purl.org/spar/fabio/PatentApplication"/>
+        <belongsToFamily rdf:resource="http://www.semanticweb.org/patent-ontology#Family_US10559221B2"/>
+        <epo:applicationNumber>US 62/001,141</epo:applicationNumber>
+        <epo:filingDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2014-05-21T00:00:00</epo:filingDate>
+        <schema:name>US provisional application 62/001,141</schema:name>
+        <rdfs:label xml:lang="en">US provisional application 62/001,141</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#AssessmentTrainingCycle -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#AssessmentTrainingCycle">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Repeated assessment-training cycle</schema:name>
+        <rdfs:label>Repeated assessment-training cycle</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#AssigneeRole_Akili_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#AssigneeRole_Akili_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#AssigneeRole"/>
+        <roleHeldBy rdf:resource="http://www.semanticweb.org/patent-ontology#AkiliInteractiveLabs"/>
+        <roleIn rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Assignee role of Akili Interactive Labs in US10559221B2</schema:name>
+        <rdfs:label>Assignee role of Akili Interactive Labs in US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Baniqued2013_ActaPsychologica -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Baniqued2013_ActaPsychologica">
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <dcterms:bibliographicCitation>Baniqued et al., Selling Points: What Cognitive Abilities are Tapped by Casual Video Games? Acta Psychologica 142(1):74-86</dcterms:bibliographicCitation>
+        <dcterms:title>Selling Points: What Cognitive Abilities are Tapped by Casual Video Games?</dcterms:title>
+        <schema:name>Baniqued et al., Selling Points: What Cognitive Abilities are Tapped by Casual Video Games? Acta Psychologica 142(1):74-86</schema:name>
+        <rdfs:label>Baniqued et al., Selling Points: What Cognitive Abilities are Tapped by Casual Video Games? Acta Psychologica 142(1):74-86</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#CPC_A61B_5_4088 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#CPC_A61B_5_4088">
+        <rdf:type rdf:resource="http://data.epo.org/linked-data/def/cpc/Classification"/>
+        <dcterms:identifier>A61B 5/4088</dcterms:identifier>
+        <schema:description>CPC classification listed for US10559221B2</schema:description>
+        <schema:name>A61B 5/4088</schema:name>
+        <rdfs:label>A61B 5/4088</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#CPC_A61B_5_4848 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#CPC_A61B_5_4848">
+        <rdf:type rdf:resource="http://data.epo.org/linked-data/def/cpc/Classification"/>
+        <dcterms:identifier>A61B 5/4848</dcterms:identifier>
+        <schema:description>CPC classification listed for US10559221B2</schema:description>
+        <schema:name>A61B 5/4848</schema:name>
+        <rdfs:label>A61B 5/4848</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#CPC_G09B_19_00 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#CPC_G09B_19_00">
+        <rdf:type rdf:resource="http://data.epo.org/linked-data/def/cpc/Classification"/>
+        <dcterms:identifier>G09B 19/00</dcterms:identifier>
+        <schema:description>CPC classification listed for US10559221B2</schema:description>
+        <schema:name>G09B 19/00</schema:name>
+        <rdfs:label>G09B 19/00</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#CPC_G09B_5_02 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#CPC_G09B_5_02">
+        <rdf:type rdf:resource="http://data.epo.org/linked-data/def/cpc/Classification"/>
+        <dcterms:identifier>G09B 5/02</dcterms:identifier>
+        <schema:description>CPC classification listed for US10559221B2</schema:description>
+        <schema:name>G09B 5/02</schema:name>
+        <rdfs:label>G09B 5/02</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Charron2010_Science -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Charron2010_Science">
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <dcterms:bibliographicCitation>Charron et al., Divided Representation of Concurrent Goals in the Human Frontal Lobes, Science 328(5975):360-363</dcterms:bibliographicCitation>
+        <dcterms:title>Divided Representation of Concurrent Goals in the Human Frontal Lobes,</dcterms:title>
+        <schema:name>Charron et al., Divided Representation of Concurrent Goals in the Human Frontal Lobes, Science 328(5975):360-363</schema:name>
+        <rdfs:label>Charron et al., Divided Representation of Concurrent Goals in the Human Frontal Lobes, Science 328(5975):360-363</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Chunk_ADHD_Results_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Chunk_ADHD_Results_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#SourceChunk"/>
+        <chunkFrom rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <chunkText>Figure 11 and the results text describe a pediatric ADHD study trained on Project EVO and report significant improvements in TOVA and CANTAB measures after a 4-week training period.</chunkText>
+        <schema:description>ADHD study results</schema:description>
+        <schema:name>ADHD study results chunk for US10559221B2</schema:name>
+        <rdfs:label>ADHD study results chunk for US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Chunk_Abstract_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Chunk_Abstract_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#SourceChunk"/>
+        <chunkFrom rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <chunkText>The abstract describes personalized cognitive training using assessment tasks, maximal performance estimation, performance ranges, progress gates, training task generation, and collection of user responses.</chunkText>
+        <schema:description>Abstract</schema:description>
+        <schema:name>Abstract chunk for US10559221B2</schema:name>
+        <rdfs:label>Abstract chunk for US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Chunk_Definitions_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Chunk_Definitions_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#SourceChunk"/>
+        <chunkFrom rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <chunkText>The definitions section defines task, training, personalize, difficulty, level, performance, performance range, and rewards for the patent disclosure.</chunkText>
+        <schema:description>Definitions</schema:description>
+        <schema:name>Definitions chunk for US10559221B2</schema:name>
+        <rdfs:label>Definitions chunk for US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Chunk_Figure2_Workflow_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Chunk_Figure2_Workflow_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#SourceChunk"/>
+        <chunkFrom rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <chunkText>Figure 2 shows initialization, assessment, setting performance range/progress gates/rewards, training at a current progress gate, checking progress gate achievement, presenting rewards, activating the next progress gate, and ending the session.</chunkText>
+        <schema:description>Figure 2 workflow</schema:description>
+        <schema:name>Figure 2 workflow chunk for US10559221B2</schema:name>
+        <rdfs:label>Figure 2 workflow chunk for US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Chunk_ProjectEVO_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Chunk_ProjectEVO_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#SourceChunk"/>
+        <chunkFrom rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <chunkText>The detailed description states that Project EVO evaluates and trains users on Tapping and Navigation tasks, calculates personalized performance range and difficulty progression, and presents rewards such as stars.</chunkText>
+        <schema:description>Project EVO implementation</schema:description>
+        <schema:name>Project EVO implementation chunk for US10559221B2</schema:name>
+        <rdfs:label>Project EVO implementation chunk for US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Chunk_Summary_Method_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Chunk_Summary_Method_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#SourceChunk"/>
+        <chunkFrom rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <chunkText>The summary states that the method enhances cognitive abilities through difficulty progression by performing assessment, estimating maximal performance, determining a performance range, dividing that range into progress gates, selecting gates, generating tasks, and collecting responses.</chunkText>
+        <schema:description>Summary</schema:description>
+        <schema:name>Summary chunk for US10559221B2</schema:name>
+        <rdfs:label>Summary chunk for US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim1"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim10"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim11"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim15"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim2"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim3"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim31"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim33"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim35"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim40"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim5"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim8"/>
+        <hasClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim9"/>
+        <schema:name>Claim set of US10559221B2</schema:name>
+        <rdfs:label>Claim set of US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#CognitiveAbilityEnhancement -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#CognitiveAbilityEnhancement">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Cognitive ability enhancement</schema:name>
+        <rdfs:label>Cognitive ability enhancement</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#CognitiveAssessment -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#CognitiveAssessment">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Cognitive assessment</schema:name>
+        <rdfs:label>Cognitive assessment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#DualTaskTraining -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#DualTaskTraining">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Dual-task cognitive training</schema:name>
+        <rdfs:label>Dual-task cognitive training</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Eric_Elenko -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Eric_Elenko">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <holdsRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Eric_Elenko_US10559221B2"/>
+        <schema:address>Boston, MA, US</schema:address>
+        <schema:name>Eric Elenko</schema:name>
+        <rdfs:label>Eric Elenko</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Evidence_ADHDCognitiveResults -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Evidence_ADHDCognitiveResults">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#EvidenceStatement"/>
+        <supportedByChunk rdf:resource="http://www.semanticweb.org/patent-ontology#Chunk_ADHD_Results_US10559221B2"/>
+        <statementText>The patent reports a pediatric ADHD study showing significant improvements in attention, memory, and impulsivity measures after Project EVO training.</statementText>
+        <schema:name>Evidence ADHDCognitiveResults</schema:name>
+        <rdfs:label>Evidence ADHDCognitiveResults</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Evidence_PersonalizedProgression -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Evidence_PersonalizedProgression">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#EvidenceStatement"/>
+        <supportedByChunk rdf:resource="http://www.semanticweb.org/patent-ontology#Chunk_Abstract_US10559221B2"/>
+        <statementText>The patent supports a personalized cognitive training method based on cognitive assessment, maximal performance estimation, performance range, and progress gates.</statementText>
+        <schema:name>Evidence PersonalizedProgression</schema:name>
+        <rdfs:label>Evidence PersonalizedProgression</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Evidence_ProjectEVOImplementation -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Evidence_ProjectEVOImplementation">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#EvidenceStatement"/>
+        <supportedByChunk rdf:resource="http://www.semanticweb.org/patent-ontology#Chunk_ProjectEVO_US10559221B2"/>
+        <statementText>The patent describes Project EVO as an implementation using Tapping and Navigation tasks with personalized performance ranges, progress gates, training sessions, and rewards.</statementText>
+        <schema:name>Evidence ProjectEVOImplementation</schema:name>
+        <rdfs:label>Evidence ProjectEVOImplementation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Evidence_RewardProgressGates -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Evidence_RewardProgressGates">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#EvidenceStatement"/>
+        <supportedByChunk rdf:resource="http://www.semanticweb.org/patent-ontology#Chunk_Figure2_Workflow_US10559221B2"/>
+        <statementText>The patent supports associating rewards with progress gates and presenting rewards when progress gates are achieved.</statementText>
+        <schema:name>Evidence RewardProgressGates</schema:name>
+        <rdfs:label>Evidence RewardProgressGates</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#ExaminerRole_Michael_A_Cuff_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#ExaminerRole_Michael_A_Cuff_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#ExaminerRole"/>
+        <roleHeldBy rdf:resource="http://www.semanticweb.org/patent-ontology#Michael_A_Cuff"/>
+        <roleIn rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Primary examiner role of Michael A. Cuff in US10559221B2</schema:name>
+        <rdfs:label>Primary examiner role of Michael A. Cuff in US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Family_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Family_US10559221B2">
+        <rdf:type rdf:resource="http://data.epo.org/linked-data/def/patent/Family"/>
+        <hasFamilyMember rdf:resource="http://www.semanticweb.org/patent-ontology#Application_PCTUS2015031780"/>
+        <hasFamilyMember rdf:resource="http://www.semanticweb.org/patent-ontology#Application_US15312557"/>
+        <hasFamilyMember rdf:resource="http://www.semanticweb.org/patent-ontology#Application_US62001141"/>
+        <hasFamilyMember rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <hasFamilyMember rdf:resource="http://www.semanticweb.org/patent-ontology#US20170098385A1"/>
+        <schema:name>Patent family for US10559221B2</schema:name>
+        <rdfs:label>Patent family for US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Grant_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Grant_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#GrantEvent"/>
+        <eventOf rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <prov:generated rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-02-11T00:00:00</dcterms:date>
+        <schema:description>U.S. patent granted Feb. 11, 2020</schema:description>
+        <schema:name>Grant of US10559221B2</schema:name>
+        <rdfs:label>Grant of US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Hastie2009_ElementsStatisticalLearning -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Hastie2009_ElementsStatisticalLearning">
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <dcterms:bibliographicCitation>Hastie et al., The Elements of Statistical Learning, 2nd Edition, Springer, 2009</dcterms:bibliographicCitation>
+        <dcterms:title>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</dcterms:title>
+        <schema:name>Hastie et al., The Elements of Statistical Learning, 2nd Edition, Springer, 2009</schema:name>
+        <rdfs:label>Hastie et al., The Elements of Statistical Learning, 2nd Edition, Springer, 2009</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#InterferenceCost -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#InterferenceCost">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Interference cost</schema:name>
+        <rdfs:label>Interference cost</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#InventorRole_Adam_Gazzaley_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#InventorRole_Adam_Gazzaley_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole"/>
+        <roleHeldBy rdf:resource="http://www.semanticweb.org/patent-ontology#Adam_Gazzaley"/>
+        <roleIn rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Inventor role of Adam Gazzaley in US10559221B2</schema:name>
+        <rdfs:label>Inventor role of Adam Gazzaley in US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#InventorRole_Adam_Piper_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#InventorRole_Adam_Piper_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole"/>
+        <roleHeldBy rdf:resource="http://www.semanticweb.org/patent-ontology#Adam_Piper"/>
+        <roleIn rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Inventor role of Adam Piper in US10559221B2</schema:name>
+        <rdfs:label>Inventor role of Adam Piper in US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#InventorRole_Eric_Elenko_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#InventorRole_Eric_Elenko_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole"/>
+        <roleHeldBy rdf:resource="http://www.semanticweb.org/patent-ontology#Eric_Elenko"/>
+        <roleIn rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Inventor role of Eric Elenko in US10559221B2</schema:name>
+        <rdfs:label>Inventor role of Eric Elenko in US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#InventorRole_Ketki_Karanam_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#InventorRole_Ketki_Karanam_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole"/>
+        <roleHeldBy rdf:resource="http://www.semanticweb.org/patent-ontology#Ketki_Karanam"/>
+        <roleIn rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Inventor role of Ketki Karanam in US10559221B2</schema:name>
+        <rdfs:label>Inventor role of Ketki Karanam in US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#InventorRole_Matthew_Omernick_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#InventorRole_Matthew_Omernick_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole"/>
+        <roleHeldBy rdf:resource="http://www.semanticweb.org/patent-ontology#Matthew_Omernick"/>
+        <roleIn rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Inventor role of Matthew Omernick in US10559221B2</schema:name>
+        <rdfs:label>Inventor role of Matthew Omernick in US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#InventorRole_WE_Martucci_US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#InventorRole_WE_Martucci_US10559221B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole"/>
+        <roleHeldBy rdf:resource="http://www.semanticweb.org/patent-ontology#WE_Martucci"/>
+        <roleIn rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Inventor role of W. E. Martucci in US10559221B2</schema:name>
+        <rdfs:label>Inventor role of W. E. Martucci in US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Ketki_Karanam -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Ketki_Karanam">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <holdsRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Ketki_Karanam_US10559221B2"/>
+        <schema:address>Newton, MA, US</schema:address>
+        <schema:name>Ketki Karanam</schema:name>
+        <rdfs:label>Ketki Karanam</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Matthew_Omernick -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Matthew_Omernick">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <holdsRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Matthew_Omernick_US10559221B2"/>
+        <schema:address>Larkspur, CA, US</schema:address>
+        <schema:name>Matthew Omernick</schema:name>
+        <rdfs:label>Matthew Omernick</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#MaximalPerformanceEstimation -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#MaximalPerformanceEstimation">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Maximal performance estimation</schema:name>
+        <rdfs:label>Maximal performance estimation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Mayer2003_EducationalPsychologist -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Mayer2003_EducationalPsychologist">
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <dcterms:bibliographicCitation>Mayer et al., Nine Ways to Reduce Cognitive Load in Multimedia Learning, Educational Psychologist 38(1):43-52</dcterms:bibliographicCitation>
+        <dcterms:title>Nine Ways to Reduce Cognitive Load in Multimedia Learning</dcterms:title>
+        <schema:name>Mayer et al., Nine Ways to Reduce Cognitive Load in Multimedia Learning, Educational Psychologist 38(1):43-52</schema:name>
+        <rdfs:label>Mayer et al., Nine Ways to Reduce Cognitive Load in Multimedia Learning, Educational Psychologist 38(1):43-52</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Michael_A_Cuff -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Michael_A_Cuff">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <holdsRole rdf:resource="http://www.semanticweb.org/patent-ontology#ExaminerRole_Michael_A_Cuff_US10559221B2"/>
+        <schema:name>Michael A. Cuff</schema:name>
+        <rdfs:label>Michael A. Cuff</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#MobileComputingDelivery -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#MobileComputingDelivery">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Mobile computing / tablet delivery of cognitive training</schema:name>
+        <rdfs:label>Mobile computing / tablet delivery of cognitive training</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#NPLCitation_Anguera2013 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#NPLCitation_Anguera2013">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#NonPatentLiteratureCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#Anguera2013_Nature"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Non-patent literature citation: Anguera2013_Nature</schema:name>
+        <rdfs:label>Non-patent literature citation: Anguera2013_Nature</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#NPLCitation_Baniqued2013 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#NPLCitation_Baniqued2013">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#NonPatentLiteratureCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#Baniqued2013_ActaPsychologica"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Non-patent literature citation: Baniqued2013_ActaPsychologica</schema:name>
+        <rdfs:label>Non-patent literature citation: Baniqued2013_ActaPsychologica</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#NPLCitation_Charron2010 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#NPLCitation_Charron2010">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#NonPatentLiteratureCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#Charron2010_Science"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Non-patent literature citation: Charron2010_Science</schema:name>
+        <rdfs:label>Non-patent literature citation: Charron2010_Science</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#NPLCitation_Hastie2009 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#NPLCitation_Hastie2009">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#NonPatentLiteratureCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#Hastie2009_ElementsStatisticalLearning"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Non-patent literature citation: Hastie2009_ElementsStatisticalLearning</schema:name>
+        <rdfs:label>Non-patent literature citation: Hastie2009_ElementsStatisticalLearning</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#NPLCitation_Mayer2003 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#NPLCitation_Mayer2003">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#NonPatentLiteratureCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#Mayer2003_EducationalPsychologist"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Non-patent literature citation: Mayer2003_EducationalPsychologist</schema:name>
+        <rdfs:label>Non-patent literature citation: Mayer2003_EducationalPsychologist</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#NPLCitation_Pashler1994 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#NPLCitation_Pashler1994">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#NonPatentLiteratureCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#Pashler1994_PsychologicalBulletin"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Non-patent literature citation: Pashler1994_PsychologicalBulletin</schema:name>
+        <rdfs:label>Non-patent literature citation: Pashler1994_PsychologicalBulletin</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#NationalStage_US15312557 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#NationalStage_US15312557">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#FilingEvent"/>
+        <eventOf rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <precedesEvent rdf:resource="http://www.semanticweb.org/patent-ontology#Publication_US20170098385A1"/>
+        <prov:generated rdf:resource="http://www.semanticweb.org/patent-ontology#Application_US15312557"/>
+        <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2016-11-18T00:00:00</dcterms:date>
+        <schema:description>371 national-stage entry date Nov. 18, 2016</schema:description>
+        <schema:name>US national stage application 15/312,557</schema:name>
+        <rdfs:label>US national stage application 15/312,557</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#NavigationTask -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#NavigationTask">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Navigation task</schema:name>
+        <rdfs:label>Navigation task</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PCTFiling_PCTUS2015031780 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#PCTFiling_PCTUS2015031780">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#FilingEvent"/>
+        <eventOf rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <precedesEvent rdf:resource="http://www.semanticweb.org/patent-ontology#NationalStage_US15312557"/>
+        <prov:generated rdf:resource="http://www.semanticweb.org/patent-ontology#Application_PCTUS2015031780"/>
+        <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2015-05-20T00:00:00</dcterms:date>
+        <schema:description>PCT application PCT/US2015/031780 filed May 20, 2015</schema:description>
+        <schema:name>PCT filing PCT/US2015/031780</schema:name>
+        <rdfs:label>PCT filing PCT/US2015/031780</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Pashler1994_PsychologicalBulletin -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Pashler1994_PsychologicalBulletin">
+        <rdf:type rdf:resource="https://schema.org/ScholarlyArticle"/>
+        <dcterms:bibliographicCitation>Pashler, Dual-Task Interference in Simple Tasks: Data and Theory, Psychological Bulletin 116(2):220-244</dcterms:bibliographicCitation>
+        <dcterms:title>Dual-Task Interference in Simple Tasks: Data and Theory, Psychological Bulletin</dcterms:title>
+        <schema:name>Pashler, Dual-Task Interference in Simple Tasks: Data and Theory, Psychological Bulletin 116(2):220-244</schema:name>
+        <rdfs:label>Pashler, Dual-Task Interference in Simple Tasks: Data and Theory, Psychological Bulletin 116(2):220-244</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PatentCitation_US20140370479A1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#PatentCitation_US20140370479A1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US20140370479A1"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Patent citation to US20140370479A1</schema:name>
+        <rdfs:label>Patent citation to US20140370479A1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PatentCitation_US20160262680A1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#PatentCitation_US20160262680A1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US20160262680A1"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Patent citation to US20160262680A1</schema:name>
+        <rdfs:label>Patent citation to US20160262680A1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PatentCitation_US6585518B1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#PatentCitation_US6585518B1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US6585518B1"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Patent citation to US6585518B1</schema:name>
+        <rdfs:label>Patent citation to US6585518B1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PatentCitation_US8016416B1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#PatentCitation_US8016416B1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US8016416B1"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Patent citation to US8016416B1</schema:name>
+        <rdfs:label>Patent citation to US8016416B1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PatentCitation_US8343012B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#PatentCitation_US8343012B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US8343012B2"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Patent citation to US8343012B2</schema:name>
+        <rdfs:label>Patent citation to US8343012B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PatentCitation_US9265458B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#PatentCitation_US9265458B2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation"/>
+        <cito:hasCitationCharacterization rdf:resource="http://purl.org/spar/cito/cites"/>
+        <cito:hasCitedEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US9265458B2"/>
+        <cito:hasCitingEntity rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <schema:name>Patent citation to US9265458B2</schema:name>
+        <rdfs:label>Patent citation to US9265458B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PerformanceRange -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#PerformanceRange">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Personalized performance range</schema:name>
+        <rdfs:label>Personalized performance range</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#PersonalizedCognitiveTrainingRegimen -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#PersonalizedCognitiveTrainingRegimen">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Personalized cognitive training regimen</schema:name>
+        <rdfs:label>Personalized cognitive training regimen</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#ProgressGate -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#ProgressGate">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Progress gate</schema:name>
+        <rdfs:label>Progress gate</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#ProvisionalFiling_US62001141 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#ProvisionalFiling_US62001141">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#FilingEvent"/>
+        <eventOf rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <precedesEvent rdf:resource="http://www.semanticweb.org/patent-ontology#PCTFiling_PCTUS2015031780"/>
+        <prov:generated rdf:resource="http://www.semanticweb.org/patent-ontology#Application_US62001141"/>
+        <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2014-05-21T00:00:00</dcterms:date>
+        <schema:description>U.S. provisional application No. 62/001,141 filed May 21, 2014</schema:description>
+        <schema:name>Provisional filing US62/001,141</schema:name>
+        <rdfs:label>Provisional filing US62/001,141</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#Publication_US20170098385A1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#Publication_US20170098385A1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#PublicationEvent"/>
+        <eventOf rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2"/>
+        <precedesEvent rdf:resource="http://www.semanticweb.org/patent-ontology#Grant_US10559221B2"/>
+        <prov:generated rdf:resource="http://www.semanticweb.org/patent-ontology#US20170098385A1"/>
+        <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2017-04-06T00:00:00</dcterms:date>
+        <schema:description>Prior publication US2017/0098385 A1 published Apr. 6, 2017</schema:description>
+        <schema:name>US publication US20170098385A1</schema:name>
+        <rdfs:label>US publication US20170098385A1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#RewardMechanism -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#RewardMechanism">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Reward mechanism</schema:name>
+        <rdfs:label>Reward mechanism</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#TappingTask -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#TappingTask">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#TechnicalConcept"/>
+        <schema:name>Tapping task</schema:name>
+        <rdfs:label>Tapping task</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2">
+        <rdf:type rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#NPLCitation_Anguera2013"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#NPLCitation_Baniqued2013"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#NPLCitation_Charron2010"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#NPLCitation_Hastie2009"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#NPLCitation_Mayer2003"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#NPLCitation_Pashler1994"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation_US20140370479A1"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation_US20160262680A1"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation_US6585518B1"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation_US8016416B1"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation_US8343012B2"/>
+        <cito:isCitingEntityOf rdf:resource="http://www.semanticweb.org/patent-ontology#PatentCitation_US9265458B2"/>
+        <belongsToFamily rdf:resource="http://www.semanticweb.org/patent-ontology#Family_US10559221B2"/>
+        <hasApplicantRole rdf:resource="http://www.semanticweb.org/patent-ontology#ApplicantRole_Akili_US10559221B2"/>
+        <hasAssigneeRole rdf:resource="http://www.semanticweb.org/patent-ontology#AssigneeRole_Akili_US10559221B2"/>
+        <hasChunk rdf:resource="http://www.semanticweb.org/patent-ontology#Chunk_ADHD_Results_US10559221B2"/>
+        <hasChunk rdf:resource="http://www.semanticweb.org/patent-ontology#Chunk_Abstract_US10559221B2"/>
+        <hasChunk rdf:resource="http://www.semanticweb.org/patent-ontology#Chunk_Definitions_US10559221B2"/>
+        <hasChunk rdf:resource="http://www.semanticweb.org/patent-ontology#Chunk_Figure2_Workflow_US10559221B2"/>
+        <hasChunk rdf:resource="http://www.semanticweb.org/patent-ontology#Chunk_ProjectEVO_US10559221B2"/>
+        <hasChunk rdf:resource="http://www.semanticweb.org/patent-ontology#Chunk_Summary_Method_US10559221B2"/>
+        <hasClaimSet rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <hasClassification rdf:resource="http://www.semanticweb.org/patent-ontology#CPC_A61B_5_4088"/>
+        <hasClassification rdf:resource="http://www.semanticweb.org/patent-ontology#CPC_A61B_5_4848"/>
+        <hasClassification rdf:resource="http://www.semanticweb.org/patent-ontology#CPC_G09B_19_00"/>
+        <hasClassification rdf:resource="http://www.semanticweb.org/patent-ontology#CPC_G09B_5_02"/>
+        <hasEvent rdf:resource="http://www.semanticweb.org/patent-ontology#Grant_US10559221B2"/>
+        <hasEvent rdf:resource="http://www.semanticweb.org/patent-ontology#NationalStage_US15312557"/>
+        <hasEvent rdf:resource="http://www.semanticweb.org/patent-ontology#PCTFiling_PCTUS2015031780"/>
+        <hasEvent rdf:resource="http://www.semanticweb.org/patent-ontology#ProvisionalFiling_US62001141"/>
+        <hasEvent rdf:resource="http://www.semanticweb.org/patent-ontology#Publication_US20170098385A1"/>
+        <hasExaminerRole rdf:resource="http://www.semanticweb.org/patent-ontology#ExaminerRole_Michael_A_Cuff_US10559221B2"/>
+        <hasInventorRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Adam_Gazzaley_US10559221B2"/>
+        <hasInventorRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Adam_Piper_US10559221B2"/>
+        <hasInventorRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Eric_Elenko_US10559221B2"/>
+        <hasInventorRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Ketki_Karanam_US10559221B2"/>
+        <hasInventorRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Matthew_Omernick_US10559221B2"/>
+        <hasInventorRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_WE_Martucci_US10559221B2"/>
+        <hasRole rdf:resource="http://www.semanticweb.org/patent-ontology#ApplicantRole_Akili_US10559221B2"/>
+        <hasRole rdf:resource="http://www.semanticweb.org/patent-ontology#AssigneeRole_Akili_US10559221B2"/>
+        <hasRole rdf:resource="http://www.semanticweb.org/patent-ontology#ExaminerRole_Michael_A_Cuff_US10559221B2"/>
+        <hasRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Adam_Gazzaley_US10559221B2"/>
+        <hasRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Adam_Piper_US10559221B2"/>
+        <hasRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Eric_Elenko_US10559221B2"/>
+        <hasRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Ketki_Karanam_US10559221B2"/>
+        <hasRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_Matthew_Omernick_US10559221B2"/>
+        <hasRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_WE_Martucci_US10559221B2"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#ADHD_CognitiveTrainingUseCase"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#AKL_T01_Technology"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#AdaptiveDifficultyProgression"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#AssessmentTrainingCycle"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#CognitiveAbilityEnhancement"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#CognitiveAssessment"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#DualTaskTraining"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#InterferenceCost"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#MaximalPerformanceEstimation"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#MobileComputingDelivery"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#NavigationTask"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#PerformanceRange"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#PersonalizedCognitiveTrainingRegimen"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#ProgressGate"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#RewardMechanism"/>
+        <mentionsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#TappingTask"/>
+        <schema:about rdf:resource="http://id.nlm.nih.gov/mesh/D001289"/>
+        <epo:grantDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-02-11T00:00:00</epo:grantDate>
+        <dcterms:abstract>Systems and methods are provided for implementation of personalized cognitive training. A processor-implemented method enhances cognitive abilities by personalizing cognitive training regimens through difficulty progression, including cognitive assessment, estimating maximal performance, determining a performance range, dividing that range into progress gates corresponding to task difficulty levels, selecting progress gates, generating training tasks, and collecting user training responses.</dcterms:abstract>
+        <dcterms:date rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2020-02-11T00:00:00</dcterms:date>
+        <dcterms:identifier>US 10,559,221 B2</dcterms:identifier>
+        <dcterms:title>Processor-implemented systems and methods for enhancing cognitive abilities by personalizing cognitive training regimens</dcterms:title>
+        <fabio:hasPatentNumber>US10559221B2</fabio:hasPatentNumber>
+        <jurisdictionCode>US</jurisdictionCode>
+        <priorityDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2014-05-21T00:00:00</priorityDate>
+        <schema:description>United States granted patent assigned to Akili Interactive Labs, Inc. for processor-implemented personalized cognitive training using assessment, performance ranges, progress gates, rewards, and adaptive difficulty progression.</schema:description>
+        <schema:name>US10559221B2</schema:name>
+        <rdfs:label>US10559221B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#IndependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <hasEvidenceStatement rdf:resource="http://www.semanticweb.org/patent-ontology#Evidence_PersonalizedProgression"/>
+        <hasEvidenceStatement rdf:resource="http://www.semanticweb.org/patent-ontology#Evidence_ProjectEVOImplementation"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#AKL_T01_Technology"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#AdaptiveDifficultyProgression"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#CognitiveAssessment"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#MaximalPerformanceEstimation"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#PerformanceRange"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#PersonalizedCognitiveTrainingRegimen"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#ProgressGate"/>
+        <claimText>A processor-implemented method for enhancing cognitive abilities of a user by personalizing a cognitive training regimen through difficulty progression. The method includes performing cognitive assessment tasks, estimating maximal performance, determining a performance range, dividing the performance range into progress gates corresponding to task difficulty levels, selecting progress gates, generating training tasks, collecting user responses, and progressing to a second progress gate when the user succeeds at the first progress gate.</claimText>
+        <schema:name>US10559221B2 Claim1</schema:name>
+        <rdfs:label>US10559221B2 Claim1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim10 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim10">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#DependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <dependsOnClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim9"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#DualTaskTraining"/>
+        <claimText>The baseline performance is determined based at least in part on the user performance in a dual-task or multi-task situation.</claimText>
+        <schema:name>US10559221B2 Claim10</schema:name>
+        <rdfs:label>US10559221B2 Claim10</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim11 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim11">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#DependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <dependsOnClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim9"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#DualTaskTraining"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#MaximalPerformanceEstimation"/>
+        <claimText>The baseline performance is determined based on performance in a dual-task or multi-task situation, and maximal performance is determined based on performance in a single-task situation.</claimText>
+        <schema:name>US10559221B2 Claim11</schema:name>
+        <rdfs:label>US10559221B2 Claim11</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim15 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim15">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#IndependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#AdaptiveDifficultyProgression"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#AssessmentTrainingCycle"/>
+        <claimText>A processor-implemented method using repeated assessment-training cycles, including initial assessment, initial performance range, progress gates, training responses, then a second assessment and updated performance range after successful progress.</claimText>
+        <schema:name>US10559221B2 Claim15</schema:name>
+        <rdfs:label>US10559221B2 Claim15</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#DependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <dependsOnClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim1"/>
+        <hasEvidenceStatement rdf:resource="http://www.semanticweb.org/patent-ontology#Evidence_RewardProgressGates"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#ProgressGate"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#RewardMechanism"/>
+        <claimText>The method of claim 1 further comprises determining a plurality of rewards and associating the rewards with the plurality of progress gates.</claimText>
+        <schema:name>US10559221B2 Claim2</schema:name>
+        <rdfs:label>US10559221B2 Claim2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim3">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#DependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <dependsOnClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim2"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#RewardMechanism"/>
+        <claimText>The method of claim 2 further comprises presenting a reward to the user in response to the user succeeding at the first progress gate.</claimText>
+        <schema:name>US10559221B2 Claim3</schema:name>
+        <rdfs:label>US10559221B2 Claim3</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim31 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim31">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#IndependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#MobileComputingDelivery"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#PersonalizedCognitiveTrainingRegimen"/>
+        <claimText>A processor-implemented system for enhancing cognitive abilities through personalized cognitive training and difficulty progression using processors and non-transitory machine-readable storage media.</claimText>
+        <schema:name>US10559221B2 Claim31</schema:name>
+        <rdfs:label>US10559221B2 Claim31</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim33 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim33">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#IndependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#MobileComputingDelivery"/>
+        <claimText>A non-transitory computer-readable medium encoded with instructions for commanding processors to execute operations for personalized cognitive training through difficulty progression.</claimText>
+        <schema:name>US10559221B2 Claim33</schema:name>
+        <rdfs:label>US10559221B2 Claim33</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim35 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim35">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#IndependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <hasEvidenceStatement rdf:resource="http://www.semanticweb.org/patent-ontology#Evidence_ADHDCognitiveResults"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#ADHD_CognitiveTrainingUseCase"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#CognitiveAbilityEnhancement"/>
+        <claimText>A method for enhancing a cognitive ability in a subject in need thereof by performing the processor-implemented cognitive training method.</claimText>
+        <schema:name>US10559221B2 Claim35</schema:name>
+        <rdfs:label>US10559221B2 Claim35</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim40 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim40">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#IndependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#CognitiveAbilityEnhancement"/>
+        <claimText>A method of monitoring treatment of a disease that results in impaired cognition by obtaining performance data before and after treatment and adjusting the treatment based on comparison of the performance data.</claimText>
+        <schema:name>US10559221B2 Claim40</schema:name>
+        <rdfs:label>US10559221B2 Claim40</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim5 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim5">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#DependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <dependsOnClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim1"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#ProgressGate"/>
+        <claimText>The method includes determining whether the user succeeds at a progress gate based on the user responses to the training tasks.</claimText>
+        <schema:name>US10559221B2 Claim5</schema:name>
+        <rdfs:label>US10559221B2 Claim5</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim8 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim8">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#DependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <dependsOnClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim1"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#PerformanceRange"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#ProgressGate"/>
+        <claimText>The method further comprises dividing the performance range into progress gates that are evenly distributed between starting and ending difficulty levels.</claimText>
+        <schema:name>US10559221B2 Claim8</schema:name>
+        <rdfs:label>US10559221B2 Claim8</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US10559221B2_Claim9 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim9">
+        <rdf:type rdf:resource="http://www.semanticweb.org/patent-ontology#DependentClaim"/>
+        <claimSetOf rdf:resource="http://www.semanticweb.org/patent-ontology#ClaimSet_US10559221B2"/>
+        <dependsOnClaim rdf:resource="http://www.semanticweb.org/patent-ontology#US10559221B2_Claim1"/>
+        <protectsConcept rdf:resource="http://www.semanticweb.org/patent-ontology#CognitiveAssessment"/>
+        <claimText>The method further comprises determining a baseline performance of the user related to assessment tasks.</claimText>
+        <schema:name>US10559221B2 Claim9</schema:name>
+        <rdfs:label>US10559221B2 Claim9</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US20140370479A1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US20140370479A1">
+        <rdf:type rdf:resource="http://data.epo.org/linked-data/def/patent/Publication"/>
+        <epo:publicationNumber>US20140370479A1</epo:publicationNumber>
+        <dcterms:bibliographicCitation>Cited U.S. patent document: US20140370479A1, Gazzaley, 2014-12.</dcterms:bibliographicCitation>
+        <dcterms:title>Enhancing Cognition in the Presence of Distraction and/or Interruption</dcterms:title>
+        <schema:name>US20140370479A1</schema:name>
+        <rdfs:label>US20140370479A1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US20160262680A1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US20160262680A1">
+        <rdf:type rdf:resource="http://data.epo.org/linked-data/def/patent/Publication"/>
+        <epo:publicationNumber>US20160262680A1</epo:publicationNumber>
+        <dcterms:bibliographicCitation>Cited U.S. patent document: US20160262680A1, Martucci et al., 2016-09.</dcterms:bibliographicCitation>
+        <dcterms:title>Processor Implemented Systems and Methods for Measuring Cognitive Abilities</dcterms:title>
+        <schema:name>US20160262680A1</schema:name>
+        <rdfs:label>US20160262680A1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US20170098385A1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US20170098385A1">
+        <rdf:type rdf:resource="http://data.epo.org/linked-data/def/patent/Publication"/>
+        <belongsToFamily rdf:resource="http://www.semanticweb.org/patent-ontology#Family_US10559221B2"/>
+        <epo:publicationDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2017-04-06T00:00:00</epo:publicationDate>
+        <epo:publicationNumber>US20170098385A1</epo:publicationNumber>
+        <schema:name>US patent publication 2017/0098385 A1</schema:name>
+        <rdfs:label xml:lang="en">US patent publication 2017/0098385 A1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US6585518B1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US6585518B1">
+        <rdf:type rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <dcterms:bibliographicCitation>Cited U.S. patent document: US6585518B1, Jenkins et al., 2003-07.</dcterms:bibliographicCitation>
+        <dcterms:title>Adaptive motivation for computer-assisted training system</dcterms:title>
+        <fabio:hasPatentNumber>US6585518B1</fabio:hasPatentNumber>
+        <schema:name>US6585518B1</schema:name>
+        <rdfs:label>US6585518B1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US8016416B1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US8016416B1">
+        <rdf:type rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <dcterms:bibliographicCitation>Cited U.S. patent document: US8016416B1, Straus, 2011-09.</dcterms:bibliographicCitation>
+        <dcterms:title>Automatic system and methods for measuring and evaluating at least one of mass vision, cognition, knowledge, operation skills, and the like</dcterms:title>
+        <fabio:hasPatentNumber>US8016416B1</fabio:hasPatentNumber>
+        <schema:name>US8016416B1</schema:name>
+        <rdfs:label>US8016416B1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US8343012B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US8343012B2">
+        <rdf:type rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <dcterms:bibliographicCitation>Cited U.S. patent document: US8343012B2, Redmann, 2013-01.</dcterms:bibliographicCitation>
+        <dcterms:title>Device and method for exercise prescription, detection of successful performance, reporting, and provision of reward therefore</dcterms:title>
+        <fabio:hasPatentNumber>US8343012B2</fabio:hasPatentNumber>
+        <schema:name>US8343012B2</schema:name>
+        <rdfs:label>US8343012B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#US9265458B2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#US9265458B2">
+        <rdf:type rdf:resource="http://purl.org/spar/fabio/Patent"/>
+        <dcterms:bibliographicCitation>Cited U.S. patent document: US9265458B2, Stack, 2016-02.</dcterms:bibliographicCitation>
+        <dcterms:title>Application of smooth pursuit cognitive testing paradigms to clinical drug development</dcterms:title>
+        <fabio:hasPatentNumber>US9265458B2</fabio:hasPatentNumber>
+        <schema:name>US9265458B2</schema:name>
+        <rdfs:label>US9265458B2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/patent-ontology#WE_Martucci -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/patent-ontology#WE_Martucci">
+        <rdf:type rdf:resource="https://schema.org/Person"/>
+        <holdsRole rdf:resource="http://www.semanticweb.org/patent-ontology#InventorRole_WE_Martucci_US10559221B2"/>
+        <schema:address>Westwood, MA, US</schema:address>
+        <schema:name>W. E. Martucci</schema:name>
+        <rdfs:label>W. E. Martucci</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotations
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description rdf:about="http://purl.org/spar/cito/cites">
+        <rdfs:comment>Reused directly from CiTO - a general citation super-property, deliberately left domain/range-unconstrained since it is inherited by multiple more specific citation properties with different domains and ranges across all three ontologies (basedOnResearch, hasPublication, citesPaper, reportsResultsOf).</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://sparontologies.github.io/cito/current/cito.html"/>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

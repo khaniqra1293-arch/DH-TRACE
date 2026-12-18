@@ -1,0 +1,807 @@
+# Competency-question SPARQL suite: CQ1.1-CQ5.6
+# Release 1.1: DH-PTO, DH-CTO, DH-RPO and DH-KFO (files in ../ontologies)
+# Protege SPARQL tab: paste ONE query at a time together with the PREFIX block above it.
+# All queries avoid functions unsupported by Protege's query engine (no STRAFTER, COALESCE, IF).
+# Every query was tested against the four release files; expected row counts are given in each header.
+
+
+##############################################################################
+#  UC1 Representing reported evidence in research publications
+##############################################################################
+
+# CQ1.1: What findings does a paper report, and with what effect size, confidence interval and p-value?   [expected rows: 9]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?paper ?finding ?findingText ?effect ?ci ?p
+WHERE {
+  ?paper dhrpo:reportsFinding ?finding .
+  ?finding dhrpo:hasFindingText ?findingText .
+  OPTIONAL { ?finding dhrpo:hasEffectEstimate ?effect }
+  OPTIONAL { ?finding dhrpo:hasConfidenceInterval ?ci }
+  OPTIONAL { ?finding dhrpo:hasPValue ?p }
+}
+ORDER BY ?paper ?finding
+
+
+# CQ1.2: What evidence in the text of a paper supports each of its findings and claims?   [expected rows: 13]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?paper ?evidence ?supports ?passageSection
+WHERE {
+  ?paper dhrpo:hasEvidenceStatement ?evidence .
+  { ?evidence dhrpo:evidenceForFinding ?supports }
+  UNION
+  { ?evidence dhrpo:supportsClaim ?supports }
+  OPTIONAL { ?evidence dhrpo:supportedByChunk ?chunk .
+             ?chunk dhrpo:hasSectionName ?passageSection }
+}
+ORDER BY ?paper ?evidence
+
+
+# CQ1.3: Which works does a paper cite, and why is each one cited?   [expected rows: 13]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?paper ?citedWork ?contextText
+WHERE {
+  ?paper a schema:ScholarlyArticle ;
+         cito:cites ?citedWork .
+  OPTIONAL { ?paper dhrpo:hasCitationContext ?ctx .
+             ?ctx dhrpo:citationContextFor ?citedWork ;
+                  dhrpo:hasCitationText ?contextText }
+}
+ORDER BY ?paper ?citedWork
+
+
+# CQ1.4: Which intervention, population and primary outcome does a paper study?   [expected rows: 2]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?paper ?intervention ?population ?primaryOutcome
+WHERE {
+  ?paper dhrpo:studiesIntervention ?intervention ;
+         dhrpo:studiesPopulation ?population ;
+         dhrpo:hasPrimaryOutcome ?primaryOutcome .
+}
+ORDER BY ?paper ?intervention
+
+
+
+##############################################################################
+#  UC2 Representing trial design and registered results
+##############################################################################
+
+# CQ2.1: What arms does a trial have, which intervention does each arm receive, and which one is the comparator?   [expected rows: 2]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?trialId ?arm ?participants ?intervention ?isComparator
+WHERE {
+  ?trial dcterms:identifier ?trialId ;
+         dhcto:hasStudyArm ?arm .
+  ?arm dhcto:hasActualParticipantCount ?participants ;
+       dhcto:hasIntervention ?intervention .
+  OPTIONAL { ?intervention a obo:NCIT_C142458 .
+             BIND("comparator" AS ?isComparator) }
+}
+ORDER BY ?arm
+
+
+# CQ2.2: Which primary and secondary outcomes does a trial register, and how and when are they measured?   [expected rows: 10]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?trialId ?role ?outcome ?instrument ?timeFrame
+WHERE {
+  ?trial dcterms:identifier ?trialId .
+  { ?trial dhcto:hasPrimaryOutcome ?outcome . BIND("primary" AS ?role) }
+  UNION
+  { ?trial dhcto:hasSecondaryOutcome ?outcome . BIND("secondary" AS ?role) }
+  OPTIONAL { ?outcome dhcto:hasMeasureInstrument ?instrument }
+  OPTIONAL { ?outcome dhcto:hasOutcomeTimeFrame ?timeFrame }
+}
+ORDER BY ?role ?outcome
+
+
+# CQ2.3: What was the primary outcome result in each arm, and how did the arms compare?   [expected rows: 3]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?outcome ?result ?forArm ?vsArm ?value ?unit ?ci ?p
+WHERE {
+  ?trial dhcto:hasPrimaryOutcome ?outcome .
+  ?outcome dhcto:hasOutcomeResult ?result .
+  OPTIONAL { ?result dhcto:resultForArm ?forArm }
+  OPTIONAL { ?result dhcto:comparedWithArm ?vsArm }
+  OPTIONAL { ?result dhcto:hasResultValue ?value }
+  OPTIONAL { ?result dhcto:hasResultUnit ?unit }
+  OPTIONAL { ?result dhcto:hasConfidenceInterval ?ci }
+  OPTIONAL { ?result dhcto:hasPValue ?p }
+}
+
+
+# CQ2.4: Who is eligible to enrol in a trial, in terms of inclusion criteria, exclusion criteria and age?   [expected rows: 17]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?trialId ?criterionType ?criterion ?minAge ?maxAge
+WHERE {
+  ?trial dcterms:identifier ?trialId ;
+         dhcto:hasEligibilityCriteria ?c .
+  ?c schema:description ?criterion .
+  { ?c a obo:OBI_0500027 . BIND("inclusion" AS ?criterionType) }
+  UNION
+  { ?c a obo:OBI_0500028 . BIND("exclusion" AS ?criterionType) }
+  OPTIONAL { ?trial <http://purl.bioontology.org/ontology/SNOMEDCT/has_target_population> ?pop .
+             ?pop schema:requiredMinAge ?minAge ;
+                  schema:requiredMaxAge ?maxAge }
+}
+ORDER BY ?criterionType
+
+
+# CQ2.5: Which digital interventions does a trial test, and on what platform and schedule are they delivered?   [expected rows: 2]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?trialId ?arm ?intervention ?platform ?deliveryMode ?schedule
+WHERE {
+  ?trial dhcto:hasStudyArm ?arm ;
+         dcterms:identifier ?trialId .
+  ?arm dhcto:hasIntervention ?intervention .
+  ?intervention a dhcto:DigitalHealthIntervention .
+  OPTIONAL { ?intervention dhcto:usesPlatform ?platform }
+  OPTIONAL { ?intervention dhcto:hasDeliveryMode ?deliveryMode }
+  OPTIONAL { ?intervention dhcto:hasTreatmentSchedule ?schedule }
+}
+
+
+
+##############################################################################
+#  UC3 Representing patent claims, parties and lifecycle
+##############################################################################
+
+# CQ3.1: What claims does a patent make, and on which claim does each dependent claim rest?   [expected rows: 13]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?patentNo ?claim ?claimType ?dependsOn
+WHERE {
+  ?patent fabio:hasPatentNumber ?patentNo ;
+          dhpto:hasClaimSet ?set .
+  ?set dhpto:hasClaim ?claim .
+  { ?claim a dhpto:IndependentClaim . BIND("independent" AS ?claimType) }
+  UNION
+  { ?claim a dhpto:DependentClaim . BIND("dependent" AS ?claimType) }
+  OPTIONAL { ?claim dhpto:dependsOnClaim ?dependsOn }
+}
+ORDER BY ?claimType ?claim
+
+
+# CQ3.2: What does each claim of a patent protect, and which passages of the patent support it?   [expected rows: 32]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?claim ?concept ?evidence ?passage
+WHERE {
+  ?patent fabio:hasPatentNumber "US10559221B2" ;
+          dhpto:hasClaimSet ?set .
+  ?set dhpto:hasClaim ?claim .
+  ?claim dhpto:protectsConcept ?concept .
+  OPTIONAL { ?claim dhpto:hasEvidenceStatement ?evidence .
+             OPTIONAL { ?evidence dhpto:supportedByChunk ?passage } }
+}
+ORDER BY ?claim ?concept
+
+
+# CQ3.3: Who are the inventors, applicant, assignee and examiner of a patent?   [expected rows: 9]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?patentNo ?roleType ?holder
+WHERE {
+  ?role dhpto:roleIn ?patent ;
+        dhpto:roleHeldBy ?holder .
+  ?patent fabio:hasPatentNumber ?patentNo .
+  { ?role a dhpto:InventorRole . BIND("inventor" AS ?roleType) }
+  UNION { ?role a dhpto:ApplicantRole . BIND("applicant" AS ?roleType) }
+  UNION { ?role a dhpto:AssigneeRole . BIND("assignee" AS ?roleType) }
+  UNION { ?role a dhpto:ExaminerRole . BIND("examiner" AS ?roleType) }
+}
+ORDER BY ?roleType ?holder
+
+
+# CQ3.4: How did a patent progress from first filing to grant, and when?   [expected rows: 5]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?patentNo ?event ?eventType ?date ?generated ?nextEvent
+WHERE {
+  ?patent fabio:hasPatentNumber ?patentNo .
+  ?event dhpto:eventOf ?patent ;
+         dcterms:date ?date .
+  { ?event a dhpto:FilingEvent . BIND("filing" AS ?eventType) }
+  UNION { ?event a dhpto:PublicationEvent . BIND("publication" AS ?eventType) }
+  UNION { ?event a dhpto:GrantEvent . BIND("grant" AS ?eventType) }
+  OPTIONAL { ?event prov:generated ?generated }
+  OPTIONAL { ?event dhpto:precedesEvent ?nextEvent }
+}
+ORDER BY ?date
+
+
+# CQ3.5: Which patents and scientific publications does a patent cite?   [expected rows: 12]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?citingPatent ?citationType ?cited
+WHERE {
+  ?citation cito:hasCitingEntity ?p ;
+            cito:hasCitedEntity ?cited .
+  ?p fabio:hasPatentNumber ?citingPatent .
+  { ?citation a dhpto:PatentCitation . BIND("patent citation" AS ?citationType) }
+  UNION
+  { ?citation a dhpto:NonPatentLiteratureCitation . BIND("non-patent literature" AS ?citationType) }
+}
+ORDER BY ?citationType ?cited
+
+
+
+##############################################################################
+#  UC4 Tracing knowledge translation from patent to published evidence
+##############################################################################
+
+# CQ4.1: Which trial evaluated the intervention that corresponds to a patented technology?   [expected rows: 1]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?patentNo ?claim ?concept ?intervention ?trialId
+WHERE {
+  ?patent fabio:hasPatentNumber ?patentNo ;
+          dhpto:hasClaimSet ?set .
+  ?set dhpto:hasClaim ?claim .
+  ?claim a dhpto:IndependentClaim ;
+         dhpto:protectsConcept ?concept .
+  ?concept dhkfo:correspondsToIntervention ?intervention ;
+           dhkfo:evaluatedInTrial ?trial .
+  ?trial dcterms:identifier ?trialId .
+}
+
+
+# CQ4.2: Which paper reports the results of a trial, and which of its outcomes corresponds to the registered outcome?   [expected rows: 2]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?trial ?paper ?paperOutcome ?trialOutcome
+WHERE {
+  ?paper dhkfo:reportsResultsOf ?trial .
+  OPTIONAL { ?paper dhrpo:reportsOutcome ?paperOutcome .
+             ?paperOutcome dhkfo:correspondsToOutcome ?trialOutcome .
+             ?trial dhcto:hasOutcomeMeasure ?trialOutcome }
+}
+ORDER BY ?trial
+
+
+# CQ4.3: Is the organization that owns a patent also the sponsor of the trial that tested the patented technology?   [expected rows: 1]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?patentNo ?assignee ?sponsor ?trialId
+WHERE {
+  ?role a dhpto:AssigneeRole ;
+        dhpto:roleIn ?patent ;
+        dhpto:roleHeldBy ?assignee .
+  ?patent fabio:hasPatentNumber ?patentNo ;
+          dhpto:mentionsConcept ?concept .
+  ?concept dhkfo:evaluatedInTrial ?trial .
+  ?trial schema:sponsor ?sponsor ;
+         dcterms:identifier ?trialId .
+  { ?sponsor owl:sameAs ?assignee } UNION { ?assignee owl:sameAs ?sponsor }
+}
+
+
+# CQ4.4: In what order was the patent filed, the trial run, the results published and the patent granted?   [expected rows: 1]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?patentNo ?priorityDate ?trialStart ?trialCompletion ?paper ?published ?grantDate
+WHERE {
+  ?patent fabio:hasPatentNumber ?patentNo ;
+          dhpto:priorityDate ?priorityDate ;
+          epo:grantDate ?grantDate ;
+          dhpto:mentionsConcept ?concept .
+  ?concept dhkfo:evaluatedInTrial ?trial .
+  ?trial dhcto:hasStartDate ?trialStart ;
+         dhcto:hasCompletionDate ?trialCompletion .
+  ?paper dhkfo:reportsResultsOf ?trial ;
+         schema:datePublished ?published .
+}
+
+
+# CQ4.5: For a given condition, how can a patented technology be traced through a trial to the findings published about it?   [expected rows: 2]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?condition ?patentNo ?concept ?trialId ?paper ?finding
+WHERE {
+  ?patent dhkfo:addressesCondition ?condition ;
+          fabio:hasPatentNumber ?patentNo ;
+          dhpto:mentionsConcept ?concept .
+  ?concept dhkfo:evaluatedInTrial ?trial .
+  ?trial schema:healthCondition ?condition ;
+         dcterms:identifier ?trialId .
+  ?paper dhkfo:reportsResultsOf ?trial ;
+         dhrpo:addressesCondition ?condition ;
+         dhrpo:reportsFinding ?finding .
+  ?claim dhpto:protectsConcept ?concept ;
+         dhkfo:hasRelatedEmpiricalFinding ?finding .
+}
+
+
+# CQ4.6: Which published findings are relevant to a patent claim?   [expected rows: 2]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?claim ?finding ?paper ?effect ?ci ?p
+WHERE {
+  ?claim dhkfo:hasRelatedEmpiricalFinding ?finding .
+  ?paper dhrpo:reportsFinding ?finding .
+  OPTIONAL { ?finding dhrpo:hasEffectEstimate ?effect }
+  OPTIONAL { ?finding dhrpo:hasConfidenceInterval ?ci }
+  OPTIONAL { ?finding dhrpo:hasPValue ?p }
+}
+
+
+# CQ4.7: Do the registry and the publication report the same result for a trial's primary outcome?   [expected rows: 1]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?trialId ?registryOutcome ?registryValue ?registryCI ?registryP ?paper ?finding ?paperEffect ?paperCI ?paperP
+WHERE {
+  ?trial dcterms:identifier ?trialId ;
+         dhcto:hasPrimaryOutcome ?registryOutcome .
+  ?registryOutcome dhcto:hasOutcomeResult ?result .
+  ?result dhcto:comparedWithArm ?vsArm ;
+          dhcto:hasResultValue ?registryValue ;
+          dhcto:hasConfidenceInterval ?registryCI ;
+          dhcto:hasPValue ?registryP .
+  ?paper dhkfo:reportsResultsOf ?trial ;
+         dhrpo:hasPrimaryOutcome ?paperOutcome ;
+         dhrpo:reportsFinding ?finding .
+  ?paperOutcome dhkfo:correspondsToOutcome ?registryOutcome .
+  ?finding dhrpo:hasEffectEstimate ?paperEffect ;
+           dhrpo:hasConfidenceInterval ?paperCI ;
+           dhrpo:hasPValue ?paperP .
+  ?claim dhkfo:hasRelatedEmpiricalFinding ?finding .
+}
+
+
+# CQ4.8: What supports each step on the path from patent to trial to paper, and is that step stated in a source or established by curation?   [expected rows: 5]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?directProperty ?from ?to ?linkType ?category ?linkBasis
+WHERE {
+  VALUES ?directProperty { dhkfo:evaluatedInTrial dhkfo:reportsResultsOf dhkfo:hasRelatedEmpiricalFinding }
+  ?from ?directProperty ?to .
+  ?link dhkfo:sourceEntity ?from ;
+        dhkfo:targetEntity ?to ;
+        dhkfo:linkBasis ?linkBasis ;
+        a ?linkType .
+  ?linkType rdfs:subClassOf ?category .
+  FILTER (?category = dhkfo:DocumentedLink || ?category = dhkfo:SemanticLink)
+}
+ORDER BY ?directProperty ?from
+
+
+
+##############################################################################
+#  UC5 Auditing cross-document links and their provenance
+##############################################################################
+
+# CQ5.1: Which papers, trials and patents address the same condition?   [expected rows: 4; also 4 without DH-KFO: integration through the shared MeSH IRI alone]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?condition ?documentType ?doc
+WHERE {
+  { ?doc dhrpo:addressesCondition ?condition .
+    BIND("Research paper" AS ?documentType) }
+  UNION
+  { ?doc schema:healthCondition ?condition .
+    BIND("Clinical trial" AS ?documentType) }
+  UNION
+  { ?doc schema:about ?condition ;
+         a fabio:Patent .
+    BIND("Patent" AS ?documentType) }
+  FILTER EXISTS { ?d1 dhrpo:addressesCondition ?condition }
+  FILTER EXISTS { ?d2 schema:healthCondition ?condition }
+  FILTER EXISTS { ?d3 schema:about ?condition ; a fabio:Patent }
+}
+ORDER BY ?documentType ?doc
+
+
+# CQ5.2: Which connections between documents are stated in the sources, and which were established by curation?   [expected rows: 18]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?link ?category ?linkType ?source ?target
+WHERE {
+  ?link a ?linkType ;
+        dhkfo:sourceEntity ?source ;
+        dhkfo:targetEntity ?target .
+  ?linkType rdfs:subClassOf ?category .
+  FILTER (?category = dhkfo:DocumentedLink || ?category = dhkfo:SemanticLink)
+}
+ORDER BY ?category ?linkType ?link
+
+
+# CQ5.3: On what basis was each connection between documents made, how was it verified, and from which documents?   [expected rows: 34]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?link ?linkBasis ?verificationMethod ?derivedFrom
+WHERE {
+  ?link dhkfo:sourceEntity ?source ;
+        dhkfo:linkBasis ?linkBasis ;
+        dhkfo:verificationMethod ?verificationMethod .
+  OPTIONAL { ?link prov:wasDerivedFrom ?derivedFrom }
+}
+ORDER BY ?link
+
+
+# CQ5.4: Which works are cited by both a patent and a paper?   [expected rows: 2]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?patentNo ?paper ?sharedWork
+WHERE {
+  ?patent fabio:hasPatentNumber ?patentNo ;
+          cito:cites ?sharedWork .
+  ?paper a schema:ScholarlyArticle ;
+         cito:cites ?sharedWork .
+  FILTER (?paper != ?patent)
+}
+ORDER BY ?paper
+
+
+# CQ5.5: Which people, organizations and other entities appear in more than one source, and why are they considered the same?   [expected rows: 5]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?entity ?sameEntity ?link ?linkBasis ?verificationMethod
+WHERE {
+  ?entity owl:sameAs ?sameEntity .
+  ?link a dhkfo:IdentityLink ;
+        dhkfo:linkBasis ?linkBasis ;
+        dhkfo:verificationMethod ?verificationMethod .
+  { ?link dhkfo:sourceEntity ?entity ; dhkfo:targetEntity ?sameEntity . }
+  UNION
+  { ?link dhkfo:sourceEntity ?sameEntity ; dhkfo:targetEntity ?entity . }
+}
+ORDER BY ?link
+
+
+# CQ5.6: Is every connection between documents backed by a record of its basis?   [expected rows: 0 = every assertion is justified]
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:     <http://www.w3.org/2002/07/owl#>
+PREFIX schema:  <https://schema.org/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX fabio:   <http://purl.org/spar/fabio/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX prov:    <http://www.w3.org/ns/prov#>
+PREFIX epo:     <http://data.epo.org/linked-data/def/patent/>
+PREFIX obo:     <http://purl.obolibrary.org/obo/>
+PREFIX dhcto:   <http://www.semanticweb.org/Clinical-Trial-ontology#>
+PREFIX dhpto:   <http://www.semanticweb.org/patent-ontology#>
+PREFIX dhrpo:   <http://www.semanticweb.org/rpo#>
+PREFIX dhkfo:   <http://www.semanticweb.org/digital-health-knowledge-flow#>
+SELECT DISTINCT ?subject ?directProperty ?object
+WHERE {
+  VALUES ?directProperty { dhkfo:evaluatedInTrial dhkfo:correspondsToIntervention
+    dhkfo:reportsResultsOf dhkfo:hasRelatedEmpiricalFinding dhkfo:addressesCondition
+    dhkfo:correspondsToOutcome dhkfo:correspondsToPopulation dhkfo:sharesCitedWorkWith
+    dhkfo:semanticallyRelatedTo owl:sameAs }
+  ?subject ?directProperty ?object .
+  FILTER NOT EXISTS { ?l dhkfo:sourceEntity ?subject ; dhkfo:targetEntity ?object . }
+  FILTER NOT EXISTS { ?l dhkfo:sourceEntity ?object ; dhkfo:targetEntity ?subject . }
+}
+
